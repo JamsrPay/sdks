@@ -16,11 +16,11 @@
   "homepage": "https://docs.jamsrpay.cloud",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jamsrpay-org/sdks.git",
+    "url": "git+https://github.com/JamsrPay/sdks.git",
     "directory": "packages/typescript"
   },
   "bugs": {
-    "url": "https://github.com/jamsrpay-org/sdks/issues"
+    "url": "https://github.com/JamsrPay/sdks/issues"
   },
   "publishConfig": {
     "access": "public"

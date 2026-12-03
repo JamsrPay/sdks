@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	jamsrpay "github.com/jamsrpay-org/jamsrpay-go"
+	jamsrpay "github.com/JamsrPay/jamsrpay-go"
 )
 
 func loadSDKFile(t *testing.T, rel string) []byte {

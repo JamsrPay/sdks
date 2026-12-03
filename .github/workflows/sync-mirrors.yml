@@ -1,8 +1,9 @@
-name: Sync Go & PHP Mirrors
+name: Sync Split Mirrors (Go & PHP)
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - "packages/go/**"
       - "packages/php/**"
@@ -10,104 +11,103 @@ on:
       - "fixtures/**"
       - "LICENSE"
       - "scripts/prepare-mirrors.sh"
-    tags:
-      - "go/v*"
-      - "php/v*"
+      - ".github/workflows/sync-mirrors.yml"
   workflow_dispatch:
-    inputs:
-      target:
-        description: "Mirror target (go, php, or all)"
-        required: true
-        default: "all"
-        type: choice
-        options: [all, go, php]
-      tag:
-        description: "Optional bare SemVer tag to push (e.g. v0.1.0)"
-        required: false
-        default: ""
 
 permissions:
   contents: read
 
 jobs:
-  sync:
-    name: Mirror Packages
+  sync-go:
+    name: Sync Go Mirror (JamsrPay/jamsrpay-go)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Determine mirror target and version tag
-        id: meta
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+      - name: Prepare and test standalone Go mirror
         run: |
-          if [[ "${GITHUB_REF}" == refs/tags/go/v* ]]; then
-            echo "target=go" >> "$GITHUB_OUTPUT"
-            echo "tag=${GITHUB_REF#refs/tags/go/}" >> "$GITHUB_OUTPUT"
-          elif [[ "${GITHUB_REF}" == refs/tags/php/v* ]]; then
-            echo "target=php" >> "$GITHUB_OUTPUT"
-            echo "tag=${GITHUB_REF#refs/tags/php/}" >> "$GITHUB_OUTPUT"
-          elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
-            echo "target=${{ inputs.target }}" >> "$GITHUB_OUTPUT"
-            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          ./scripts/prepare-mirrors.sh go /tmp/mirrors
+          cd /tmp/mirrors/jamsrpay-go
+          go vet ./...
+          go test -race -v ./...
+      - name: Push mirror commit to JamsrPay/jamsrpay-go
+        env:
+          SDK_MIRROR_TOKEN: ${{ secrets.SDK_MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SDK_MIRROR_TOKEN}" ]]; then
+            echo "Skipping Go mirror push: SDK_MIRROR_TOKEN secret is not configured."
+            exit 0
+          fi
+
+          MIRROR_DIR="/tmp/push-go"
+          rm -rf "${MIRROR_DIR}"
+          git clone "https://x-access-token:${SDK_MIRROR_TOKEN}@github.com/JamsrPay/jamsrpay-go.git" "${MIRROR_DIR}"
+          cd "${MIRROR_DIR}"
+          if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+            git checkout --orphan main
           else
-            echo "target=all" >> "$GITHUB_OUTPUT"
-            echo "tag=" >> "$GITHUB_OUTPUT"
+            git checkout -B main
           fi
 
-      - name: Verify mirror token configured
-        if: env.SDK_MIRROR_TOKEN != ''
-        env:
-          SDK_MIRROR_TOKEN: ${{ secrets.SDK_MIRROR_TOKEN }}
-        run: echo "Mirror credentials available."
-
-      - name: Skip gracefully when SDK_MIRROR_TOKEN is not set yet
-        if: secrets.SDK_MIRROR_TOKEN == ''
-        run: |
-          echo "SDK_MIRROR_TOKEN secret is not configured; preparing mirror snapshots only."
-          ./scripts/prepare-mirrors.sh "${{ steps.meta.outputs.target }}" /tmp/mirror-staging
-          ls -la /tmp/mirror-staging
-
-      - name: Sync Go mirror (jamsrpay-org/jamsrpay-go)
-        if: secrets.SDK_MIRROR_TOKEN != '' && (steps.meta.outputs.target == 'all' || steps.meta.outputs.target == 'go')
-        env:
-          SDK_MIRROR_TOKEN: ${{ secrets.SDK_MIRROR_TOKEN }}
-        run: |
-          ./scripts/prepare-mirrors.sh go /tmp/mirror-staging
-          git clone "https://x-access-token:${SDK_MIRROR_TOKEN}@github.com/jamsrpay-org/jamsrpay-go.git" /tmp/dest-go || {
-            echo "::error::Ensure github.com/jamsrpay-org/jamsrpay-go exists and SDK_MIRROR_TOKEN has contents:write"; exit 1;
-          }
-          cd /tmp/dest-go
+          rsync -a --delete --exclude='.git' /tmp/mirrors/jamsrpay-go/ "${MIRROR_DIR}/"
           git config user.name "jamsrpay-bot"
-          git config user.email "bot@jamsrpay.cloud"
-          rsync -a --delete --exclude='.git' /tmp/mirror-staging/jamsrpay-go/ ./
+          git config user.email "bot@jamsrpay.com"
           git add -A
+
           if ! git diff --cached --quiet; then
-            git commit -m "chore(sync): mirror jamsrpay-go from jamsrpay-org/sdks@${GITHUB_SHA::7}"
-            git push origin HEAD:main
-          fi
-          if [[ -n "${{ steps.meta.outputs.tag }}" ]]; then
-            git tag -f "${{ steps.meta.outputs.tag }}"
-            git push origin "${{ steps.meta.outputs.tag }}"
+            git commit -m "chore: sync jamsrpay-go from JamsrPay/sdks@${GITHUB_SHA::7}"
+            git push -u origin main
+          else
+            echo "No changes to sync for jamsrpay-go"
           fi
 
-      - name: Sync PHP mirror (jamsrpay-org/jamsrpay-php)
-        if: secrets.SDK_MIRROR_TOKEN != '' && (steps.meta.outputs.target == 'all' || steps.meta.outputs.target == 'php')
+  sync-php:
+    name: Sync PHP Mirror (JamsrPay/jamsrpay-php)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+      - name: Prepare and test standalone PHP mirror
+        run: |
+          ./scripts/prepare-mirrors.sh php /tmp/mirrors
+          cd /tmp/mirrors/jamsrpay-php
+          composer validate --strict
+          php tests/run.php
+      - name: Push mirror commit to JamsrPay/jamsrpay-php
         env:
           SDK_MIRROR_TOKEN: ${{ secrets.SDK_MIRROR_TOKEN }}
         run: |
-          ./scripts/prepare-mirrors.sh php /tmp/mirror-staging
-          git clone "https://x-access-token:${SDK_MIRROR_TOKEN}@github.com/jamsrpay-org/jamsrpay-php.git" /tmp/dest-php || {
-            echo "::error::Ensure github.com/jamsrpay-org/jamsrpay-php exists and SDK_MIRROR_TOKEN has contents:write"; exit 1;
-          }
-          cd /tmp/dest-php
-          git config user.name "jamsrpay-bot"
-          git config user.email "bot@jamsrpay.cloud"
-          rsync -a --delete --exclude='.git' /tmp/mirror-staging/jamsrpay-php/ ./
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(sync): mirror jamsrpay-php from jamsrpay-org/sdks@${GITHUB_SHA::7}"
-            git push origin HEAD:main
+          set -euo pipefail
+          if [[ -z "${SDK_MIRROR_TOKEN}" ]]; then
+            echo "Skipping PHP mirror push: SDK_MIRROR_TOKEN secret is not configured."
+            exit 0
           fi
-          if [[ -n "${{ steps.meta.outputs.tag }}" ]]; then
-            git tag -f "${{ steps.meta.outputs.tag }}"
-            git push origin "${{ steps.meta.outputs.tag }}"
+
+          MIRROR_DIR="/tmp/push-php"
+          rm -rf "${MIRROR_DIR}"
+          git clone "https://x-access-token:${SDK_MIRROR_TOKEN}@github.com/JamsrPay/jamsrpay-php.git" "${MIRROR_DIR}"
+          cd "${MIRROR_DIR}"
+          if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+            git checkout --orphan main
+          else
+            git checkout -B main
+          fi
+
+          rsync -a --delete --exclude='.git' /tmp/mirrors/jamsrpay-php/ "${MIRROR_DIR}/"
+          git config user.name "jamsrpay-bot"
+          git config user.email "bot@jamsrpay.com"
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync jamsrpay-php from JamsrPay/sdks@${GITHUB_SHA::7}"
+            git push -u origin main
+          else
+            echo "No changes to sync for jamsrpay-php"
           fi

@@ -1,11 +1,11 @@
 # jamsrpay-go
 
-Official zero-dependency Go SDK for the **JamsrPay** cryptocurrency payment gateway (`github.com/jamsrpay-org/jamsrpay-go`).
+Official zero-dependency Go SDK for the **JamsrPay** cryptocurrency payment gateway (`github.com/JamsrPay/jamsrpay-go`).
 
 ## Installation
 
 ```bash
-go get github.com/jamsrpay-org/jamsrpay-go
+go get github.com/JamsrPay/jamsrpay-go
 ```
 
 ## Quick Start

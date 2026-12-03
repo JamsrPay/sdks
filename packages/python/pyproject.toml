@@ -28,8 +28,8 @@ dependencies = []
 [project.urls]
 Documentation = "https://docs.jamsrpay.cloud"
 Homepage = "https://jamsrpay.cloud"
-Repository = "https://github.com/jamsrpay-org/sdks"
-Issues = "https://github.com/jamsrpay-org/sdks/issues"
+Repository = "https://github.com/JamsrPay/sdks"
+Issues = "https://github.com/JamsrPay/sdks/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

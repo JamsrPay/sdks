@@ -13,9 +13,9 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 2.6.0"
   spec.metadata = {
     "homepage_uri" => "https://jamsrpay.cloud",
-    "source_code_uri" => "https://github.com/jamsrpay-org/sdks/tree/main/packages/ruby",
+    "source_code_uri" => "https://github.com/JamsrPay/sdks/tree/main/packages/ruby",
     "documentation_uri" => "https://docs.jamsrpay.cloud",
-    "bug_tracker_uri" => "https://github.com/jamsrpay-org/sdks/issues",
+    "bug_tracker_uri" => "https://github.com/JamsrPay/sdks/issues",
     "rubygems_mfa_required" => "true"
   }
   spec.files = Dir.glob("lib/**/*.rb") + %w[README.md LICENSE jamsrpay.gemspec]

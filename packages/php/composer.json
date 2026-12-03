@@ -14,8 +14,8 @@
   ],
   "support": {
     "docs": "https://docs.jamsrpay.cloud",
-    "issues": "https://github.com/jamsrpay-org/sdks/issues",
-    "source": "https://github.com/jamsrpay-org/jamsrpay-php"
+    "issues": "https://github.com/JamsrPay/sdks/issues",
+    "source": "https://github.com/JamsrPay/jamsrpay-php"
   },
   "require": {
     "php": "^8.1",
