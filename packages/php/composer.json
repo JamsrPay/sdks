@@ -1,0 +1,21 @@
+{
+  "name": "jamsrpay/jamsrpay-php",
+  "description": "Official zero-dependency PHP SDK for the JamsrPay cryptocurrency payment gateway.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["jamsrpay", "crypto", "payments", "invoices", "webhooks"],
+  "require": {
+    "php": "^8.1",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-hash": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "JamsrPay\\": "src/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}

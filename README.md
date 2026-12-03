@@ -4,7 +4,7 @@ Polyglot SDKs, pinned API specifications, and shared conformance test fixtures f
 
 ## Scoped Public API Surface
 
-The JamsrPay SDKs focus on merchant checkout, invoice creation, payment intents, realtime payment updates, supported asset discovery, and webhook verification:
+The JamsrPay SDKs cover merchant checkout, invoice creation, payment intents, realtime payment updates, supported asset discovery, and local webhook verification:
 
 | Resource | Endpoints | Auth |
 | --- | --- | --- |
@@ -13,6 +13,21 @@ The JamsrPay SDKs focus on merchant checkout, invoice creation, payment intents,
 | **Assets** | `GET /v1/assets`, `GET /v1/assets/{id}` | Public (no API key required) |
 | **Store Assets** | `GET /v1/store-assets?store_id={id}`, `GET /v1/store-assets/{store_id}` | Public (no API key required) |
 | **Webhooks** | Local `Webhook-Signature` (`HMAC-SHA256`) verification & typed `invoice.*` event parsing | Webhook signing secret (`whsec_live_*` / `whsec_test_*`) |
+
+## Packages & Languages
+
+Every SDK shares the pinned OpenAPI contract (`specs/`), validates against all conformance vectors (`fixtures/`), enforces API-key prefix environment resolution, sends/retries idempotent requests safely, normalizes RFC 7807 `ProblemDetails` & `ApiErrorPayload`, streams SSE updates, and verifies webhook signatures in constant time:
+
+| Package | Directory | Target Ecosystem | Package Identifier |
+| --- | --- | --- | --- |
+| **TypeScript / JS** | [`packages/typescript`](packages/typescript) | Node.js >= 20, Bun, Deno, Edge | `@jamsrpay/sdk` |
+| **Python** | [`packages/python`](packages/python) | Python >= 3.10 (Sync + Async) | `jamsrpay` |
+| **PHP** | [`packages/php`](packages/php) | PHP >= 8.1 / Composer | `jamsrpay/jamsrpay-php` |
+| **Go** | [`packages/go`](packages/go) | Go >= 1.21 | `github.com/jamsrpay/jamsrpay-go` |
+| **Ruby** | [`packages/ruby`](packages/ruby) | Ruby >= 2.6 | `jamsrpay` |
+| **Rust** | [`packages/rust`](packages/rust) | Async Rust (`tokio` + `reqwest`) | `jamsrpay` |
+| **C# / .NET** | [`packages/dotnet`](packages/dotnet) | .NET (`net10.0`) | `JamsrPay` |
+| **Java / Kotlin JVM** | [`packages/java`](packages/java) | Java >= 17 & Kotlin JVM | `com.jamsrpay:jamsrpay-java` |
 
 ## Repository Layout
 
@@ -26,15 +41,18 @@ sdks/
 │   ├── problem-details.json         # RFC 7807 ProblemDetails & ApiErrorPayload normalization fixtures
 │   └── money-serialization.json     # Arbitrary-precision decimal & atomic Money fixtures
 ├── scripts/
-│   └── sync-spec.sh                 # Syncs & validates specs/public.openapi.json from docs-service
+│   ├── sync-spec.sh                 # Syncs & validates specs/public.openapi.json from docs-service
+│   └── test-all.sh                  # Runs conformance & unit tests across all 8 SDK packages
 └── packages/
-    └── typescript/                  # @jamsrpay/sdk (Reference implementation)
+    ├── typescript/
+    ├── python/
+    ├── php/
+    ├── go/
+    ├── ruby/
+    ├── rust/
+    ├── dotnet/
+    └── java/
 ```
-
-Planned next packages sharing the same `specs/` and `fixtures/`:
-- `packages/python/` (`jamsrpay`)
-- `packages/php/` (`jamsrpay/jamsrpay-php`)
-- `packages/go/` (`github.com/jamsrpay/jamsrpay-go`)
 
 ## Environments
 
@@ -43,10 +61,9 @@ Planned next packages sharing the same `specs/` and `fixtures/`:
 
 API keys are automatically inspected by prefix (`apisec_live_*` / `apisec_test_*`) to select the environment unless explicitly overridden via `environment` or `baseUrl`.
 
-## Spec Sync
-
-With the local stack running (`docs-service` on `http://localhost:8009`):
+## Spec Sync & Verification
 
 ```bash
 ./scripts/sync-spec.sh
+./scripts/test-all.sh
 ```

@@ -6,3 +6,26 @@ coverage/
 *.log
 .env
 .env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# PHP
+vendor/
+.phpunit.cache/
+
+# Rust
+target/
+
+# .NET
+packages/dotnet/**/bin/
+packages/dotnet/**/obj/
+
+# Java / Kotlin JVM
+*.class
+packages/java/target/
+packages/java/.gradle/
+packages/java/build/
