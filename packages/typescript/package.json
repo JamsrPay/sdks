@@ -1,0 +1,41 @@
+{
+  "name": "@jamsrpay/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript/JavaScript SDK for the JamsrPay cryptocurrency payment gateway.",
+  "keywords": [
+    "jamsrpay",
+    "crypto",
+    "payments",
+    "payment-gateway",
+    "invoices",
+    "payment-intents",
+    "webhooks"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

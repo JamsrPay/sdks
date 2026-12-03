@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.jamsrpay.cloud/schemas/webhook-events.schema.json",
+  "title": "JamsrPay Webhook Events",
+  "description": "Schema for signed webhook deliveries sent by JamsrPay webhook-service. Signatures use header `Webhook-Signature: t={unix_timestamp},v1={hmac_sha256_hex}` computed over `{unix_timestamp}.{raw_body}` with the merchant's webhook secret (`whsec_live_*` or `whsec_test_*`). Additional headers: `Webhook-Id` (UUIDv7) and `Webhook-Timestamp` (Unix seconds).",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/InvoiceCreatedEvent"
+    },
+    {
+      "$ref": "#/$defs/InvoicePaymentDetectedEvent"
+    },
+    {
+      "$ref": "#/$defs/InvoiceConfirmationStartedEvent"
+    },
+    {
+      "$ref": "#/$defs/InvoicePaidEvent"
+    },
+    {
+      "$ref": "#/$defs/InvoiceExpiredEvent"
+    }
+  ],
+  "$defs": {
+    "InvoiceStatus": {
+      "type": "string",
+      "enum": ["AWAITING_PAYMENT", "PAID", "CONFIRMING", "EXPIRED"]
+    },
+    "InvoiceAdditionalStatus": {
+      "type": "string",
+      "enum": ["OVERPAID", "PARTIALLY_PAID", "MARKED_PAID"]
+    },
+    "WebhookMoney": {
+      "type": "object",
+      "required": ["atomic", "decimals"],
+      "additionalProperties": false,
+      "properties": {
+        "atomic": {
+          "type": "string",
+          "pattern": "^[0-9]+$",
+          "description": "Atomic base-unit integer amount formatted as a decimal string."
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Decimal precision for the payment currency."
+        },
+        "formatted": {
+          "type": ["string", "null"],
+          "description": "Optional human-readable decimal amount string."
+        }
+      }
+    },
+    "InvoiceCreatedEvent": {
+      "type": "object",
+      "required": ["type", "data"],
+      "properties": {
+        "type": {
+          "const": "invoice.created"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "invoice_id",
+            "store_id",
+            "address",
+            "payable_amount",
+            "payment_asset_id",
+            "expires_at"
+          ],
+          "properties": {
+            "invoice_id": { "type": "string" },
+            "store_id": { "type": "string" },
+            "address": { "type": "string" },
+            "payable_amount": { "$ref": "#/$defs/WebhookMoney" },
+            "payment_asset_id": { "type": "string" },
+            "expires_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "InvoicePaymentDetectedEvent": {
+      "type": "object",
+      "required": ["type", "data"],
+      "properties": {
+        "type": {
+          "const": "invoice.payment_detected"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "invoice_id",
+            "store_id",
+            "paid_amount",
+            "remaining_amount",
+            "status"
+          ],
+          "properties": {
+            "invoice_id": { "type": "string" },
+            "store_id": { "type": "string" },
+            "paid_amount": { "$ref": "#/$defs/WebhookMoney" },
+            "remaining_amount": { "$ref": "#/$defs/WebhookMoney" },
+            "status": { "$ref": "#/$defs/InvoiceStatus" },
+            "additional_status": {
+              "oneOf": [
+                { "type": "null" },
+                { "$ref": "#/$defs/InvoiceAdditionalStatus" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "InvoiceConfirmationStartedEvent": {
+      "type": "object",
+      "required": ["type", "data"],
+      "properties": {
+        "type": {
+          "const": "invoice.confirmation_started"
+        },
+        "data": {
+          "type": "object",
+          "required": ["invoice_id", "store_id"],
+          "properties": {
+            "invoice_id": { "type": "string" },
+            "store_id": { "type": "string" }
+          }
+        }
+      }
+    },
+    "InvoicePaidEvent": {
+      "type": "object",
+      "required": ["type", "data"],
+      "properties": {
+        "type": {
+          "const": "invoice.paid"
+        },
+        "data": {
+          "type": "object",
+          "required": ["invoice_id", "store_id", "paid_amount", "status"],
+          "properties": {
+            "invoice_id": { "type": "string" },
+            "store_id": { "type": "string" },
+            "paid_amount": { "$ref": "#/$defs/WebhookMoney" },
+            "status": { "$ref": "#/$defs/InvoiceStatus" },
+            "additional_status": {
+              "oneOf": [
+                { "type": "null" },
+                { "$ref": "#/$defs/InvoiceAdditionalStatus" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "InvoiceExpiredEvent": {
+      "type": "object",
+      "required": ["type", "data"],
+      "properties": {
+        "type": {
+          "const": "invoice.expired"
+        },
+        "data": {
+          "type": "object",
+          "required": ["invoice_id", "store_id"],
+          "properties": {
+            "invoice_id": { "type": "string" },
+            "store_id": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

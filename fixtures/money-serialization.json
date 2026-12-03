@@ -1,0 +1,67 @@
+{
+  "description": "Cross-SDK Money serialization and precision preservation vectors. SDKs MUST preserve atomic and formatted values as exact strings rather than lossy floating-point numbers.",
+  "cases": [
+    {
+      "name": "rest_usdt_money",
+      "kind": "rest_money",
+      "json": {
+        "currency": "USDT",
+        "decimals": 6,
+        "atomic": "100500000",
+        "formatted": "100.500000",
+        "display": "100.500000 USDT"
+      },
+      "expected": {
+        "currency": "USDT",
+        "decimals": 6,
+        "atomic": "100500000",
+        "formatted": "100.500000",
+        "display": "100.500000 USDT"
+      }
+    },
+    {
+      "name": "rest_eth_18_decimals_exceeds_ieee754_safe_int",
+      "kind": "rest_money",
+      "json": {
+        "currency": "ETH",
+        "decimals": 18,
+        "atomic": "123456789012345678901",
+        "formatted": "123.456789012345678901",
+        "display": "123.456789012345678901 ETH"
+      },
+      "expected": {
+        "currency": "ETH",
+        "decimals": 18,
+        "atomic": "123456789012345678901",
+        "formatted": "123.456789012345678901",
+        "display": "123.456789012345678901 ETH"
+      }
+    },
+    {
+      "name": "webhook_money_with_formatted",
+      "kind": "webhook_money",
+      "json": {
+        "atomic": "50000000",
+        "decimals": 6,
+        "formatted": "50.000000"
+      },
+      "expected": {
+        "atomic": "50000000",
+        "decimals": 6,
+        "formatted": "50.000000"
+      }
+    },
+    {
+      "name": "webhook_money_without_formatted",
+      "kind": "webhook_money",
+      "json": {
+        "atomic": "1000000",
+        "decimals": 6
+      },
+      "expected": {
+        "atomic": "1000000",
+        "decimals": 6
+      }
+    }
+  ]
+}

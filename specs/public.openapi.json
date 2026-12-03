@@ -1,0 +1,1298 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "JamsrPay Public API",
+        "description": "Public REST API documentation for JamsrPay - covering Invoices, Payment Intents, Assets, and Store Assets.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/v1/assets": {
+            "get": {
+                "tags": [
+                    "Assets"
+                ],
+                "summary": "List active assets",
+                "operationId": "list_assets",
+                "responses": {
+                    "200": {
+                        "description": "Active assets listed successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListAssetsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/assets/{id}": {
+            "get": {
+                "tags": [
+                    "Assets"
+                ],
+                "summary": "Get an asset by ID",
+                "operationId": "get_asset",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Asset identifier",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/components/schemas/AssetIdDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Asset found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssetDto"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid asset ID"
+                    },
+                    "404": {
+                        "description": "Asset not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/invoices": {
+            "post": {
+                "tags": [
+                    "Invoices"
+                ],
+                "summary": "Create a new invoice",
+                "operationId": "create_invoice",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateInvoiceDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Invoice created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvoiceDto"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Invalid API key"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/invoices/{id}": {
+            "get": {
+                "tags": [
+                    "Invoices"
+                ],
+                "summary": "Get an invoice by ID",
+                "operationId": "get_invoice",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Invoice identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Invoice found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvoiceDto"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Invoice not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/invoices/{id}/events": {
+            "get": {
+                "tags": [
+                    "Invoices"
+                ],
+                "summary": "Stream realtime updates for an invoice via Server-Sent Events (SSE)",
+                "operationId": "stream_invoice_events",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Invoice identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "SSE stream of realtime invoice updates",
+                        "content": {
+                            "text/event-stream": {}
+                        }
+                    },
+                    "404": {
+                        "description": "Invoice not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/payment-intents": {
+            "post": {
+                "tags": [
+                    "Payment Intents"
+                ],
+                "summary": "Create a new payment intent",
+                "operationId": "create_payment_intent",
+                "parameters": [
+                    {
+                        "name": "x-api-key",
+                        "in": "header",
+                        "description": "Public or secret API key",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreatePaymentIntentDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "PaymentIntent created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaymentIntentDto"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request payload"
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/payment-intents/{id}": {
+            "get": {
+                "tags": [
+                    "Payment Intents"
+                ],
+                "summary": "Get a payment intent by ID",
+                "operationId": "get_payment_intent",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "PaymentIntent identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "PaymentIntent found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaymentIntentDto"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "PaymentIntent not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/payment-intents/{id}/invoices": {
+            "post": {
+                "tags": [
+                    "Invoices"
+                ],
+                "summary": "Create invoice for a payment intent",
+                "operationId": "create_invoice_for_payment",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "PaymentIntent identifier",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateInvoiceForPaymentIntentDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Invoice created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvoiceDto"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "PaymentIntent not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/store-assets": {
+            "get": {
+                "tags": [
+                    "Store Assets"
+                ],
+                "summary": "List store assets",
+                "operationId": "list_store_assets",
+                "parameters": [
+                    {
+                        "name": "store_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Store assets listed successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListStoreAssetsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Missing or invalid store ID"
+                    },
+                    "404": {
+                        "description": "Store not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/v1/store-assets/{store_id}": {
+            "get": {
+                "tags": [
+                    "Store Assets"
+                ],
+                "summary": "List store assets by store ID",
+                "operationId": "list_store_assets_by_path",
+                "parameters": [
+                    {
+                        "name": "store_id",
+                        "in": "path",
+                        "description": "Store ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Store assets listed successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListStoreAssetsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid store ID"
+                    },
+                    "404": {
+                        "description": "Store not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AssetDto": {
+                "type": "object",
+                "description": "Public representation of a supported platform asset.",
+                "required": [
+                    "id",
+                    "symbol",
+                    "name",
+                    "type",
+                    "status",
+                    "logo"
+                ],
+                "properties": {
+                    "id": {
+                        "$ref": "#/components/schemas/AssetIdDto"
+                    },
+                    "logo": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/AssetStatusDto"
+                    },
+                    "symbol": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/AssetTypeDto"
+                    }
+                }
+            },
+            "AssetId": {
+                "type": "string",
+                "description": "Cryptocurrency identifier (accepted for payment)",
+                "enum": [
+                    "TRX",
+                    "USDT",
+                    "BNB",
+                    "USDC",
+                    "DAI",
+                    "EURC",
+                    "ETH",
+                    "POL",
+                    "BTC",
+                    "LTC",
+                    "SOL"
+                ]
+            },
+            "AssetIdDto": {
+                "type": "string",
+                "description": "Supported payment cryptocurrencies.",
+                "enum": [
+                    "TRX",
+                    "BNB",
+                    "USDT",
+                    "USDC",
+                    "DAI",
+                    "EURC",
+                    "ETH",
+                    "POL",
+                    "BTC",
+                    "LTC",
+                    "SOL"
+                ]
+            },
+            "AssetStatusDto": {
+                "type": "string",
+                "description": "Platform availability status of an asset.",
+                "enum": [
+                    "ACTIVE",
+                    "DISABLED",
+                    "DEPRECATED"
+                ]
+            },
+            "AssetTypeDto": {
+                "type": "string",
+                "description": "Asset classification.",
+                "enum": [
+                    "NATIVE",
+                    "TOKEN"
+                ]
+            },
+            "ConfirmationDetails": {
+                "type": "object",
+                "description": "Blockchain confirmation details",
+                "required": [
+                    "required",
+                    "received"
+                ],
+                "properties": {
+                    "received": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Number of confirmations received so far",
+                        "example": 1,
+                        "minimum": 0
+                    },
+                    "required": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Required number of confirmations",
+                        "example": 6,
+                        "minimum": 0
+                    }
+                }
+            },
+            "CreateInvoiceDto": {
+                "type": "object",
+                "description": "Create invoice request DTO (creates payment + invoice atomically)",
+                "required": [
+                    "pricing_amount",
+                    "pricing_currency",
+                    "asset_id",
+                    "network_id"
+                ],
+                "properties": {
+                    "asset_id": {
+                        "$ref": "#/components/schemas/AssetId",
+                        "description": "Cryptocurrency for payment"
+                    },
+                    "external_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Merchant custom order identifier",
+                        "example": "order_123"
+                    },
+                    "network_id": {
+                        "$ref": "#/components/schemas/NetworkId",
+                        "description": "Blockchain network for payment"
+                    },
+                    "pricing_amount": {
+                        "type": "string",
+                        "description": "Payment amount in base currency (e.g. \"100.50\")",
+                        "example": "100.50"
+                    },
+                    "pricing_currency": {
+                        "$ref": "#/components/schemas/PricingCurrency",
+                        "description": "Base currency for the payment"
+                    },
+                    "redirect_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "URL to redirect to on payment success",
+                        "example": "https://example.com/success"
+                    }
+                }
+            },
+            "CreateInvoiceForPaymentIntentDto": {
+                "type": "object",
+                "description": "Create invoice for a payment request DTO",
+                "required": [
+                    "asset_id",
+                    "network_id"
+                ],
+                "properties": {
+                    "asset_id": {
+                        "$ref": "#/components/schemas/AssetId",
+                        "description": "Cryptocurrency for payment"
+                    },
+                    "network_id": {
+                        "$ref": "#/components/schemas/NetworkId",
+                        "description": "Blockchain network for payment"
+                    }
+                }
+            },
+            "CreatePaymentIntentDto": {
+                "type": "object",
+                "description": "Create payment request DTO",
+                "required": [
+                    "pricing_currency",
+                    "pricing_amount"
+                ],
+                "properties": {
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Optional payment description",
+                        "example": "Payment for goods"
+                    },
+                    "external_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Merchant's custom order identifier",
+                        "example": "order_456"
+                    },
+                    "payment_title": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Optional custom payment title",
+                        "example": "Order #123"
+                    },
+                    "pricing_amount": {
+                        "type": "string",
+                        "description": "PaymentIntent amount in base currency (e.g. \"100.50\")",
+                        "example": "100.50"
+                    },
+                    "pricing_currency": {
+                        "$ref": "#/components/schemas/PricingCurrency",
+                        "description": "Currency for the payment"
+                    },
+                    "redirect_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "URL to redirect on successful payment",
+                        "example": "https://example.com/success"
+                    }
+                }
+            },
+            "CryptoAddress": {
+                "type": "object",
+                "description": "Cryptocurrency address with optional blockchain explorer URL",
+                "required": [
+                    "address"
+                ],
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "description": "Blockchain address",
+                        "example": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+                    },
+                    "explorer_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Explorer URL for the address",
+                        "example": "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+                    }
+                }
+            },
+            "CryptoTransactionHash": {
+                "type": "object",
+                "description": "Blockchain transaction hash with optional explorer URL",
+                "required": [
+                    "hash"
+                ],
+                "properties": {
+                    "explorer_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Explorer URL for the transaction",
+                        "example": "https://tronscan.org/#/transaction/0x123abc456def..."
+                    },
+                    "hash": {
+                        "type": "string",
+                        "description": "Transaction hash",
+                        "example": "0x123abc456def..."
+                    }
+                }
+            },
+            "ExchangeRate": {
+                "type": "object",
+                "description": "Exchange rate information",
+                "required": [
+                    "rate",
+                    "from_currency",
+                    "to_currency"
+                ],
+                "properties": {
+                    "from_currency": {
+                        "type": "string",
+                        "description": "Source currency",
+                        "example": "USD"
+                    },
+                    "rate": {
+                        "type": "string",
+                        "description": "Exchange rate value as string",
+                        "example": "0.07542"
+                    },
+                    "to_currency": {
+                        "type": "string",
+                        "description": "Target currency",
+                        "example": "TRX"
+                    }
+                }
+            },
+            "FiatCurrencyId": {
+                "type": "string",
+                "description": "Fiat currency identifier matching gRPC asset.shared.v1.FiatCurrencyId",
+                "enum": [
+                    "USD",
+                    "EUR",
+                    "GBP",
+                    "INR",
+                    "CAD",
+                    "CHF",
+                    "HKD",
+                    "ILS",
+                    "JPY",
+                    "PHP"
+                ]
+            },
+            "InvoiceAdditionalStatus": {
+                "type": "string",
+                "description": "Invoice additional status enumeration matching gRPC billing shared InvoiceAdditionalStatus",
+                "enum": [
+                    "OVERPAID",
+                    "PARTIALLY_PAID",
+                    "MARKED_PAID"
+                ]
+            },
+            "InvoiceAmounts": {
+                "type": "object",
+                "description": "Breakdown of invoice amounts",
+                "properties": {
+                    "due": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Money",
+                                "description": "Amount currently due in payment currency"
+                            }
+                        ]
+                    },
+                    "paid": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Money",
+                                "description": "Amount paid so far in payment currency"
+                            }
+                        ]
+                    },
+                    "payable": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Money",
+                                "description": "Total payable amount in payment currency"
+                            }
+                        ]
+                    },
+                    "pricing": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Money",
+                                "description": "Original pricing amount"
+                            }
+                        ]
+                    }
+                }
+            },
+            "InvoiceDto": {
+                "type": "object",
+                "description": "Invoice response DTO matching gRPC Invoice message",
+                "required": [
+                    "id",
+                    "store_id",
+                    "status",
+                    "asset_id",
+                    "network_id",
+                    "transactions",
+                    "checkout_url"
+                ],
+                "properties": {
+                    "additional_status": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/InvoiceAdditionalStatus",
+                                "description": "Additional invoice status"
+                            }
+                        ]
+                    },
+                    "address": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/CryptoAddress",
+                                "description": "Cryptocurrency deposit address with explorer URL"
+                            }
+                        ]
+                    },
+                    "amounts": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/InvoiceAmounts",
+                                "description": "Breakdown of invoice amounts"
+                            }
+                        ]
+                    },
+                    "asset_id": {
+                        "$ref": "#/components/schemas/AssetId",
+                        "description": "Payment cryptocurrency"
+                    },
+                    "checkout_url": {
+                        "type": "string",
+                        "description": "Hosted checkout URL",
+                        "example": "https://checkout.jamsrpay.com/p/pay_123"
+                    },
+                    "confirmations": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/ConfirmationDetails",
+                                "description": "Blockchain confirmation details"
+                            }
+                        ]
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time",
+                        "description": "Invoice creation timestamp"
+                    },
+                    "exchange_rate": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/ExchangeRate",
+                                "description": "Exchange rate information"
+                            }
+                        ]
+                    },
+                    "expires_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time",
+                        "description": "Invoice expiration timestamp"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Unique invoice identifier",
+                        "example": "inv_clxyz123abc"
+                    },
+                    "network_id": {
+                        "$ref": "#/components/schemas/NetworkId",
+                        "description": "Blockchain network identifier"
+                    },
+                    "payment_intent": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/InvoicePaymentIntent",
+                                "description": "Associated payment intent details"
+                            }
+                        ]
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/InvoiceStatus",
+                        "description": "Current invoice status"
+                    },
+                    "store": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/StoreBranding",
+                                "description": "Store branding information"
+                            }
+                        ]
+                    },
+                    "store_id": {
+                        "type": "string",
+                        "description": "Store identifier",
+                        "example": "store_123"
+                    },
+                    "transactions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/InvoiceTransaction"
+                        },
+                        "description": "List of associated blockchain transactions"
+                    }
+                }
+            },
+            "InvoicePaymentIntent": {
+                "type": "object",
+                "description": "Minimal payment intent info associated with an invoice",
+                "required": [
+                    "id"
+                ],
+                "properties": {
+                    "external_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Merchant custom external order ID",
+                        "example": "order_456"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "PaymentIntent identifier",
+                        "example": "pay_123"
+                    },
+                    "redirect_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Redirect URL after payment",
+                        "example": "https://example.com/success"
+                    }
+                }
+            },
+            "InvoiceStatus": {
+                "type": "string",
+                "description": "Invoice status enumeration matching gRPC billing shared InvoiceStatus",
+                "enum": [
+                    "AWAITING_PAYMENT",
+                    "PAID",
+                    "CONFIRMING",
+                    "EXPIRED"
+                ]
+            },
+            "InvoiceTransaction": {
+                "type": "object",
+                "description": "Invoice transaction DTO matching gRPC InvoiceTransaction",
+                "required": [
+                    "block_number"
+                ],
+                "properties": {
+                    "amount": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Money",
+                                "description": "Transaction amount"
+                            }
+                        ]
+                    },
+                    "block_number": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Blockchain block number",
+                        "example": 12345678,
+                        "minimum": 0
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time",
+                        "description": "Transaction timestamp"
+                    },
+                    "from_address": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/CryptoAddress",
+                                "description": "Sender address"
+                            }
+                        ]
+                    },
+                    "transaction_id": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/CryptoTransactionHash",
+                                "description": "Transaction ID / hash"
+                            }
+                        ]
+                    }
+                }
+            },
+            "ListAssetsResponse": {
+                "type": "object",
+                "description": "Response returned when listing active platform assets.",
+                "required": [
+                    "assets"
+                ],
+                "properties": {
+                    "assets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AssetDto"
+                        }
+                    }
+                }
+            },
+            "ListStoreAssetsResponse": {
+                "type": "object",
+                "description": "Response returned when listing store assets publicly",
+                "required": [
+                    "store_assets"
+                ],
+                "properties": {
+                    "store_assets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/StoreAssetDto"
+                        }
+                    }
+                }
+            },
+            "Money": {
+                "type": "object",
+                "description": "Money representation matching gRPC shared Money type",
+                "required": [
+                    "currency",
+                    "decimals",
+                    "atomic",
+                    "formatted",
+                    "display"
+                ],
+                "properties": {
+                    "atomic": {
+                        "type": "string",
+                        "description": "Atomic integer amount as string",
+                        "example": "1000000"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "description": "Currency code (e.g., USD, TRX)",
+                        "example": "USD"
+                    },
+                    "decimals": {
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Number of decimal places",
+                        "example": 6,
+                        "minimum": 0
+                    },
+                    "display": {
+                        "type": "string",
+                        "description": "Human-readable display string",
+                        "example": "1.000000 USD"
+                    },
+                    "formatted": {
+                        "type": "string",
+                        "description": "Formatted decimal amount as string",
+                        "example": "1.000000"
+                    }
+                }
+            },
+            "NetworkId": {
+                "type": "string",
+                "description": "Network identifier",
+                "enum": [
+                    "TRON_MAINNET",
+                    "TRON_NILE",
+                    "BSC_MAINNET",
+                    "BSC_TESTNET",
+                    "ETH_MAINNET",
+                    "ETH_SEPOLIA",
+                    "POL_MAINNET",
+                    "POL_AMOY",
+                    "BTC_MAINNET",
+                    "BTC_TESTNET",
+                    "LTC_MAINNET",
+                    "LTC_TESTNET",
+                    "SOL_MAINNET",
+                    "SOL_DEVNET"
+                ]
+            },
+            "PaymentIntentDto": {
+                "type": "object",
+                "description": "PaymentIntent response DTO matching gRPC PaymentIntent message",
+                "required": [
+                    "id",
+                    "store_id",
+                    "pricing_currency",
+                    "status",
+                    "checkout_url"
+                ],
+                "properties": {
+                    "checkout_url": {
+                        "type": "string",
+                        "description": "Hosted checkout URL",
+                        "example": "https://checkout.jamsrpay.com/p/pay_123"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time",
+                        "description": "PaymentIntent creation timestamp"
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Optional payment description",
+                        "example": "Payment for goods"
+                    },
+                    "expires_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time",
+                        "description": "PaymentIntent expiration timestamp"
+                    },
+                    "external_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Merchant's custom order identifier",
+                        "example": "order_456"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Unique payment identifier",
+                        "example": "pay_clxyz123abc"
+                    },
+                    "payment_title": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Optional custom payment title",
+                        "example": "Order #123"
+                    },
+                    "pricing_amount": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Money",
+                                "description": "Pricing amount breakdown"
+                            }
+                        ]
+                    },
+                    "pricing_currency": {
+                        "$ref": "#/components/schemas/PricingCurrency",
+                        "description": "Base currency for the payment"
+                    },
+                    "redirect_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "URL to redirect on successful payment",
+                        "example": "https://example.com/success"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PaymentIntentStatus",
+                        "description": "Current payment intent status"
+                    },
+                    "store": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/StoreBranding",
+                                "description": "Store branding information"
+                            }
+                        ]
+                    },
+                    "store_id": {
+                        "type": "string",
+                        "description": "Store identifier",
+                        "example": "store_123"
+                    }
+                }
+            },
+            "PaymentIntentStatus": {
+                "type": "string",
+                "description": "Payment intent status enumeration matching gRPC billing payment intent PaymentIntentStatus",
+                "enum": [
+                    "AWAITING_PAYMENT",
+                    "SUCCEEDED",
+                    "EXPIRED"
+                ]
+            },
+            "PricingCurrency": {
+                "oneOf": [
+                    {
+                        "$ref": "#/components/schemas/FiatCurrencyId",
+                        "description": "Fiat pricing currency"
+                    },
+                    {
+                        "$ref": "#/components/schemas/AssetId",
+                        "description": "Cryptocurrency pricing currency"
+                    }
+                ],
+                "description": "Pricing currency matching gRPC billing.shared.v1.PricingCurrency (fiat + crypto)"
+            },
+            "StoreAssetDto": {
+                "type": "object",
+                "description": "Public view of a Store Asset",
+                "required": [
+                    "asset_id",
+                    "network_id"
+                ],
+                "properties": {
+                    "asset_id": {
+                        "$ref": "#/components/schemas/AssetId"
+                    },
+                    "network_id": {
+                        "$ref": "#/components/schemas/NetworkId"
+                    }
+                }
+            },
+            "StoreBranding": {
+                "type": "object",
+                "description": "Store branding information",
+                "required": [
+                    "id",
+                    "display_name"
+                ],
+                "properties": {
+                    "display_name": {
+                        "type": "string",
+                        "description": "Store display name",
+                        "example": "My Store"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Store identifier",
+                        "example": "store_123"
+                    },
+                    "logo_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Store logo URL",
+                        "example": "https://example.com/logo.png"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Invoices",
+            "description": "Invoice and checkout endpoints"
+        },
+        {
+            "name": "Payment Intents",
+            "description": "Payment intent endpoints"
+        },
+        {
+            "name": "Store Assets",
+            "description": "Store assets endpoints"
+        },
+        {
+            "name": "Assets",
+            "description": "Platform cryptocurrency assets endpoints"
+        }
+    ]
+}

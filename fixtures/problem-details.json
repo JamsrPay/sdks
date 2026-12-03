@@ -1,0 +1,209 @@
+{
+  "description": "Cross-SDK error normalization conformance vectors covering billing-service RFC 7807 ProblemDetails and asset/store ApiErrorPayload formats.",
+  "cases": [
+    {
+      "name": "billing_validation_error",
+      "httpStatus": 400,
+      "contentType": "application/problem+json",
+      "headers": {
+        "x-request-id": "req_01JABC123"
+      },
+      "body": {
+        "type": "https://errors.jamsrpay.com/validation-error",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "pricing_amount must be a positive decimal string",
+        "code": "VALIDATION_ERROR",
+        "request_id": "req_01JABC123"
+      },
+      "expected": {
+        "status": 400,
+        "code": "VALIDATION_ERROR",
+        "message": "pricing_amount must be a positive decimal string",
+        "title": "Bad Request",
+        "type": "https://errors.jamsrpay.com/validation-error",
+        "requestId": "req_01JABC123",
+        "retryable": false,
+        "retryAfterSeconds": null
+      }
+    },
+    {
+      "name": "billing_unauthorized",
+      "httpStatus": 401,
+      "contentType": "application/problem+json",
+      "headers": {
+        "x-request-id": "req_01JAUTH401"
+      },
+      "body": {
+        "type": "https://errors.jamsrpay.com/unauthorized",
+        "title": "Unauthorized",
+        "status": 401,
+        "detail": "Missing or invalid API key",
+        "code": "UNAUTHORIZED",
+        "request_id": "req_01JAUTH401"
+      },
+      "expected": {
+        "status": 401,
+        "code": "UNAUTHORIZED",
+        "message": "Missing or invalid API key",
+        "title": "Unauthorized",
+        "type": "https://errors.jamsrpay.com/unauthorized",
+        "requestId": "req_01JAUTH401",
+        "retryable": false,
+        "retryAfterSeconds": null
+      }
+    },
+    {
+      "name": "billing_idempotency_conflict_in_flight",
+      "httpStatus": 409,
+      "contentType": "application/problem+json",
+      "headers": {
+        "retry-after": "2",
+        "x-request-id": "req_01JLOCK409"
+      },
+      "body": {
+        "type": "https://errors.jamsrpay.com/conflict",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "A request with this Idempotency-Key is currently in progress",
+        "code": "IDEMPOTENCY_IN_PROGRESS",
+        "request_id": "req_01JLOCK409"
+      },
+      "expected": {
+        "status": 409,
+        "code": "IDEMPOTENCY_IN_PROGRESS",
+        "message": "A request with this Idempotency-Key is currently in progress",
+        "title": "Conflict",
+        "type": "https://errors.jamsrpay.com/conflict",
+        "requestId": "req_01JLOCK409",
+        "retryable": true,
+        "retryAfterSeconds": 2
+      }
+    },
+    {
+      "name": "billing_idempotency_payload_mismatch",
+      "httpStatus": 422,
+      "contentType": "application/problem+json",
+      "headers": {
+        "x-request-id": "req_01JMATCH422"
+      },
+      "body": {
+        "type": "https://errors.jamsrpay.com/unprocessable-entity",
+        "title": "Unprocessable Entity",
+        "status": 422,
+        "detail": "Idempotency-Key reused with different request parameters",
+        "code": "IDEMPOTENCY_KEY_REUSED",
+        "request_id": "req_01JMATCH422"
+      },
+      "expected": {
+        "status": 422,
+        "code": "IDEMPOTENCY_KEY_REUSED",
+        "message": "Idempotency-Key reused with different request parameters",
+        "title": "Unprocessable Entity",
+        "type": "https://errors.jamsrpay.com/unprocessable-entity",
+        "requestId": "req_01JMATCH422",
+        "retryable": false,
+        "retryAfterSeconds": null
+      }
+    },
+    {
+      "name": "billing_rate_limited",
+      "httpStatus": 429,
+      "contentType": "application/problem+json",
+      "headers": {
+        "retry-after": "5",
+        "x-request-id": "req_01JRATE429"
+      },
+      "body": {
+        "type": "https://errors.jamsrpay.com/rate-limited",
+        "title": "Too Many Requests",
+        "status": 429,
+        "detail": "Rate limit exceeded",
+        "code": "RATE_LIMITED",
+        "request_id": "req_01JRATE429"
+      },
+      "expected": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "message": "Rate limit exceeded",
+        "title": "Too Many Requests",
+        "type": "https://errors.jamsrpay.com/rate-limited",
+        "requestId": "req_01JRATE429",
+        "retryable": true,
+        "retryAfterSeconds": 5
+      }
+    },
+    {
+      "name": "billing_internal_server_error",
+      "httpStatus": 500,
+      "contentType": "application/problem+json",
+      "headers": {
+        "x-request-id": "req_01JERR500"
+      },
+      "body": {
+        "type": "https://errors.jamsrpay.com/internal-error",
+        "title": "Internal Server Error",
+        "status": 500,
+        "detail": "Upstream service temporarily unavailable",
+        "code": "INTERNAL_ERROR",
+        "request_id": "req_01JERR500"
+      },
+      "expected": {
+        "status": 500,
+        "code": "INTERNAL_ERROR",
+        "message": "Upstream service temporarily unavailable",
+        "title": "Internal Server Error",
+        "type": "https://errors.jamsrpay.com/internal-error",
+        "requestId": "req_01JERR500",
+        "retryable": true,
+        "retryAfterSeconds": null
+      }
+    },
+    {
+      "name": "asset_not_found_payload",
+      "httpStatus": 404,
+      "contentType": "application/json",
+      "headers": {
+        "x-request-id": "req_asset_404"
+      },
+      "body": {
+        "code": "NOT_FOUND",
+        "message": "Asset not found: DOGE"
+      },
+      "expected": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "message": "Asset not found: DOGE",
+        "title": null,
+        "type": null,
+        "requestId": "req_asset_404",
+        "retryable": false,
+        "retryAfterSeconds": null
+      }
+    },
+    {
+      "name": "store_invalid_store_id_with_field",
+      "httpStatus": 400,
+      "contentType": "application/json",
+      "headers": {
+        "x-request-id": "req_store_400"
+      },
+      "body": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid store ID format",
+        "field": "store_id"
+      },
+      "expected": {
+        "status": 400,
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid store ID format",
+        "field": "store_id",
+        "title": null,
+        "type": null,
+        "requestId": "req_store_400",
+        "retryable": false,
+        "retryAfterSeconds": null
+      }
+    }
+  ]
+}
