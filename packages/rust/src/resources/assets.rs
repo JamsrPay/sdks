@@ -17,7 +17,10 @@ impl AssetsResource {
         Self { http }
     }
 
-    pub async fn list(&self, options: Option<&RequestOptions>) -> Result<Vec<Asset>, JamsrPayError> {
+    pub async fn list(
+        &self,
+        options: Option<&RequestOptions>,
+    ) -> Result<Vec<Asset>, JamsrPayError> {
         let resp: ListAssetsResponse = self
             .http
             .request_json::<(), ListAssetsResponse>(

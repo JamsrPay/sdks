@@ -9,6 +9,7 @@ description = "Official zero-dependency Python SDK for the JamsrPay cryptocurren
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "JamsrPay", email = "dev@jamsrpay.cloud" }]
 keywords = ["jamsrpay", "crypto", "payments", "invoices", "webhooks"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -27,6 +28,8 @@ dependencies = []
 [project.urls]
 Documentation = "https://docs.jamsrpay.cloud"
 Homepage = "https://jamsrpay.cloud"
+Repository = "https://github.com/jamsrpay-org/sdks"
+Issues = "https://github.com/jamsrpay-org/sdks/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

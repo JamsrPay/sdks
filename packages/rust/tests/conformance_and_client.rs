@@ -3,9 +3,9 @@ use std::{collections::HashSet, path::PathBuf, sync::Arc};
 use jamsrpay::{
     construct_webhook_event, normalize_api_error, sign_webhook_payload, AssetId, AssetStatus,
     AssetType, ClientConfig, CreateInvoiceForPaymentIntentInput, CreateInvoiceInput,
-    CreatePaymentIntentInput, Environment, FiatCurrencyId, InvoiceAdditionalStatus,
-    InvoiceStatus, JamsrPay, JamsrPayError, Money, NetworkId, PaymentIntentStatus,
-    WebhookMoney, PRODUCTION_BASE_URL, SANDBOX_BASE_URL,
+    CreatePaymentIntentInput, Environment, FiatCurrencyId, InvoiceAdditionalStatus, InvoiceStatus,
+    JamsrPay, JamsrPayError, Money, NetworkId, PaymentIntentStatus, WebhookMoney,
+    PRODUCTION_BASE_URL, SANDBOX_BASE_URL,
 };
 use reqwest::header::HeaderMap;
 use serde::Deserialize;
@@ -125,7 +125,8 @@ fn test_webhook_signature_fixtures() {
 
     let payload = br#"{"type":"invoice.expired","data":{"invoice_id":"inv_1","store_id":"str_1"}}"#;
     let sig = sign_webhook_payload(payload, "whsec_test_rs", 1764768000).unwrap();
-    let ev = construct_webhook_event(payload, &sig, "whsec_test_rs", 300, Some(1764768010)).unwrap();
+    let ev =
+        construct_webhook_event(payload, &sig, "whsec_test_rs", 300, Some(1764768010)).unwrap();
     assert_eq!(ev.event_type(), "invoice.expired");
 }
 
@@ -162,7 +163,11 @@ fn test_problem_details_and_money_and_openapi_enums() {
         if case.kind == "rest_money" {
             let parsed: Money = serde_json::from_value(case.json).unwrap();
             assert_eq!(parsed.atomic, case.expected["atomic"], "{}", case.name);
-            assert_eq!(parsed.formatted, case.expected["formatted"], "{}", case.name);
+            assert_eq!(
+                parsed.formatted, case.expected["formatted"],
+                "{}",
+                case.name
+            );
         } else {
             let parsed: WebhookMoney = serde_json::from_value(case.json).unwrap();
             assert_eq!(parsed.atomic, case.expected["atomic"], "{}", case.name);
@@ -378,7 +383,8 @@ async fn test_client_config_retries_resources_and_sse() {
                     );
                     let _ = stream.write_all(resp.as_bytes()).await;
                 } else if method == "GET" && path == "/v1/store-assets/store_123" {
-                    let body = r#"{"store_assets":[{"asset_id":"USDT","network_id":"TRON_MAINNET"}]}"#;
+                    let body =
+                        r#"{"store_assets":[{"asset_id":"USDT","network_id":"TRON_MAINNET"}]}"#;
                     let resp = format!(
                         "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
                         body.len(),
@@ -429,7 +435,10 @@ async fn test_client_config_retries_resources_and_sse() {
 
     let intent = client
         .payment_intents()
-        .create(&CreatePaymentIntentInput::new("49.99", FiatCurrencyId::Usd), None)
+        .create(
+            &CreatePaymentIntentInput::new("49.99", FiatCurrencyId::Usd),
+            None,
+        )
         .await
         .unwrap();
     assert_eq!(intent.id, "pi_1");

@@ -18,6 +18,21 @@
     </license>
   </licenses>
 
+  <developers>
+    <developer>
+      <name>JamsrPay</name>
+      <email>dev@jamsrpay.cloud</email>
+      <organization>JamsrPay</organization>
+      <organizationUrl>https://jamsrpay.cloud</organizationUrl>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:git://github.com/jamsrpay-org/sdks.git</connection>
+    <developerConnection>scm:git:ssh://github.com:jamsrpay-org/sdks.git</developerConnection>
+    <url>https://github.com/jamsrpay-org/sdks/tree/main/packages/java</url>
+  </scm>
+
   <properties>
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>

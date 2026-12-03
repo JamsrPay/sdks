@@ -41,12 +41,20 @@ function assertSame(mixed $expected, mixed $actual, string $msg): void
 
 function loadSdkJson(string $rel): array
 {
-    $path = __DIR__ . '/../../../' . $rel;
-    $raw = file_get_contents($path);
-    assertTrue($raw !== false, "read {$path}");
-    $decoded = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
-    assertTrue(is_array($decoded), "json object {$path}");
-    return $decoded;
+    $candidates = [
+        __DIR__ . '/../../../' . $rel,
+        __DIR__ . '/conformance/' . $rel,
+    ];
+    foreach ($candidates as $path) {
+        if (is_file($path)) {
+            $raw = file_get_contents($path);
+            assertTrue($raw !== false, "read {$path}");
+            $decoded = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+            assertTrue(is_array($decoded), "json object {$path}");
+            return $decoded;
+        }
+    }
+    throw new RuntimeException("Unable to locate conformance file {$rel}");
 }
 
 final class MockTransport implements TransportInterface

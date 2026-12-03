@@ -23,7 +23,7 @@ Every SDK shares the pinned OpenAPI contract (`specs/`), validates against all c
 | **TypeScript / JS** | [`packages/typescript`](packages/typescript) | Node.js >= 20, Bun, Deno, Edge | `@jamsrpay/sdk` |
 | **Python** | [`packages/python`](packages/python) | Python >= 3.10 (Sync + Async) | `jamsrpay` |
 | **PHP** | [`packages/php`](packages/php) | PHP >= 8.1 / Composer | `jamsrpay/jamsrpay-php` |
-| **Go** | [`packages/go`](packages/go) | Go >= 1.21 | `github.com/jamsrpay/jamsrpay-go` |
+| **Go** | [`packages/go`](packages/go) | Go >= 1.21 | `github.com/jamsrpay-org/jamsrpay-go` |
 | **Ruby** | [`packages/ruby`](packages/ruby) | Ruby >= 2.6 | `jamsrpay` |
 | **Rust** | [`packages/rust`](packages/rust) | Async Rust (`tokio` + `reqwest`) | `jamsrpay` |
 | **C# / .NET** | [`packages/dotnet`](packages/dotnet) | .NET (`net10.0`) | `JamsrPay` |
@@ -61,7 +61,9 @@ sdks/
 
 API keys are automatically inspected by prefix (`apisec_live_*` / `apisec_test_*`) to select the environment unless explicitly overridden via `environment` or `baseUrl`.
 
-## Spec Sync & Verification
+## Spec Sync, Distribution & Verification
+
+See [`DISTRIBUTION.md`](DISTRIBUTION.md) for registry coordinates, tag patterns (`ts/v*`, `py/v*`, `go/v*`, etc.), and automated Go/PHP mirror repository syncing.
 
 ```bash
 ./scripts/sync-spec.sh

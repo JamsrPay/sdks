@@ -1,3 +1,3 @@
-module github.com/jamsrpay/jamsrpay-go
+module github.com/jamsrpay-org/jamsrpay-go
 
 go 1.21

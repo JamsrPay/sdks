@@ -4,9 +4,7 @@ use crate::{
     config::RequestOptions,
     errors::JamsrPayError,
     http::{encode_path_segment, HttpClient},
-    types::{
-        CreateInvoiceForPaymentIntentInput, CreatePaymentIntentInput, Invoice, PaymentIntent,
-    },
+    types::{CreateInvoiceForPaymentIntentInput, CreatePaymentIntentInput, Invoice, PaymentIntent},
 };
 
 #[derive(Debug, Clone)]

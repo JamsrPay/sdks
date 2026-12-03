@@ -4,8 +4,13 @@ version = "0.1.0"
 edition = "2021"
 description = "Official async Rust SDK for the JamsrPay cryptocurrency payment gateway."
 license = "MIT"
+readme = "README.md"
+homepage = "https://jamsrpay.cloud"
+documentation = "https://docs.jamsrpay.cloud"
+repository = "https://github.com/jamsrpay-org/sdks"
 keywords = ["jamsrpay", "crypto", "payments", "invoices", "webhooks"]
 categories = ["api-bindings", "cryptography", "web-programming::http-client"]
+exclude = ["target/"]
 
 [dependencies]
 futures-core = "0.3.31"

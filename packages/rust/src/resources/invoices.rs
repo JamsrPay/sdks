@@ -24,7 +24,14 @@ impl InvoicesResource {
         options: Option<&RequestOptions>,
     ) -> Result<Invoice, JamsrPayError> {
         self.http
-            .request_json(Method::POST, "/v1/invoices", Some(input), true, true, options)
+            .request_json(
+                Method::POST,
+                "/v1/invoices",
+                Some(input),
+                true,
+                true,
+                options,
+            )
             .await
     }
 

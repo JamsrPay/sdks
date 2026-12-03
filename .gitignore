@@ -3,6 +3,7 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+*.tgz
 *.log
 .env
 .env.*
@@ -17,12 +18,16 @@ __pycache__/
 vendor/
 .phpunit.cache/
 
+# Ruby
+*.gem
+
 # Rust
 target/
 
 # .NET
 packages/dotnet/**/bin/
 packages/dotnet/**/obj/
+packages/dotnet/nupkg/
 
 # Java / Kotlin JVM
 *.class

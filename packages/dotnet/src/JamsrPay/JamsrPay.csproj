@@ -6,7 +6,20 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PackageId>JamsrPay</PackageId>
     <Version>0.1.0</Version>
+    <Authors>JamsrPay</Authors>
+    <Company>JamsrPay</Company>
     <Description>Official zero-dependency .NET SDK for the JamsrPay cryptocurrency payment gateway.</Description>
+    <PackageProjectUrl>https://jamsrpay.cloud</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/jamsrpay-org/sdks</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>jamsrpay;crypto;payments;invoices;webhooks</PackageTags>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>

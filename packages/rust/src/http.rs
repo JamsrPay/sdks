@@ -127,7 +127,9 @@ impl HttpClient {
             )));
         }
 
-        let timeout = options.and_then(|o| o.timeout).unwrap_or(self.config.timeout);
+        let timeout = options
+            .and_then(|o| o.timeout)
+            .unwrap_or(self.config.timeout);
         if timeout.is_zero() {
             return Err(JamsrPayError::Config(
                 "request timeout must be greater than zero".to_owned(),

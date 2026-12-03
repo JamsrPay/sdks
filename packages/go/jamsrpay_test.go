@@ -13,17 +13,23 @@ import (
 	"testing"
 	"time"
 
-	jamsrpay "github.com/jamsrpay/jamsrpay-go"
+	jamsrpay "github.com/jamsrpay-org/jamsrpay-go"
 )
 
 func loadSDKFile(t *testing.T, rel string) []byte {
 	t.Helper()
-	path := filepath.Join("..", "..", rel)
-	data, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatalf("failed reading %s: %v", path, err)
+	candidates := []string{
+		filepath.Join("..", "..", rel),
+		filepath.Join("testdata", "conformance", rel),
 	}
-	return data
+	for _, path := range candidates {
+		data, err := os.ReadFile(path)
+		if err == nil {
+			return data
+		}
+	}
+	t.Fatalf("failed reading %s from monorepo or testdata/conformance", rel)
+	return nil
 }
 
 func TestConformanceFixtures(t *testing.T) {

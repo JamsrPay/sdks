@@ -19,7 +19,7 @@ echo "=== [2/8] Python SDK (jamsrpay) ==="
   PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
 )
 
-echo "=== [3/8] Go SDK (github.com/jamsrpay/jamsrpay-go) ==="
+echo "=== [3/8] Go SDK (github.com/jamsrpay-org/jamsrpay-go) ==="
 (
   cd "${ROOT_DIR}/packages/go"
   go vet ./...
