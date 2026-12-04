@@ -203,11 +203,7 @@ jobs:
             fi
           done
 
-          if ! mvn -B clean deploy -Prelease; then
-            echo "--- Public signature packet info ---"
-            gpg --list-packets target/jamsrpay-java-0.1.0.jar.asc || true
-            exit 1
-          fi
+          mvn -B clean deploy -Prelease
       - name: Publish GitHub Release artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
