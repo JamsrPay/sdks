@@ -33,7 +33,7 @@ Go modules (`go.mod` + `vX.Y.Z` SemVer tags) and Packagist Composer packages exp
 1. Create public GitHub repositories `JamsrPay/jamsrpay-go` and `JamsrPay/jamsrpay-php`.
 2. Add repository secret `SDK_MIRROR_TOKEN` (PAT or GitHub App token with `contents:write` on `jamsrpay-go` and `jamsrpay-php`).
 3. Configure registry publishing credentials/OIDC:
-   - npm Trusted Publishing (or `NPM_TOKEN`) for `@jamsrpay/sdk`
+   - npm Trusted Publishing (OIDC) for `@jamsrpay/sdk` (after initial `npm publish --access public`)
    - PyPI Trusted Publishers for `jamsrpay`
    - `CARGO_REGISTRY_TOKEN` for `jamsrpay`
    - `RUBYGEMS_API_KEY` for `jamsrpay`
