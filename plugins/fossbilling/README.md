@@ -9,5 +9,5 @@ Official FOSSBilling crypto payment gateway powered by `jamsrpay/jamsrpay-php`.
 
 ## Test
 ```bash
-php plugins/fossbilling/tests/FossbillingPluginTest.php
+php plugins/fossbilling/tests/FossBillingPluginTest.php
 ```
