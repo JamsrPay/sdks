@@ -215,7 +215,7 @@ public sealed class CreatePaymentIntentRequest
     public string? Description { get; set; }
 }
 
-public sealed class CreateInvoiceForPaymentIntentRequest
+public sealed class CreateInvoiceForPaymentRequest
 {
     [JsonPropertyName("asset_id")]
     public required AssetId AssetId { get; set; }

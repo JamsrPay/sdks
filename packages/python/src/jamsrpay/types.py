@@ -33,7 +33,7 @@ class FiatCurrencyId(str, Enum):
     PHP = "PHP"
 
 
-PricingCurrency = Union[FiatCurrencyId, AssetId, str]
+PricingCurrency = Union[FiatCurrencyId, AssetId]
 
 
 class NetworkId(str, Enum):

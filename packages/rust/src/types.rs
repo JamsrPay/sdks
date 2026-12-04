@@ -372,9 +372,18 @@ impl CreatePaymentIntentInput {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct CreateInvoiceForPaymentIntentInput {
+pub struct CreateInvoiceForPaymentInput {
     pub asset_id: AssetId,
     pub network_id: NetworkId,
+}
+
+impl CreateInvoiceForPaymentInput {
+    pub fn new(asset_id: AssetId, network_id: NetworkId) -> Self {
+        Self {
+            asset_id,
+            network_id,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

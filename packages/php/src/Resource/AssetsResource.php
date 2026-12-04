@@ -28,10 +28,9 @@ final class AssetsResource
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */
-    public function get(AssetId|string $assetId, array $options = []): array
+    public function get(AssetId $assetId, array $options = []): array
     {
-        $raw = $assetId instanceof AssetId ? $assetId->value : $assetId;
-        $id = HttpClient::requirePathParam($raw, 'assetId');
+        $id = HttpClient::requirePathParam($assetId->value, 'assetId');
         return $this->http->requestJson('GET', "/v1/assets/{$id}", null, false, false, $options);
     }
 }

@@ -5,7 +5,7 @@ from typing import Any, Optional
 
 from ..config import RequestOptions
 from ..http import HttpClient, require_path_param
-from ..types import Asset, _enum_val
+from ..types import Asset, AssetId, _enum_val
 
 
 class AssetsResource:
@@ -25,7 +25,7 @@ class AssetsResource:
 
     def get(
         self,
-        asset_id: Any,
+        asset_id: AssetId,
         *,
         options: Optional[RequestOptions] = None,
     ) -> Asset:
@@ -50,7 +50,7 @@ class AsyncAssetsResource:
 
     async def get(
         self,
-        asset_id: Any,
+        asset_id: AssetId,
         *,
         options: Optional[RequestOptions] = None,
     ) -> Asset:

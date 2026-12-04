@@ -20,7 +20,7 @@ pub use errors::{
 pub use sse::InvoiceEventStream;
 pub use types::{
     Asset, AssetId, AssetStatus, AssetType, ConfirmationDetails,
-    CreateInvoiceForPaymentIntentInput, CreateInvoiceInput, CreatePaymentIntentInput,
+    CreateInvoiceForPaymentInput, CreateInvoiceInput, CreatePaymentIntentInput,
     CryptoAddress, CryptoTransactionHash, ExchangeRate, FiatCurrencyId, Invoice,
     InvoiceAdditionalStatus, InvoiceAmounts, InvoiceConfirmationStartedWebhookData,
     InvoiceCreatedWebhookData, InvoiceExpiredWebhookData, InvoicePaidWebhookData,

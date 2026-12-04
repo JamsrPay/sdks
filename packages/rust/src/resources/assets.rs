@@ -40,15 +40,7 @@ impl AssetsResource {
         asset_id: AssetId,
         options: Option<&RequestOptions>,
     ) -> Result<Asset, JamsrPayError> {
-        self.get_by_str(asset_id.as_str(), options).await
-    }
-
-    pub async fn get_by_str(
-        &self,
-        asset_id: &str,
-        options: Option<&RequestOptions>,
-    ) -> Result<Asset, JamsrPayError> {
-        let id = encode_path_segment(asset_id, "asset_id")?;
+        let id = encode_path_segment(asset_id.as_str(), "asset_id")?;
         self.http
             .request_json::<(), Asset>(
                 Method::GET,

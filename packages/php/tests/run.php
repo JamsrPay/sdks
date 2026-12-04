@@ -215,6 +215,9 @@ $tests['client config, retries, resources, and SSE'] = static function (): void 
             if (str_ends_with($req->url, '/v1/assets')) {
                 return new HttpResponse(200, [], '{"assets":[{"id":"USDT","symbol":"USDT","name":"Tether","type":"TOKEN","status":"ACTIVE","logo":"x"}]}');
             }
+            if (str_ends_with($req->url, '/v1/assets/USDT')) {
+                return new HttpResponse(200, [], '{"id":"USDT","symbol":"USDT","name":"Tether","type":"TOKEN","status":"ACTIVE","logo":"x"}');
+            }
             if (str_ends_with($req->url, '/v1/store-assets/store_123')) {
                 return new HttpResponse(200, [], '{"store_assets":[{"asset_id":"USDT","network_id":"TRON_MAINNET"}]}');
             }
@@ -245,17 +248,18 @@ $tests['client config, retries, resources, and SSE'] = static function (): void 
     assertSame(2, $attempts, 'retried once on 409');
     assertSame($mock->requests[0]->headers['Idempotency-Key'], $mock->requests[1]->headers['Idempotency-Key'], 'reused idempotency key');
 
-    $pi = $client->paymentIntents->create(['pricing_amount' => '10', 'pricing_currency' => 'USD']);
+    $pi = $client->paymentIntents->create(['pricing_amount' => '10', 'pricing_currency' => FiatCurrencyId::USD]);
     assertSame('pi_1', $pi['id'], 'payment intent created');
 
     $public = new JamsrPayClient(null, ['environment' => 'sandbox'], $mock, static function (int $_ms): void {});
-    $piInv = $public->paymentIntents->createInvoice('pi_1', [
+    $piInv = $public->invoices->createForPayment('pi_1', [
         'asset_id' => AssetId::BTC,
         'network_id' => NetworkId::BTC_TESTNET,
     ]);
-    assertSame('inv_2', $piInv['id'], 'public payment intent createInvoice');
+    assertSame('inv_2', $piInv['id'], 'public invoice createForPayment');
 
     assertSame('USDT', $public->assets->list()[0]['id'], 'assets list');
+    assertSame('Tether', $public->assets->get(AssetId::USDT)['name'], 'assets get');
     assertSame('TRON_MAINNET', $public->storeAssets->list('store_123')[0]['network_id'], 'store assets list');
 
     $events = $public->invoices->streamEvents('inv_1');

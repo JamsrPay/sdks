@@ -343,7 +343,7 @@ func TestConfigAndClientEndToEnd(t *testing.T) {
 		t.Fatal("expected ConfigError without apiKey")
 	}
 
-	inv2, err := publicClient.PaymentIntents.CreateInvoice(ctx, "pi_1", jamsrpay.CreateInvoiceForPaymentIntentParams{
+	inv2, err := publicClient.Invoices.CreateForPayment(ctx, "pi_1", jamsrpay.CreateInvoiceForPaymentParams{
 		AssetID:   jamsrpay.AssetBTC,
 		NetworkID: jamsrpay.NetworkBtcTestnet,
 	})

@@ -2,7 +2,7 @@ use std::{collections::HashSet, path::PathBuf, sync::Arc};
 
 use jamsrpay::{
     construct_webhook_event, normalize_api_error, sign_webhook_payload, AssetId, AssetStatus,
-    AssetType, ClientConfig, CreateInvoiceForPaymentIntentInput, CreateInvoiceInput,
+    AssetType, ClientConfig, CreateInvoiceForPaymentInput, CreateInvoiceInput,
     CreatePaymentIntentInput, Environment, FiatCurrencyId, InvoiceAdditionalStatus, InvoiceStatus,
     JamsrPay, JamsrPayError, Money, NetworkId, PaymentIntentStatus, WebhookMoney,
     PRODUCTION_BASE_URL, SANDBOX_BASE_URL,
@@ -467,13 +467,10 @@ async fn test_client_config_retries_resources_and_sse() {
     ));
 
     let pi_inv = public_client
-        .payment_intents()
-        .create_invoice(
+        .invoices()
+        .create_for_payment(
             "pi_1",
-            &CreateInvoiceForPaymentIntentInput {
-                asset_id: AssetId::Btc,
-                network_id: NetworkId::BtcTestnet,
-            },
+            &CreateInvoiceForPaymentInput::new(AssetId::Btc, NetworkId::BtcTestnet),
             None,
         )
         .await

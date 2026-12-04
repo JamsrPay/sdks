@@ -34,15 +34,14 @@ public final class AssetsResource {
     }
 
     public Asset get(AssetId assetId) {
-        return get(assetId.name(), null);
-    }
-
-    public Asset get(String assetId) {
         return get(assetId, null);
     }
 
-    public Asset get(String assetId, RequestOptions options) {
-        String id = HttpTransport.requirePathParam(assetId, "assetId");
+    public Asset get(AssetId assetId, RequestOptions options) {
+        if (assetId == null) {
+            throw new IllegalArgumentException("assetId is required.");
+        }
+        String id = HttpTransport.requirePathParam(assetId.name(), "assetId");
         return Asset.fromMap(http.requestJson("GET", "/v1/assets/" + id, null, false, false, options));
     }
 }

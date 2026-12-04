@@ -16,14 +16,14 @@ JamsrPayClient client = JamsrPayClient.builder()
 PaymentIntent intent = client.paymentIntents().create(
     CreatePaymentIntentRequest.builder()
         .pricingAmount("49.99")
-        .pricingCurrency(FiatCurrencyId.USD.name())
+        .pricingCurrency(FiatCurrencyId.USD)
         .paymentTitle("Order #1042")
         .build()
 );
 
-Invoice invoice = client.paymentIntents().createInvoice(
+Invoice invoice = client.invoices().createForPayment(
     intent.id(),
-    new CreateInvoiceForPaymentIntentRequest(AssetId.USDT, NetworkId.TRON_MAINNET)
+    new CreateInvoiceForPaymentRequest(AssetId.USDT, NetworkId.TRON_MAINNET)
 );
 ```
 

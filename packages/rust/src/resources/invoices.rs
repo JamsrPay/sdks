@@ -5,7 +5,7 @@ use crate::{
     errors::JamsrPayError,
     http::{encode_path_segment, HttpClient},
     sse::InvoiceEventStream,
-    types::{CreateInvoiceInput, Invoice},
+    types::{CreateInvoiceForPaymentInput, CreateInvoiceInput, Invoice},
 };
 
 #[derive(Debug, Clone)]
@@ -29,6 +29,25 @@ impl InvoicesResource {
                 "/v1/invoices",
                 Some(input),
                 true,
+                true,
+                options,
+            )
+            .await
+    }
+
+    pub async fn create_for_payment(
+        &self,
+        payment_intent_id: &str,
+        input: &CreateInvoiceForPaymentInput,
+        options: Option<&RequestOptions>,
+    ) -> Result<Invoice, JamsrPayError> {
+        let id = encode_path_segment(payment_intent_id, "payment_intent_id")?;
+        self.http
+            .request_json(
+                Method::POST,
+                &format!("/v1/payment-intents/{id}/invoices"),
+                Some(input),
+                false,
                 true,
                 options,
             )

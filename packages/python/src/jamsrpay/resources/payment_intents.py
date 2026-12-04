@@ -5,7 +5,7 @@ from typing import Any, Optional
 
 from ..config import RequestOptions
 from ..http import HttpClient, require_path_param
-from ..types import Invoice, PaymentIntent, _enum_val
+from ..types import PaymentIntent, PricingCurrency, _enum_val
 
 
 class PaymentIntentsResource:
@@ -18,7 +18,7 @@ class PaymentIntentsResource:
         self,
         *,
         pricing_amount: str,
-        pricing_currency: Any,
+        pricing_currency: PricingCurrency,
         external_id: Optional[str] = None,
         redirect_url: Optional[str] = None,
         payment_title: Optional[str] = None,
@@ -63,28 +63,6 @@ class PaymentIntentsResource:
         )
         return PaymentIntent.from_dict(data)
 
-    def create_invoice(
-        self,
-        payment_intent_id: str,
-        *,
-        asset_id: Any,
-        network_id: Any,
-        options: Optional[RequestOptions] = None,
-    ) -> Invoice:
-        encoded = require_path_param(payment_intent_id, "payment_intent_id")
-        data = self._http.request_json(
-            method="POST",
-            path=f"/v1/payment-intents/{encoded}/invoices",
-            body={
-                "asset_id": _enum_val(asset_id),
-                "network_id": _enum_val(network_id),
-            },
-            requires_auth=False,
-            supports_idempotency=True,
-            options=options,
-        )
-        return Invoice.from_dict(data)
-
 
 class AsyncPaymentIntentsResource:
     """Asynchronous checkout payment intent operations."""
@@ -96,7 +74,7 @@ class AsyncPaymentIntentsResource:
         self,
         *,
         pricing_amount: str,
-        pricing_currency: Any,
+        pricing_currency: PricingCurrency,
         external_id: Optional[str] = None,
         redirect_url: Optional[str] = None,
         payment_title: Optional[str] = None,
@@ -122,20 +100,4 @@ class AsyncPaymentIntentsResource:
     ) -> PaymentIntent:
         return await asyncio.to_thread(
             self._sync.get, payment_intent_id, options=options
-        )
-
-    async def create_invoice(
-        self,
-        payment_intent_id: str,
-        *,
-        asset_id: Any,
-        network_id: Any,
-        options: Optional[RequestOptions] = None,
-    ) -> Invoice:
-        return await asyncio.to_thread(
-            self._sync.create_invoice,
-            payment_intent_id,
-            asset_id=asset_id,
-            network_id=network_id,
-            options=options,
         )

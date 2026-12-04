@@ -2,13 +2,16 @@ import json
 import unittest
 
 from jamsrpay import (
+    AssetId,
     ENVIRONMENT_BASE_URLS,
+    FiatCurrencyId,
     HttpRequest,
     HttpResponse,
     JamsrPay,
     JamsrPayApiError,
     JamsrPayConfigError,
     JamsrPayNetworkError,
+    NetworkId,
     RequestOptions,
     StreamResponse,
 )
@@ -65,14 +68,14 @@ class TestClientConfigAndHttp(unittest.TestCase):
         with self.assertRaises(JamsrPayConfigError):
             client.invoices.create(
                 pricing_amount="10.00",
-                pricing_currency="USD",
-                asset_id="USDT",
-                network_id="TRON_MAINNET",
+                pricing_currency=FiatCurrencyId.USD,
+                asset_id=AssetId.USDT,
+                network_id=NetworkId.TRON_MAINNET,
             )
         with self.assertRaises(JamsrPayConfigError):
             client.payment_intents.create(
                 pricing_amount="10.00",
-                pricing_currency="USD",
+                pricing_currency=FiatCurrencyId.USD,
             )
         self.assertEqual(len(transport.requests), 0)
 
@@ -116,9 +119,9 @@ class TestClientConfigAndHttp(unittest.TestCase):
         )
         inv = client.invoices.create(
             pricing_amount="25.00",
-            pricing_currency="USD",
-            asset_id="USDT",
-            network_id="TRON_MAINNET",
+            pricing_currency=FiatCurrencyId.USD,
+            asset_id=AssetId.USDT,
+            network_id=NetworkId.TRON_MAINNET,
         )
         self.assertEqual(inv.id, "inv_1")
         self.assertEqual(attempts, 2)
@@ -149,9 +152,9 @@ class TestClientConfigAndHttp(unittest.TestCase):
         with self.assertRaises(JamsrPayApiError) as ctx:
             client.invoices.create(
                 pricing_amount="25.00",
-                pricing_currency="USD",
-                asset_id="USDT",
-                network_id="TRON_MAINNET",
+                pricing_currency=FiatCurrencyId.USD,
+                asset_id=AssetId.USDT,
+                network_id=NetworkId.TRON_MAINNET,
                 options=RequestOptions(idempotency_key="key-1"),
             )
         self.assertEqual(len(transport.requests), 1)
@@ -169,7 +172,7 @@ class TestClientConfigAndHttp(unittest.TestCase):
         )
         with self.assertRaises(JamsrPayApiError):
             client2.payment_intents.create(
-                pricing_amount="10.00", pricing_currency="USD"
+                pricing_amount="10.00", pricing_currency=FiatCurrencyId.USD
             )
         self.assertEqual(len(transport2.requests), 1)
         self.assertNotIn("Idempotency-Key", transport2.requests[0].headers)

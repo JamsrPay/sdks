@@ -245,7 +245,7 @@ type CreatePaymentIntentParams struct {
 	Description     *string `json:"description,omitempty"`
 }
 
-type CreateInvoiceForPaymentIntentParams struct {
+type CreateInvoiceForPaymentParams struct {
 	AssetID   AssetID   `json:"asset_id"`
 	NetworkID NetworkID `json:"network_id"`
 }

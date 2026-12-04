@@ -182,6 +182,9 @@ public final class ConformanceAndClientTest {
             } else if ("GET".equals(method) && "/v1/assets".equals(path)) {
                 status = 200;
                 body = "{\"assets\":[{\"id\":\"USDT\",\"symbol\":\"USDT\",\"name\":\"Tether\",\"type\":\"TOKEN\",\"status\":\"ACTIVE\",\"logo\":\"x\"}]}";
+            } else if ("GET".equals(method) && "/v1/assets/USDT".equals(path)) {
+                status = 200;
+                body = "{\"id\":\"USDT\",\"symbol\":\"USDT\",\"name\":\"Tether\",\"type\":\"TOKEN\",\"status\":\"ACTIVE\",\"logo\":\"x\"}";
             } else if ("GET".equals(method) && "/v1/store-assets/store_123".equals(path)) {
                 status = 200;
                 body = "{\"store_assets\":[{\"asset_id\":\"USDT\",\"network_id\":\"TRON_MAINNET\"}]}";
@@ -236,14 +239,17 @@ public final class ConformanceAndClientTest {
                     .httpClient(HttpClient.newHttpClient())
                     .build();
 
-            Invoice piInv = publicClient.paymentIntents().createInvoice(
+            Invoice piInv = publicClient.invoices().createForPayment(
                     "pi_1",
-                    new CreateInvoiceForPaymentIntentRequest(AssetId.BTC, NetworkId.BTC_TESTNET)
+                    new CreateInvoiceForPaymentRequest(AssetId.BTC, NetworkId.BTC_TESTNET)
             );
-            checkEq("inv_2", piInv.id(), "createInvoice for payment intent");
+            checkEq("inv_2", piInv.id(), "createForPayment on invoice resource");
 
             List<Asset> assets = publicClient.assets().list();
             checkEq(AssetId.USDT, assets.get(0).id(), "assets list");
+
+            Asset usdt = publicClient.assets().get(AssetId.USDT);
+            checkEq("Tether", usdt.name(), "assets get");
 
             List<StoreAsset> storeAssets = publicClient.storeAssets().list("store_123");
             checkEq(NetworkId.TRON_MAINNET, storeAssets.get(0).networkId(), "store assets list");

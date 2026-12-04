@@ -36,20 +36,3 @@ func (s *PaymentIntentsService) Get(
 	}
 	return &out, nil
 }
-
-func (s *PaymentIntentsService) CreateInvoice(
-	ctx context.Context,
-	paymentIntentID string,
-	params CreateInvoiceForPaymentIntentParams,
-	opts ...RequestOption,
-) (*Invoice, error) {
-	id, err := requirePathParam(paymentIntentID, "paymentIntentID")
-	if err != nil {
-		return nil, err
-	}
-	var out Invoice
-	if err := s.http.requestJSON(ctx, http.MethodPost, "/v1/payment-intents/"+id+"/invoices", params, false, true, &out, opts...); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}

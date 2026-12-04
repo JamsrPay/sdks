@@ -15,7 +15,7 @@ export const TEST_API_KEY_PREFIX = "apisec_test_";
 
 export const DEFAULT_TIMEOUT_MS = 30_000;
 export const DEFAULT_MAX_RETRIES = 2;
-export const SDK_VERSION = "0.2.0";
+export const SDK_VERSION = "0.2.1";
 
 /** Signature matching Web Standard `fetch`. */
 export type FetchLike = (

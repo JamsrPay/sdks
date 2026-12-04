@@ -21,7 +21,7 @@ intent = client.payment_intents.create(
   payment_title: "Order #1042"
 )
 
-invoice = client.payment_intents.create_invoice(
+invoice = client.invoices.create_for_payment(
   intent["id"],
   asset_id: JamsrPay::AssetId::USDT,
   network_id: JamsrPay::NetworkId::TRON_MAINNET

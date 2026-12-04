@@ -2,9 +2,7 @@ package com.jamsrpay.resource;
 
 import com.jamsrpay.RequestOptions;
 import com.jamsrpay.internal.HttpTransport;
-import com.jamsrpay.model.CreateInvoiceForPaymentIntentRequest;
 import com.jamsrpay.model.CreatePaymentIntentRequest;
-import com.jamsrpay.model.Invoice;
 import com.jamsrpay.model.PaymentIntent;
 
 public final class PaymentIntentsResource {
@@ -29,14 +27,5 @@ public final class PaymentIntentsResource {
     public PaymentIntent get(String paymentIntentId, RequestOptions options) {
         String id = HttpTransport.requirePathParam(paymentIntentId, "paymentIntentId");
         return PaymentIntent.fromMap(http.requestJson("GET", "/v1/payment-intents/" + id, null, false, false, options));
-    }
-
-    public Invoice createInvoice(String paymentIntentId, CreateInvoiceForPaymentIntentRequest request) {
-        return createInvoice(paymentIntentId, request, null);
-    }
-
-    public Invoice createInvoice(String paymentIntentId, CreateInvoiceForPaymentIntentRequest request, RequestOptions options) {
-        String id = HttpTransport.requirePathParam(paymentIntentId, "paymentIntentId");
-        return Invoice.fromMap(http.requestJson("POST", "/v1/payment-intents/" + id + "/invoices", request.toMap(), false, true, options));
     }
 }

@@ -101,12 +101,12 @@ class TestResources(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(client.invoices.get("inv_1").asset_id, "USDT")
 
         intent = client.payment_intents.create(
-            pricing_amount="49.99", pricing_currency="USD"
+            pricing_amount="49.99", pricing_currency=FiatCurrencyId.USD
         )
         self.assertEqual(intent.id, "pi_1")
         self.assertEqual(client.payment_intents.get("pi_1").id, "pi_1")
         self.assertEqual(
-            client.payment_intents.create_invoice(
+            client.invoices.create_for_payment(
                 "pi_1", asset_id=AssetId.USDT, network_id=NetworkId.TRON_MAINNET
             ).id,
             "inv_1",

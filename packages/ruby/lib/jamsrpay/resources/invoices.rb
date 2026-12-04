@@ -35,6 +35,18 @@ module JamsrPay
         )
       end
 
+      def create_for_payment(payment_intent_id, asset_id:, network_id:, options: {})
+        id = HttpClient.require_path_param(payment_intent_id, "payment_intent_id")
+        @http.request_json(
+          method: "POST",
+          path: "/v1/payment-intents/#{id}/invoices",
+          body: { asset_id: asset_id, network_id: network_id },
+          requires_auth: false,
+          supports_idempotency: true,
+          options: options
+        )
+      end
+
       def get(invoice_id, options: {})
         id = HttpClient.require_path_param(invoice_id, "invoice_id")
         @http.request_json(

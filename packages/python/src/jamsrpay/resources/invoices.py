@@ -6,15 +6,22 @@ from typing import Any, AsyncIterator, Iterator, Optional
 from ..config import RequestOptions
 from ..http import HttpClient, require_path_param
 from ..sse import iter_sse_json_stream
-from ..types import Invoice, InvoiceRealtimeEvent, _enum_val
+from ..types import (
+    AssetId,
+    Invoice,
+    InvoiceRealtimeEvent,
+    NetworkId,
+    PricingCurrency,
+    _enum_val,
+)
 
 
 def _build_create_invoice_payload(
     *,
     pricing_amount: str,
-    pricing_currency: Any,
-    asset_id: Any,
-    network_id: Any,
+    pricing_currency: PricingCurrency,
+    asset_id: AssetId,
+    network_id: NetworkId,
     redirect_url: Optional[str] = None,
     external_id: Optional[str] = None,
 ) -> dict[str, Any]:
@@ -41,9 +48,9 @@ class InvoicesResource:
         self,
         *,
         pricing_amount: str,
-        pricing_currency: Any,
-        asset_id: Any,
-        network_id: Any,
+        pricing_currency: PricingCurrency,
+        asset_id: AssetId,
+        network_id: NetworkId,
         redirect_url: Optional[str] = None,
         external_id: Optional[str] = None,
         options: Optional[RequestOptions] = None,
@@ -60,6 +67,28 @@ class InvoicesResource:
                 external_id=external_id,
             ),
             requires_auth=True,
+            supports_idempotency=True,
+            options=options,
+        )
+        return Invoice.from_dict(data)
+
+    def create_for_payment(
+        self,
+        payment_intent_id: str,
+        *,
+        asset_id: AssetId,
+        network_id: NetworkId,
+        options: Optional[RequestOptions] = None,
+    ) -> Invoice:
+        encoded = require_path_param(payment_intent_id, "payment_intent_id")
+        data = self._http.request_json(
+            method="POST",
+            path=f"/v1/payment-intents/{encoded}/invoices",
+            body={
+                "asset_id": _enum_val(asset_id),
+                "network_id": _enum_val(network_id),
+            },
+            requires_auth=False,
             supports_idempotency=True,
             options=options,
         )
@@ -105,9 +134,9 @@ class AsyncInvoicesResource:
         self,
         *,
         pricing_amount: str,
-        pricing_currency: Any,
-        asset_id: Any,
-        network_id: Any,
+        pricing_currency: PricingCurrency,
+        asset_id: AssetId,
+        network_id: NetworkId,
         redirect_url: Optional[str] = None,
         external_id: Optional[str] = None,
         options: Optional[RequestOptions] = None,
@@ -120,6 +149,22 @@ class AsyncInvoicesResource:
             network_id=network_id,
             redirect_url=redirect_url,
             external_id=external_id,
+            options=options,
+        )
+
+    async def create_for_payment(
+        self,
+        payment_intent_id: str,
+        *,
+        asset_id: AssetId,
+        network_id: NetworkId,
+        options: Optional[RequestOptions] = None,
+    ) -> Invoice:
+        return await asyncio.to_thread(
+            self._sync.create_for_payment,
+            payment_intent_id,
+            asset_id=asset_id,
+            network_id=network_id,
             options=options,
         )
 

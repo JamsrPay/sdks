@@ -39,8 +39,8 @@ public record CreateInvoiceRequest(
         private String externalId;
 
         public Builder pricingAmount(String v) { this.pricingAmount = v; return this; }
-        public Builder pricingCurrency(String v) { this.pricingCurrency = v; return this; }
         public Builder pricingCurrency(FiatCurrencyId v) { this.pricingCurrency = v.name(); return this; }
+        public Builder pricingCurrency(AssetId v) { this.pricingCurrency = v.name(); return this; }
         public Builder assetId(AssetId v) { this.assetId = v; return this; }
         public Builder networkId(NetworkId v) { this.networkId = v; return this; }
         public Builder redirectUrl(String v) { this.redirectUrl = v; return this; }

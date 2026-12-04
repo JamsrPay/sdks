@@ -34,8 +34,8 @@ public record CreatePaymentIntentRequest(
         private String paymentTitle;
         private String description;
 
-        public Builder pricingCurrency(String v) { this.pricingCurrency = v; return this; }
         public Builder pricingCurrency(FiatCurrencyId v) { this.pricingCurrency = v.name(); return this; }
+        public Builder pricingCurrency(AssetId v) { this.pricingCurrency = v.name(); return this; }
         public Builder pricingAmount(String v) { this.pricingAmount = v; return this; }
         public Builder externalId(String v) { this.externalId = v; return this; }
         public Builder redirectUrl(String v) { this.redirectUrl = v; return this; }

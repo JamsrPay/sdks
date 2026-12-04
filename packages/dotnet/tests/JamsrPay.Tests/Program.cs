@@ -225,15 +225,18 @@ catch (JamsrPayConfigException)
 }
 Assert(authThrew, "public client rejects CreateAsync before HTTP");
 
-var piInv = await publicClient.PaymentIntents.CreateInvoiceAsync("pi_1", new CreateInvoiceForPaymentIntentRequest
+var piInv = await publicClient.Invoices.CreateForPaymentAsync("pi_1", new CreateInvoiceForPaymentRequest
 {
     AssetId = AssetId.BTC,
     NetworkId = NetworkId.BTC_TESTNET,
 });
-AssertEqual("inv_2", piInv.Id, "createInvoice on payment intent");
+AssertEqual("inv_2", piInv.Id, "createForPayment on invoice resource");
 
 var assets = await publicClient.Assets.ListAsync();
 AssertEqual(AssetId.USDT, assets[0].Id, "assets list");
+
+var usdt = await publicClient.Assets.GetAsync(AssetId.USDT);
+AssertEqual("Tether", usdt.Name, "assets get");
 
 var storeAssets = await publicClient.StoreAssets.ListAsync("store_123");
 AssertEqual(NetworkId.TRON_MAINNET, storeAssets[0].NetworkId, "store assets list");
@@ -290,6 +293,11 @@ internal sealed class StubHttpMessageHandler : HttpMessageHandler
         if (path == "/v1/assets")
         {
             return Task.FromResult(Json(HttpStatusCode.OK, "{\"assets\":[{\"id\":\"USDT\",\"symbol\":\"USDT\",\"name\":\"Tether\",\"type\":\"TOKEN\",\"status\":\"ACTIVE\",\"logo\":\"x\"}]}"));
+        }
+
+        if (path == "/v1/assets/USDT")
+        {
+            return Task.FromResult(Json(HttpStatusCode.OK, "{\"id\":\"USDT\",\"symbol\":\"USDT\",\"name\":\"Tether\",\"type\":\"TOKEN\",\"status\":\"ACTIVE\",\"logo\":\"x\"}"));
         }
 
         if (path == "/v1/store-assets/store_123")

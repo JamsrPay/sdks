@@ -27,7 +27,7 @@ $intent = $client->paymentIntents->create([
     'payment_title' => 'Order #1042',
 ]);
 
-$invoice = $client->paymentIntents->createInvoice($intent['id'], [
+$invoice = $client->invoices->createForPayment($intent['id'], [
     'asset_id' => AssetId::USDT,
     'network_id' => NetworkId::TRON_MAINNET,
 ]);

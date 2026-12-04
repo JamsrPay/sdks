@@ -16,7 +16,7 @@ var intent = await client.PaymentIntents.CreateAsync(new CreatePaymentIntentRequ
     PaymentTitle = "Order #1042",
 });
 
-var invoice = await client.PaymentIntents.CreateInvoiceAsync(intent.Id, new CreateInvoiceForPaymentIntentRequest
+var invoice = await client.Invoices.CreateForPaymentAsync(intent.Id, new CreateInvoiceForPaymentRequest
 {
     AssetId = AssetId.USDT,
     NetworkId = NetworkId.TRON_MAINNET,

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace JamsrPay\Resource;
 
+use JamsrPay\Enum\AssetId;
+use JamsrPay\Enum\FiatCurrencyId;
+use JamsrPay\Enum\NetworkId;
 use JamsrPay\Http\HttpClient;
 
 final class InvoicesResource
@@ -13,13 +16,31 @@ final class InvoicesResource
     }
 
     /**
-     * @param array<string, mixed> $params
+     * @param array{
+     *   pricing_amount: string,
+     *   pricing_currency: FiatCurrencyId|AssetId,
+     *   asset_id: AssetId,
+     *   network_id: NetworkId,
+     *   redirect_url?: string|null,
+     *   external_id?: string|null
+     * } $params
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */
     public function create(array $params, array $options = []): array
     {
         return $this->http->requestJson('POST', '/v1/invoices', $params, true, true, $options);
+    }
+
+    /**
+     * @param array{asset_id: AssetId, network_id: NetworkId} $params
+     * @param array<string, mixed> $options
+     * @return array<string, mixed>
+     */
+    public function createForPayment(string $paymentIntentId, array $params, array $options = []): array
+    {
+        $id = HttpClient::requirePathParam($paymentIntentId, 'paymentIntentId');
+        return $this->http->requestJson('POST', "/v1/payment-intents/{$id}/invoices", $params, false, true, $options);
     }
 
     /**

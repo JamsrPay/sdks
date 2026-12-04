@@ -22,7 +22,7 @@ intent, err := client.PaymentIntents.Create(ctx, jamsrpay.CreatePaymentIntentPar
 	PaymentTitle:    jamsrpay.String("Order #1042"),
 })
 
-invoice, err := client.PaymentIntents.CreateInvoice(ctx, intent.ID, jamsrpay.CreateInvoiceForPaymentIntentParams{
+invoice, err := client.Invoices.CreateForPayment(ctx, intent.ID, jamsrpay.CreateInvoiceForPaymentParams{
 	AssetID:   jamsrpay.AssetUSDT,
 	NetworkID: jamsrpay.NetworkTronMainnet,
 })

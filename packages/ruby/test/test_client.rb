@@ -88,7 +88,7 @@ class TestClient < Minitest::Test
       )
     end
 
-    assert_equal "inv_2", public_client.payment_intents.create_invoice("pi_1", asset_id: "BTC", network_id: "BTC_TESTNET")["id"]
+    assert_equal "inv_2", public_client.invoices.create_for_payment("pi_1", asset_id: "BTC", network_id: "BTC_TESTNET")["id"]
     assert_equal "USDT", public_client.assets.list[0]["id"]
     assert_equal "TRON_MAINNET", public_client.store_assets.list("store_123")[0]["network_id"]
   end

@@ -14,6 +14,16 @@ public sealed class InvoicesResource
         CancellationToken cancellationToken = default) =>
         _http.RequestJsonAsync<Invoice>(HttpMethod.Post, "/v1/invoices", request, true, true, options, cancellationToken);
 
+    public Task<Invoice> CreateForPaymentAsync(
+        string paymentIntentId,
+        CreateInvoiceForPaymentRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        var id = HttpTransport.RequirePathParam(paymentIntentId, nameof(paymentIntentId));
+        return _http.RequestJsonAsync<Invoice>(HttpMethod.Post, $"/v1/payment-intents/{id}/invoices", request, false, true, options, cancellationToken);
+    }
+
     public Task<Invoice> GetAsync(
         string invoiceId,
         RequestOptions? options = null,
@@ -57,16 +67,6 @@ public sealed class PaymentIntentsResource
         var id = HttpTransport.RequirePathParam(paymentIntentId, nameof(paymentIntentId));
         return _http.RequestJsonAsync<PaymentIntent>(HttpMethod.Get, $"/v1/payment-intents/{id}", null, false, false, options, cancellationToken);
     }
-
-    public Task<Invoice> CreateInvoiceAsync(
-        string paymentIntentId,
-        CreateInvoiceForPaymentIntentRequest request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default)
-    {
-        var id = HttpTransport.RequirePathParam(paymentIntentId, nameof(paymentIntentId));
-        return _http.RequestJsonAsync<Invoice>(HttpMethod.Post, $"/v1/payment-intents/{id}/invoices", request, false, true, options, cancellationToken);
-    }
 }
 
 public sealed class AssetsResource
@@ -86,15 +86,9 @@ public sealed class AssetsResource
     public Task<Asset> GetAsync(
         AssetId assetId,
         RequestOptions? options = null,
-        CancellationToken cancellationToken = default) =>
-        GetAsync(assetId.ToString(), options, cancellationToken);
-
-    public Task<Asset> GetAsync(
-        string assetId,
-        RequestOptions? options = null,
         CancellationToken cancellationToken = default)
     {
-        var id = HttpTransport.RequirePathParam(assetId, nameof(assetId));
+        var id = HttpTransport.RequirePathParam(assetId.ToString(), nameof(assetId));
         return _http.RequestJsonAsync<Asset>(HttpMethod.Get, $"/v1/assets/{id}", null, false, false, options, cancellationToken);
     }
 }
