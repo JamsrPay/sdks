@@ -42,7 +42,10 @@ sdks/
 │   └── money-serialization.json     # Arbitrary-precision decimal & atomic Money fixtures
 ├── scripts/
 │   ├── sync-spec.sh                 # Syncs & validates specs/public.openapi.json from docs-service
-│   └── test-all.sh                  # Runs conformance & unit tests across all 8 SDK packages
+│   ├── test-all.sh                  # Runs conformance & unit tests across all 8 SDK packages
+│   ├── test-plugins.sh              # Runs test suites across all 16 commerce/billing plugins
+│   └── build-plugins.sh             # Builds standalone upload-ready plugin ZIPs into dist-plugins/
+├── plugins/                         # Turnkey e-commerce, billing & ERP plugins (WooCommerce, WHMCS, Medusa, Shopify, Odoo, etc.)
 └── packages/
     ├── typescript/
     ├── python/

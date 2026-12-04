@@ -1,0 +1,23 @@
+{
+  "name": "jamsrpay/shopware6-gateway",
+  "description": "Official JamsrPay Crypto Payments plugin for Shopware 6.",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "version": "0.1.0",
+  "require": {
+    "php": "^8.1",
+    "jamsrpay/jamsrpay-php": "^0.1.0"
+  },
+  "extra": {
+    "shopware-plugin-class": "JamsrPay\\Shopware6\\JamsrPayShopware6",
+    "label": {
+      "en-GB": "JamsrPay Crypto Payments",
+      "de-DE": "JamsrPay Krypto-Zahlungen"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "JamsrPay\\Shopware6\\": "src/"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "legacy_addon_id": "",
+  "title": "JamsrPay Crypto Payments",
+  "description": "Accept cryptocurrency payments for XenForo User Upgrades via JamsrPay hosted checkout and HMAC-SHA256 webhooks.",
+  "version_id": 1000010,
+  "version_string": "0.1.0",
+  "dev": "JamsrPay",
+  "dev_url": "https://jamsrpay.cloud",
+  "faq_url": "https://docs.jamsrpay.cloud",
+  "support_url": "https://github.com/JamsrPay/sdks/issues",
+  "require": {
+    "XF": [2020070, "XenForo 2.2+"],
+    "php": ["8.1.0", "PHP 8.1+"]
+  }
+}

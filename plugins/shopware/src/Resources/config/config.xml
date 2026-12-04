@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>JamsrPay Configuration</title>
+        <input-field type="password">
+            <name>apiKey</name>
+            <label>API Secret Key</label>
+            <helpText>Enter apisec_live_* (Production) or apisec_test_* (Sandbox).</helpText>
+        </input-field>
+        <input-field type="password">
+            <name>webhookSecret</name>
+            <label>Webhook Signing Secret</label>
+            <helpText>Enter whsec_live_* or whsec_test_*. Webhook path: /store-api/jamsrpay/webhook</helpText>
+        </input-field>
+        <input-field type="single-select">
+            <name>environment</name>
+            <label>Environment</label>
+            <defaultValue>auto</defaultValue>
+            <options>
+                <option><id>auto</id><name>Auto-detect from API key</name></option>
+                <option><id>production</id><name>Production</name></option>
+                <option><id>sandbox</id><name>Sandbox</name></option>
+            </options>
+        </input-field>
+        <input-field type="text">
+            <name>customBaseUrl</name>
+            <label>Custom API Base URL (Optional)</label>
+        </input-field>
+    </card>
+</config>

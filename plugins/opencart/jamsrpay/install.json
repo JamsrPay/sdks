@@ -1,0 +1,8 @@
+{
+  "name": "JamsrPay Crypto Payments",
+  "version": "0.1.0",
+  "author": "JamsrPay",
+  "link": "https://jamsrpay.cloud",
+  "code": "jamsrpay",
+  "description": "Accept cryptocurrency payments via JamsrPay hosted checkout and HMAC-SHA256 webhooks."
+}

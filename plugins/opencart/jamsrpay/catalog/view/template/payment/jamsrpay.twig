@@ -1,0 +1,18 @@
+<div class="d-inline-block pt-2 pd-2 w-100 text-end">
+  <button type="button" id="button-confirm" class="btn btn-primary">{{ button_confirm }}</button>
+</div>
+<script type="text/javascript">
+$('#button-confirm').on('click', function () {
+  var element = this;
+  $.ajax({
+    url: '{{ action }}',
+    dataType: 'json',
+    beforeSend: function () { $(element).button('loading'); },
+    complete: function () { $(element).button('reset'); },
+    success: function (json) {
+      if (json['error']) { alert(json['error']); }
+      if (json['redirect']) { location = json['redirect']; }
+    }
+  });
+});
+</script>

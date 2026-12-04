@@ -1,0 +1,46 @@
+{
+  "name": "@jamsrpay/medusa-payment",
+  "version": "0.1.0",
+  "description": "Official JamsrPay Crypto Payment Module Provider for Medusa v2.",
+  "license": "MIT",
+  "author": "JamsrPay <dev@jamsrpay.cloud>",
+  "homepage": "https://docs.jamsrpay.cloud",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JamsrPay/sdks.git",
+    "directory": "plugins/medusa"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "@jamsrpay/sdk": "^0.2.1"
+  },
+  "peerDependencies": {
+    "@medusajs/framework": "^2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@medusajs/framework": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  }
+}

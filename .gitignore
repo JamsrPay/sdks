@@ -34,3 +34,9 @@ packages/dotnet/nupkg/
 packages/java/target/
 packages/java/.gradle/
 packages/java/build/
+
+# Plugins build & local dev artifacts
+dist-plugins/
+plugins/**/.venv/
+plugins/**/.pytest_cache/
+plugins/**/composer.lock

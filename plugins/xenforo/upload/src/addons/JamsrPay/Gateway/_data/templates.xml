@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="payment_profile_jamsrpay" version_id="1000010" version_string="0.1.0"><![CDATA[<xf:textboxrow name="options[api_key]" value="{$profile.options.api_key}"
+    label="API Secret Key"
+    explain="Enter apisec_live_* or apisec_test_*." />
+<xf:textboxrow name="options[webhook_secret]" value="{$profile.options.webhook_secret}"
+    label="Webhook Signing Secret"
+    explain="Enter whsec_live_* or whsec_test_*. Webhook callback URL: {$xf.options.boardUrl}/payment_callback.php?_xfProvider=jamsrpay" />
+<xf:selectrow name="options[environment]" value="{$profile.options.environment}"
+    label="Environment">
+    <xf:option value="auto">Auto-detect from API key</xf:option>
+    <xf:option value="production">Production</xf:option>
+    <xf:option value="sandbox">Sandbox</xf:option>
+</xf:selectrow>
+<xf:textboxrow name="options[custom_base_url]" value="{$profile.options.custom_base_url}"
+    label="Custom API Base URL (Optional)" />]]></template>
+</templates>

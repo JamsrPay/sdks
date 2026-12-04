@@ -1,0 +1,4 @@
+<?php
+$this->Form->create($this->Html->safe($post_to ?? ''), ['method' => 'get']);
+$this->Form->fieldSubmit('submit', $this->_('Jamsrpay.buildprocess.submit', true), ['class' => 'btn btn-primary']);
+$this->Form->end();

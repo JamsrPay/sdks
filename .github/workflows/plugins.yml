@@ -1,0 +1,86 @@
+name: Plugins CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "packages/php/**"
+      - "packages/typescript/**"
+      - "packages/python/**"
+      - "scripts/*plugins*"
+      - ".github/workflows/plugins.yml"
+  pull_request:
+    paths:
+      - "plugins/**"
+      - "packages/php/**"
+      - "packages/typescript/**"
+      - "packages/python/**"
+      - "scripts/*plugins*"
+      - ".github/workflows/plugins.yml"
+  workflow_dispatch:
+
+jobs:
+  test-php-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, json, mbstring
+      - name: Lint and run all 14 PHP plugin suites + standalone ZIP build
+        run: |
+          find plugins -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+          python3 -c "import glob, xml.etree.ElementTree as ET; [ET.parse(f) for f in glob.glob('plugins/**/*.xml', recursive=True)]"
+          php plugins/_shared/php/tests/GatewayHelperTest.php
+          php plugins/woocommerce/tests/WooCommercePluginTest.php
+          php plugins/edd/tests/EddPluginTest.php
+          php plugins/whmcs/tests/WhmcsPluginTest.php
+          php plugins/paymenter/tests/PaymenterPluginTest.php
+          php plugins/fossbilling/tests/FossbillingPluginTest.php
+          php plugins/blesta/tests/BlestaPluginTest.php
+          php plugins/namelessmc/tests/NamelessMcPluginTest.php
+          php plugins/prestashop/tests/PrestaShopPluginTest.php
+          php plugins/opencart/tests/OpenCartPluginTest.php
+          php plugins/magento/tests/MagentoPluginTest.php
+          php plugins/shopware/tests/ShopwarePluginTest.php
+          php plugins/xenforo/tests/XenForoPluginTest.php
+          php plugins/bagisto/tests/BagistoPluginTest.php
+          ./scripts/build-plugins.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamsrpay-plugin-zips
+          path: dist-plugins/*.zip
+
+  test-node-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Typecheck, build, and test Medusa v2 & Shopify plugins
+        run: |
+          for plugin_dir in medusa shopify; do
+            (
+              cd "plugins/${plugin_dir}"
+              npm install --no-audit --no-fund --no-package-lock
+              npm run typecheck
+              npm run build
+              bun test
+            )
+          done
+
+  test-python-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Odoo plugin test suite
+        run: PYTHONPATH=packages/python/src:plugins/odoo python3 -m unittest discover -s plugins/odoo/tests -v

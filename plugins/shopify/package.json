@@ -1,0 +1,26 @@
+{
+  "name": "@jamsrpay/shopify-payments",
+  "version": "0.1.0",
+  "description": "Official Shopify Payments Partner Offsite Payments App & Extension powered by @jamsrpay/sdk.",
+  "license": "MIT",
+  "author": "JamsrPay <dev@jamsrpay.cloud>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@jamsrpay/sdk": "^0.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "test": "bun test"
+  }
+}

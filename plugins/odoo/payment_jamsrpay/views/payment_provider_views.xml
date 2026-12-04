@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_jamsrpay" model="ir.ui.view">
+        <field name="name">JamsrPay Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'jamsrpay'">
+                    <field name="jamsrpay_api_key" password="True" required="code == 'jamsrpay' and state != 'disabled'"/>
+                    <field name="jamsrpay_webhook_secret" password="True" required="code == 'jamsrpay' and state != 'disabled'"/>
+                    <field name="jamsrpay_custom_base_url"/>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

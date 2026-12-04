@@ -1,0 +1,22 @@
+{
+  "name": "jamsrpay/bagisto-gateway",
+  "description": "Official JamsrPay Crypto Payments package for Bagisto (Laravel eCommerce).",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.1",
+    "jamsrpay/jamsrpay-php": "^0.1.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "JamsrPay\\Bagisto\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "JamsrPay\\Bagisto\\Providers\\JamsrPayServiceProvider"
+      ]
+    }
+  }
+}

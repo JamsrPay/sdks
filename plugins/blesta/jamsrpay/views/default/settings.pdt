@@ -1,0 +1,26 @@
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Jamsrpay.api_key', true), 'api_key');
+    $this->Form->fieldText('api_key', $this->Html->ifSet($meta['api_key']), ['id' => 'api_key', 'class' => 'form-control']);
+    ?>
+    <small class="form-text text-muted"><?php $this->_('Jamsrpay.api_key_note'); ?></small>
+</div>
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Jamsrpay.webhook_secret', true), 'webhook_secret');
+    $this->Form->fieldText('webhook_secret', $this->Html->ifSet($meta['webhook_secret']), ['id' => 'webhook_secret', 'class' => 'form-control']);
+    ?>
+    <small class="form-text text-muted"><?php $this->_('Jamsrpay.webhook_secret_note'); ?></small>
+</div>
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Jamsrpay.environment', true), 'environment');
+    $this->Form->fieldSelect('environment', ['auto' => 'Auto-detect', 'production' => 'Production', 'sandbox' => 'Sandbox'], $this->Html->ifSet($meta['environment'], 'auto'), ['id' => 'environment', 'class' => 'form-control']);
+    ?>
+</div>
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Jamsrpay.custom_base_url', true), 'custom_base_url');
+    $this->Form->fieldText('custom_base_url', $this->Html->ifSet($meta['custom_base_url']), ['id' => 'custom_base_url', 'class' => 'form-control']);
+    ?>
+</div>

@@ -1,0 +1,17 @@
+api_version = "2025-01"
+
+[[extensions]]
+type = "payments_extension"
+name = "JamsrPay Crypto"
+handle = "jamsrpay-crypto"
+
+merchant_label = "JamsrPay Crypto (USDT, USDC, BTC, ETH, SOL)"
+payment_session_url = "https://shopify.jamsrpay.cloud/api/payments/session"
+supported_countries = ["US", "GB", "CA", "DE", "FR", "NL", "SG", "IN", "AE", "AU"]
+supported_payment_methods = ["offsite"]
+test_mode_available = true
+default_buyer_label = "Pay with Crypto (JamsrPay)"
+supports_installments = false
+supports_deferred_payments = false
+supports_3ds = false
+supports_oversell_protection = false

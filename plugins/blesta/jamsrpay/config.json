@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "name": "JamsrPay Crypto",
+  "description": "Accept cryptocurrency payments (USDT, USDC, BTC, ETH, SOL, TRX, BNB, LTC, POL) via JamsrPay hosted checkout and HMAC-SHA256 verified webhooks.",
+  "authors": [
+    {
+      "name": "JamsrPay",
+      "url": "https://jamsrpay.cloud"
+    }
+  ],
+  "currencies": [
+    "USD", "EUR", "GBP", "INR", "CAD", "CHF", "HKD", "ILS", "JPY", "PHP",
+    "TRX", "USDT", "BNB", "USDC", "DAI", "EURC", "ETH", "POL", "BTC", "LTC", "SOL"
+  ],
+  "signup_url": "https://jamsrpay.cloud"
+}

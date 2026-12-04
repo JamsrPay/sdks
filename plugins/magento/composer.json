@@ -1,0 +1,18 @@
+{
+  "name": "jamsrpay/magento2-gateway",
+  "description": "Official JamsrPay Crypto Payment Gateway module for Magento 2 / Adobe Commerce.",
+  "type": "magento2-module",
+  "license": "MIT",
+  "require": {
+    "php": "^8.1",
+    "jamsrpay/jamsrpay-php": "^0.1.0"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "JamsrPay\\Gateway\\": ""
+    }
+  }
+}

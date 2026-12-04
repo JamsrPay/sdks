@@ -1,0 +1,23 @@
+{
+  "config": {
+    "schema": "1.0"
+  },
+  "type": "whmcs-gateways",
+  "name": "jamsrpay",
+  "license": "MIT",
+  "category": "payments",
+  "description": {
+    "name": "JamsrPay Crypto Payments",
+    "tagline": "Accept USDT, USDC, BTC, ETH, SOL, TRX, BNB, LTC, and POL in WHMCS.",
+    "long": "Official JamsrPay third-party crypto payment gateway for WHMCS with hosted checkout redirects and HMAC-SHA256 webhook settlement."
+  },
+  "support": {
+    "docs_url": "https://docs.jamsrpay.cloud"
+  },
+  "authors": [
+    {
+      "name": "JamsrPay",
+      "homepage": "https://jamsrpay.cloud"
+    }
+  ]
+}

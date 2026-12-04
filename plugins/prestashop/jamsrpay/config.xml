@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+  <name>jamsrpay</name>
+  <displayName><![CDATA[JamsrPay Crypto Payments]]></displayName>
+  <version><![CDATA[0.1.0]]></version>
+  <description><![CDATA[Accept cryptocurrency payments via JamsrPay hosted checkout and HMAC-SHA256 webhooks.]]></description>
+  <author><![CDATA[JamsrPay]]></author>
+  <tab><![CDATA[payments_gateways]]></tab>
+  <is_configurable>1</is_configurable>
+  <need_instance>1</need_instance>
+</module>
