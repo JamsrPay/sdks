@@ -36,7 +36,7 @@ Go modules (`go.mod` + `vX.Y.Z` SemVer tags) and Packagist Composer packages exp
    - npm Trusted Publishing (OIDC) for `@jamsrpay/sdk` (after initial `npm publish --access public`)
    - PyPI Trusted Publishers for `jamsrpay`
    - `CARGO_REGISTRY_TOKEN` for `jamsrpay`
-   - `RUBYGEMS_API_KEY` for `jamsrpay`
+   - RubyGems Trusted Publishing (OIDC + `RUBYGEMS_OWNER_ID` var for first release) or `RUBYGEMS_API_KEY` for `jamsrpay`
    - `NUGET_API_KEY` for `JamsrPay`
    - Maven Central portal credentials (`MAVEN_USERNAME`, `MAVEN_PASSWORD`, `MAVEN_GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE`)
    - Link `JamsrPay/jamsrpay-php` on Packagist.org.

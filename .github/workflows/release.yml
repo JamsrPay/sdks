@@ -96,10 +96,26 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
+      - name: Detect RubyGems auth mode
+        id: rubygems-auth
+        env:
+          RUBYGEMS_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+        run: |
+          if [[ -n "${RUBYGEMS_API_KEY}" ]]; then
+            mkdir -p ~/.gem
+            printf -- '---\n:rubygems_api_key: %s\n' "${RUBYGEMS_API_KEY}" > ~/.gem/credentials
+            chmod 600 ~/.gem/credentials
+            echo "mode=token" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=oidc" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Configure RubyGems Trusted Publishing (OIDC)
+        if: steps.rubygems-auth.outputs.mode == 'oidc'
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
       - name: Verify version, test, and push RubyGem
         working-directory: packages/ruby
-        env:
-          GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
         run: |
           TAG_VER="${GITHUB_REF#refs/tags/rb/v}"
           PKG_VER="$(ruby -Ilib -rjamsrpay/version -e 'puts JamsrPay::VERSION')"
