@@ -190,7 +190,7 @@ jobs:
           dotnet pack src/JamsrPay/JamsrPay.csproj -c Release --no-build -o ./nupkg
 
   java:
-    name: Java / Kotlin JVM (com.jamsrpay:jamsrpay-java)
+    name: Java / Kotlin JVM (io.github.jamsrpay:jamsrpay-java)
     runs-on: ubuntu-latest
     needs: [specs-and-fixtures]
     steps:

@@ -27,7 +27,7 @@ Every SDK shares the pinned OpenAPI contract (`specs/`), validates against all c
 | **Ruby** | [`packages/ruby`](packages/ruby) | Ruby >= 2.6 | `jamsrpay` |
 | **Rust** | [`packages/rust`](packages/rust) | Async Rust (`tokio` + `reqwest`) | `jamsrpay` |
 | **C# / .NET** | [`packages/dotnet`](packages/dotnet) | .NET (`net10.0`) | `JamsrPay` |
-| **Java / Kotlin JVM** | [`packages/java`](packages/java) | Java >= 17 & Kotlin JVM | `com.jamsrpay:jamsrpay-java` |
+| **Java / Kotlin JVM** | [`packages/java`](packages/java) | Java >= 17 & Kotlin JVM | `io.github.jamsrpay:jamsrpay-java` |
 
 ## Repository Layout
 

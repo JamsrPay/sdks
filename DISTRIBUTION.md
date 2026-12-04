@@ -11,7 +11,7 @@ This repository (`https://github.com/JamsrPay/sdks`) is the **single source of t
 | **Rust** | `jamsrpay` | crates.io | `rs/vX.Y.Z` |
 | **Ruby** | `jamsrpay` | RubyGems | `rb/vX.Y.Z` |
 | **C# / .NET** | `JamsrPay` | NuGet | `dotnet/vX.Y.Z` |
-| **Java / Kotlin JVM** | `com.jamsrpay:jamsrpay-java` | Maven Central | `java/vX.Y.Z` |
+| **Java / Kotlin JVM** | `io.github.jamsrpay:jamsrpay-java` | Maven Central | `java/vX.Y.Z` |
 | **Go** | `github.com/JamsrPay/jamsrpay-go` | pkg.go.dev (via mirror repo) | `go/vX.Y.Z` |
 | **PHP** | `jamsrpay/jamsrpay-php` | Packagist (via mirror repo) | `php/vX.Y.Z` |
 

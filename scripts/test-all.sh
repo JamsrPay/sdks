@@ -56,7 +56,7 @@ echo "=== [7/8] C# / .NET SDK (JamsrPay) ==="
   dotnet run --project tests/JamsrPay.Tests --no-build
 )
 
-echo "=== [8/8] Java / Kotlin JVM SDK (com.jamsrpay:jamsrpay-java) ==="
+echo "=== [8/8] Java / Kotlin JVM SDK (io.github.jamsrpay:jamsrpay-java) ==="
 (
   JAVA_OUT="/tmp/jamsrpay-java-classes"
   rm -rf "${JAVA_OUT}"

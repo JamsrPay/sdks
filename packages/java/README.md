@@ -2,6 +2,24 @@
 
 Official zero-dependency JVM SDK for the **JamsrPay** cryptocurrency payment gateway (`java.net.http.HttpClient`, `javax.crypto.Mac`, `MessageDigest.isEqual`). Works cleanly in both Java and Kotlin services.
 
+## Installation
+
+**Gradle (Kotlin DSL):**
+
+```kotlin
+implementation("io.github.jamsrpay:jamsrpay-java:0.1.0")
+```
+
+**Maven:**
+
+```xml
+<dependency>
+  <groupId>io.github.jamsrpay</groupId>
+  <artifactId>jamsrpay-java</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
 ## Quick Start (Java)
 
 ```java
