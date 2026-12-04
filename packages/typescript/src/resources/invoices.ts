@@ -2,10 +2,19 @@ import type { RequestOptions } from "../config.js";
 import { type HttpClient, requirePathParam } from "../http.js";
 import { parseSseJsonStream } from "../sse.js";
 import type {
+  CreateInvoiceForPaymentInput,
   CreateInvoiceInput,
   Invoice,
   InvoiceRealtimeEvent,
 } from "../types.js";
+import {
+  type WireInvoice,
+  type WireInvoiceRealtimeEvent,
+  fromWireInvoice,
+  fromWireInvoiceRealtimeEvent,
+  toWireCreateInvoiceForPaymentInput,
+  toWireCreateInvoiceInput,
+} from "../wire.js";
 
 /** Manage JamsrPay payment invoices and realtime invoice update streams. */
 export class InvoicesResource {
@@ -23,25 +32,48 @@ export class InvoicesResource {
     input: CreateInvoiceInput,
     options?: RequestOptions,
   ): Promise<Invoice> {
-    return this.http.requestJson<Invoice>({
+    const wire = await this.http.requestJson<WireInvoice>({
       method: "POST",
       path: "/v1/invoices",
-      body: input,
+      body: toWireCreateInvoiceInput(input),
       requiresAuth: true,
       supportsIdempotency: true,
       options,
     });
+    return fromWireInvoice(wire);
+  }
+
+  /**
+   * Create or reuse an invoice for a payment intent after selecting a cryptocurrency and network
+   * (`POST /v1/payment-intents/{id}/invoices`). No API key required.
+   */
+  async createForPayment(
+    paymentIntentId: string,
+    input: CreateInvoiceForPaymentInput,
+    options?: RequestOptions,
+  ): Promise<Invoice> {
+    const id = requirePathParam(paymentIntentId, "paymentIntentId");
+    const wire = await this.http.requestJson<WireInvoice>({
+      method: "POST",
+      path: `/v1/payment-intents/${id}/invoices`,
+      body: toWireCreateInvoiceForPaymentInput(input),
+      requiresAuth: false,
+      supportsIdempotency: true,
+      options,
+    });
+    return fromWireInvoice(wire);
   }
 
   /** Retrieve an invoice by ID (publicly readable by invoice UUID). */
   async get(invoiceId: string, options?: RequestOptions): Promise<Invoice> {
     const id = requirePathParam(invoiceId, "invoiceId");
-    return this.http.requestJson<Invoice>({
+    const wire = await this.http.requestJson<WireInvoice>({
       method: "GET",
       path: `/v1/invoices/${id}`,
       requiresAuth: false,
       options,
     });
+    return fromWireInvoice(wire);
   }
 
   /**
@@ -60,9 +92,11 @@ export class InvoicesResource {
       options,
     });
 
-    yield* parseSseJsonStream<InvoiceRealtimeEvent>(
+    for await (const wireEvent of parseSseJsonStream<WireInvoiceRealtimeEvent>(
       response,
       new Set(["invoice.update", "message"]),
-    );
+    )) {
+      yield fromWireInvoiceRealtimeEvent(wireEvent);
+    }
   }
 }

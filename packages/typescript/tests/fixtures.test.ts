@@ -10,6 +10,7 @@ import {
   JamsrPayWebhookError,
   NetworkId,
   PaymentIntentStatus,
+  SDK_VERSION,
   constructWebhookEvent,
   normalizeApiError,
   signWebhookPayload,
@@ -105,6 +106,8 @@ describe("Shared conformance fixtures", () => {
           },
         );
         expect(event.type).toBe(c.expectedEventType!);
+        expect(event.data.invoiceId.length).toBeGreaterThan(0);
+        expect(event.data.storeId.length).toBeGreaterThan(0);
       } else {
         let caught: unknown;
         try {
@@ -208,5 +211,10 @@ describe("Shared conformance fixtures", () => {
     expect(new Set(Object.values(AssetStatus))).toEqual(
       new Set(schemas.AssetStatusDto?.enum),
     );
+  });
+
+  it("keeps SDK_VERSION synchronized with package.json", () => {
+    const pkg = loadJson<{ version: string }>("../package.json");
+    expect(SDK_VERSION).toBe(pkg.version);
   });
 });

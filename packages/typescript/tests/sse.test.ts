@@ -18,8 +18,8 @@ function chunkedSseStream(chunks: string[]): ReadableStream<Uint8Array> {
 }
 
 describe("Invoice SSE streaming", () => {
-  it("parses chunked invoice.update SSE frames, comments, and CRLF boundaries", async () => {
-    const ev1: InvoiceRealtimeEvent = {
+  it("parses chunked invoice.update SSE frames, comments, and CRLF boundaries into camelCase events", async () => {
+    const wireEv1 = {
       invoice_id: "inv_1",
       status: "CONFIRMING",
       paid_amount: {
@@ -39,19 +39,19 @@ describe("Invoice SSE streaming", () => {
       timestamp: "2026-12-03T13:30:00Z",
     };
 
-    const ev2: InvoiceRealtimeEvent = {
+    const wireEv2 = {
       invoice_id: "inv_1",
       status: "PAID",
     };
 
-    const raw1 = `event: invoice.update\ndata: ${JSON.stringify(ev1)}\n\n`;
+    const raw1 = `event: invoice.update\ndata: ${JSON.stringify(wireEv1)}\n\n`;
     const splitAt = Math.floor(raw1.length / 2);
 
     const stream = chunkedSseStream([
       ": keep-alive\n\n",
       raw1.slice(0, splitAt),
       raw1.slice(splitAt),
-      `event: invoice.update\r\ndata: ${JSON.stringify(ev2)}\r\n\r\n`,
+      `event: invoice.update\r\ndata: ${JSON.stringify(wireEv2)}\r\n\r\n`,
     ]);
 
     const client = new JamsrPay({
@@ -68,7 +68,19 @@ describe("Invoice SSE streaming", () => {
       events.push(event);
     }
 
-    expect(events).toEqual([ev1, ev2]);
+    expect(events).toEqual([
+      {
+        invoiceId: "inv_1",
+        status: "CONFIRMING",
+        paidAmount: wireEv1.paid_amount,
+        remainingAmount: wireEv1.remaining_amount,
+        timestamp: "2026-12-03T13:30:00Z",
+      },
+      {
+        invoiceId: "inv_1",
+        status: "PAID",
+      },
+    ]);
   });
 
   it("cancels underlying stream reader on early loop exit", async () => {
@@ -99,6 +111,7 @@ describe("Invoice SSE streaming", () => {
     }
 
     expect(received).toHaveLength(1);
+    expect(received[0]?.invoiceId).toBe("inv_1");
     expect(cancelled).toBe(true);
   });
 

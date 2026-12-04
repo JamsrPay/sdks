@@ -15,8 +15,8 @@ import { webhooks } from "./webhooks.js";
  * Official JamsrPay API client.
  *
  * Scoped resources:
- * - `invoices` (`POST /v1/invoices`, `GET /v1/invoices/{id}`, `GET /v1/invoices/{id}/events`)
- * - `paymentIntents` (`POST /v1/payment-intents`, `GET /v1/payment-intents/{id}`, `POST /v1/payment-intents/{id}/invoices`)
+ * - `invoices` (`POST /v1/invoices`, `POST /v1/payment-intents/{id}/invoices`, `GET /v1/invoices/{id}`, `GET /v1/invoices/{id}/events`)
+ * - `paymentIntents` (`POST /v1/payment-intents`, `GET /v1/payment-intents/{id}`)
  * - `assets` (`GET /v1/assets`, `GET /v1/assets/{id}`)
  * - `storeAssets` (`GET /v1/store-assets/{store_id}`)
  * - `webhooks` (local `Webhook-Signature` HMAC-SHA256 verification & typed event parsing)

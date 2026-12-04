@@ -1,11 +1,11 @@
 import type { RequestOptions } from "../config.js";
 import { type HttpClient, requirePathParam } from "../http.js";
-import type {
-  CreateInvoiceForPaymentIntentInput,
-  CreatePaymentIntentInput,
-  Invoice,
-  PaymentIntent,
-} from "../types.js";
+import type { CreatePaymentIntentInput, PaymentIntent } from "../types.js";
+import {
+  type WirePaymentIntent,
+  fromWirePaymentIntent,
+  toWireCreatePaymentIntentInput,
+} from "../wire.js";
 
 /** Manage JamsrPay checkout payment intents. */
 export class PaymentIntentsResource {
@@ -23,14 +23,15 @@ export class PaymentIntentsResource {
     input: CreatePaymentIntentInput,
     options?: RequestOptions,
   ): Promise<PaymentIntent> {
-    return this.http.requestJson<PaymentIntent>({
+    const wire = await this.http.requestJson<WirePaymentIntent>({
       method: "POST",
       path: "/v1/payment-intents",
-      body: input,
+      body: toWireCreatePaymentIntentInput(input),
       requiresAuth: true,
       supportsIdempotency: true,
       options,
     });
+    return fromWirePaymentIntent(wire);
   }
 
   /** Retrieve a payment intent by ID (publicly readable by UUID). */
@@ -39,31 +40,12 @@ export class PaymentIntentsResource {
     options?: RequestOptions,
   ): Promise<PaymentIntent> {
     const id = requirePathParam(paymentIntentId, "paymentIntentId");
-    return this.http.requestJson<PaymentIntent>({
+    const wire = await this.http.requestJson<WirePaymentIntent>({
       method: "GET",
       path: `/v1/payment-intents/${id}`,
       requiresAuth: false,
       options,
     });
-  }
-
-  /**
-   * Create or reuse an invoice for a payment intent after the payer selects a coin and network
-   * (`POST /v1/payment-intents/{id}/invoices`). No API key required.
-   */
-  async createInvoice(
-    paymentIntentId: string,
-    input: CreateInvoiceForPaymentIntentInput,
-    options?: RequestOptions,
-  ): Promise<Invoice> {
-    const id = requirePathParam(paymentIntentId, "paymentIntentId");
-    return this.http.requestJson<Invoice>({
-      method: "POST",
-      path: `/v1/payment-intents/${id}/invoices`,
-      body: input,
-      requiresAuth: false,
-      supportsIdempotency: true,
-      options,
-    });
+    return fromWirePaymentIntent(wire);
   }
 }

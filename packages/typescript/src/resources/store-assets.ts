@@ -1,6 +1,10 @@
 import type { RequestOptions } from "../config.js";
 import { type HttpClient, requirePathParam } from "../http.js";
-import type { ListStoreAssetsResponse, StoreAsset } from "../types.js";
+import type { StoreAsset } from "../types.js";
+import {
+  type WireListStoreAssetsResponse,
+  fromWireStoreAsset,
+} from "../wire.js";
 
 /** Discover payment asset + network pairs enabled for a store (`store-service`). */
 export class StoreAssetsResource {
@@ -11,17 +15,17 @@ export class StoreAssetsResource {
   }
 
   /**
-   * List enabled `(asset_id, network_id)` pairs configured for a store
+   * List enabled `(assetId, networkId)` pairs configured for a store
    * (`GET /v1/store-assets/{store_id}`).
    */
   async list(storeId: string, options?: RequestOptions): Promise<StoreAsset[]> {
     const id = requirePathParam(storeId, "storeId");
-    const response = await this.http.requestJson<ListStoreAssetsResponse>({
+    const response = await this.http.requestJson<WireListStoreAssetsResponse>({
       method: "GET",
       path: `/v1/store-assets/${id}`,
       requiresAuth: false,
       options,
     });
-    return response.store_assets;
+    return (response.store_assets ?? []).map(fromWireStoreAsset);
   }
 }

@@ -1,5 +1,6 @@
 import { JamsrPayConfigError, JamsrPayWebhookError } from "./errors.js";
 import type { WebhookEvent } from "./types.js";
+import { fromWireWebhookEvent } from "./wire.js";
 
 /** Default replay-protection timestamp tolerance in seconds (5 minutes). */
 export const DEFAULT_WEBHOOK_TOLERANCE_SECONDS = 300;
@@ -21,14 +22,6 @@ export interface ParsedWebhookSignature {
   timestamp: number;
   signatures: string[];
 }
-
-const VALID_WEBHOOK_EVENT_TYPES = new Set<string>([
-  "invoice.created",
-  "invoice.payment_detected",
-  "invoice.confirmation_started",
-  "invoice.paid",
-  "invoice.expired",
-]);
 
 function getSignatureHeaderValue(source: WebhookHeaderSource): string {
   if (typeof source === "string") {
@@ -253,21 +246,15 @@ export async function constructWebhookEvent(
     );
   }
 
-  if (
-    typeof parsed !== "object" ||
-    parsed === null ||
-    typeof (parsed as { type?: unknown }).type !== "string" ||
-    !VALID_WEBHOOK_EVENT_TYPES.has((parsed as { type: string }).type) ||
-    typeof (parsed as { data?: unknown }).data !== "object" ||
-    (parsed as { data?: unknown }).data === null
-  ) {
+  const event = fromWireWebhookEvent(parsed);
+  if (!event) {
     throw new JamsrPayWebhookError(
       "Webhook JSON payload does not match expected `{ type, data }` JamsrPay event structure.",
       "WEBHOOK_INVALID_PAYLOAD",
     );
   }
 
-  return parsed as WebhookEvent;
+  return event;
 }
 
 /** Namespace of local webhook signature & payload helpers bound to `client.webhooks`. */

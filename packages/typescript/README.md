@@ -23,27 +23,27 @@ const jamsrpay = new JamsrPay({
 
 // 1. Create a Payment Intent (hosted checkout)
 const intent = await jamsrpay.paymentIntents.create({
-  pricing_amount: "49.99",
-  pricing_currency: FiatCurrencyId.USD,
-  external_id: "order_1042",
-  redirect_url: "https://example.com/checkout/success",
-  payment_title: "Order #1042",
+  pricingAmount: "49.99",
+  pricingCurrency: FiatCurrencyId.USD,
+  externalId: "order_1042",
+  redirectUrl: "https://example.com/checkout/success",
+  paymentTitle: "Order #1042",
 });
 
-// Redirect customer to `intent.checkout_url`, or select coin + network directly:
-const invoice = await jamsrpay.paymentIntents.createInvoice(intent.id, {
-  asset_id: AssetId.USDT,
-  network_id: NetworkId.TRON_MAINNET,
+// Redirect customer to `intent.checkoutUrl`, or select coin + network directly:
+const invoice = await jamsrpay.invoices.createForPayment(intent.id, {
+  assetId: AssetId.USDT,
+  networkId: NetworkId.TRON_MAINNET,
 });
 
 // 2. Or create a direct Invoice atomically
 const directInvoice = await jamsrpay.invoices.create(
   {
-    pricing_amount: "100.50",
-    pricing_currency: "USD",
-    asset_id: "USDT",
-    network_id: "TRON_MAINNET",
-    external_id: "order_1043",
+    pricingAmount: "100.50",
+    pricingCurrency: "USD",
+    assetId: "USDT",
+    networkId: "TRON_MAINNET",
+    externalId: "order_1043",
   },
   { idempotencyKey: "order_1043_attempt_1" },
 );
@@ -64,7 +64,7 @@ const controller = new AbortController();
 for await (const event of publicClient.invoices.streamEvents(invoice.id, {
   signal: controller.signal,
 })) {
-  console.log(event.status, event.paid_amount?.display);
+  console.log(event.status, event.paidAmount?.display);
   if (event.status === "PAID" || event.status === "EXPIRED") {
     break;
   }
@@ -87,13 +87,13 @@ try {
 
   switch (event.type) {
     case "invoice.paid":
-      console.log("Paid:", event.data.invoice_id, event.data.paid_amount.atomic);
+      console.log("Paid:", event.data.invoiceId, event.data.paidAmount.atomic);
       break;
     case "invoice.payment_detected":
-      console.log("Detected:", event.data.status, event.data.remaining_amount.atomic);
+      console.log("Detected:", event.data.status, event.data.remainingAmount.atomic);
       break;
     case "invoice.expired":
-      console.log("Expired:", event.data.invoice_id);
+      console.log("Expired:", event.data.invoiceId);
       break;
   }
 } catch (err) {

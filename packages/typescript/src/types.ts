@@ -79,14 +79,14 @@ export const PaymentIntentStatus = {
 export type PaymentIntentStatus =
   (typeof PaymentIntentStatus)[keyof typeof PaymentIntentStatus];
 
-/** Asset classification returned by asset-service. */
+/** Asset classification returned by `asset-service`. */
 export const AssetType = {
   NATIVE: "NATIVE",
   TOKEN: "TOKEN",
 } as const;
 export type AssetType = (typeof AssetType)[keyof typeof AssetType];
 
-/** Platform availability status returned by asset-service. */
+/** Platform availability status returned by `asset-service`. */
 export const AssetStatus = {
   ACTIVE: "ACTIVE",
   DISABLED: "DISABLED",
@@ -116,27 +116,27 @@ export interface WebhookMoney {
 /** Cryptocurrency address with optional blockchain explorer link. */
 export interface CryptoAddress {
   address: string;
-  explorer_url?: string | null;
+  explorerUrl?: string | null;
 }
 
 /** Blockchain transaction hash with optional explorer link. */
 export interface CryptoTransactionHash {
   hash: string;
-  explorer_url?: string | null;
+  explorerUrl?: string | null;
 }
 
 /** Exchange rate snapshot applied to an invoice. */
 export interface ExchangeRate {
   rate: string;
-  from_currency: string;
-  to_currency: string;
+  fromCurrency: string;
+  toCurrency: string;
 }
 
 /** Public store branding metadata attached to checkout responses. */
 export interface StoreBranding {
   id: string;
-  display_name: string;
-  logo_url?: string | null;
+  displayName: string;
+  logoUrl?: string | null;
 }
 
 /** Confirmation progress for an invoice payment. */
@@ -156,78 +156,78 @@ export interface InvoiceAmounts {
 /** Minimal payment intent reference embedded inside an invoice. */
 export interface InvoicePaymentIntent {
   id: string;
-  external_id?: string | null;
-  redirect_url?: string | null;
+  externalId?: string | null;
+  redirectUrl?: string | null;
 }
 
 /** On-chain deposit transaction recorded against an invoice. */
 export interface InvoiceTransaction {
-  transaction_id?: CryptoTransactionHash | null;
-  block_number: number;
+  transactionId?: CryptoTransactionHash | null;
+  blockNumber: number;
   amount?: Money | null;
-  from_address?: CryptoAddress | null;
-  created_at?: string | null;
+  fromAddress?: CryptoAddress | null;
+  createdAt?: string | null;
 }
 
 /** Public invoice resource (`InvoiceDto`). */
 export interface Invoice {
   id: string;
-  store_id: string;
-  payment_intent?: InvoicePaymentIntent | null;
+  storeId: string;
+  paymentIntent?: InvoicePaymentIntent | null;
   address?: CryptoAddress | null;
   amounts?: InvoiceAmounts | null;
-  exchange_rate?: ExchangeRate | null;
+  exchangeRate?: ExchangeRate | null;
   status: InvoiceStatus;
-  additional_status?: InvoiceAdditionalStatus | null;
-  asset_id: AssetId;
-  network_id: NetworkId;
-  created_at?: string | null;
-  expires_at?: string | null;
+  additionalStatus?: InvoiceAdditionalStatus | null;
+  assetId: AssetId;
+  networkId: NetworkId;
+  createdAt?: string | null;
+  expiresAt?: string | null;
   transactions: InvoiceTransaction[];
   confirmations?: ConfirmationDetails | null;
-  checkout_url: string;
+  checkoutUrl: string;
   store?: StoreBranding | null;
 }
 
 /** Request payload for `POST /v1/invoices` (`CreateInvoiceDto`). */
 export interface CreateInvoiceInput {
   /** Payment amount in base currency as a decimal string (e.g. `"100.50"`). */
-  pricing_amount: string;
+  pricingAmount: string;
   /** Pricing currency (`USD`, `EUR`, `USDT`, etc.). */
-  pricing_currency: PricingCurrency;
+  pricingCurrency: PricingCurrency;
   /** Cryptocurrency accepted for payment. */
-  asset_id: AssetId;
+  assetId: AssetId;
   /** Blockchain network for settlement. */
-  network_id: NetworkId;
+  networkId: NetworkId;
   /** URL to redirect the customer after payment succeeds. */
-  redirect_url?: string | null;
+  redirectUrl?: string | null;
   /** Merchant order reference identifier. */
-  external_id?: string | null;
+  externalId?: string | null;
 }
 
 /** Realtime Server-Sent Event payload streamed by `GET /v1/invoices/{id}/events`. */
 export interface InvoiceRealtimeEvent {
-  invoice_id: string;
+  invoiceId: string;
   status: InvoiceStatus;
-  additional_status?: InvoiceAdditionalStatus | null;
-  paid_amount?: Money | null;
-  remaining_amount?: Money | null;
+  additionalStatus?: InvoiceAdditionalStatus | null;
+  paidAmount?: Money | null;
+  remainingAmount?: Money | null;
   timestamp?: string | null;
 }
 
 /** Public payment intent resource (`PaymentIntentDto`). */
 export interface PaymentIntent {
   id: string;
-  store_id: string;
-  external_id?: string | null;
-  pricing_amount?: Money | null;
-  pricing_currency: PricingCurrency;
-  redirect_url?: string | null;
-  created_at?: string | null;
-  expires_at?: string | null;
+  storeId: string;
+  externalId?: string | null;
+  pricingAmount?: Money | null;
+  pricingCurrency: PricingCurrency;
+  redirectUrl?: string | null;
+  createdAt?: string | null;
+  expiresAt?: string | null;
   status: PaymentIntentStatus;
-  checkout_url: string;
-  payment_title?: string | null;
+  checkoutUrl: string;
+  paymentTitle?: string | null;
   description?: string | null;
   store?: StoreBranding | null;
 }
@@ -235,23 +235,23 @@ export interface PaymentIntent {
 /** Request payload for `POST /v1/payment-intents` (`CreatePaymentIntentDto`). */
 export interface CreatePaymentIntentInput {
   /** Pricing currency (`USD`, `EUR`, `USDT`, etc.). */
-  pricing_currency: PricingCurrency;
+  pricingCurrency: PricingCurrency;
   /** Amount in base currency as a decimal string (e.g. `"100.50"`). */
-  pricing_amount: string;
+  pricingAmount: string;
   /** Merchant order reference identifier. */
-  external_id?: string | null;
+  externalId?: string | null;
   /** URL to redirect the customer after payment succeeds. */
-  redirect_url?: string | null;
+  redirectUrl?: string | null;
   /** Custom checkout display title. */
-  payment_title?: string | null;
+  paymentTitle?: string | null;
   /** Optional payment description shown to customer. */
   description?: string | null;
 }
 
 /** Request payload for `POST /v1/payment-intents/{id}/invoices`. */
-export interface CreateInvoiceForPaymentIntentInput {
-  asset_id: AssetId;
-  network_id: NetworkId;
+export interface CreateInvoiceForPaymentInput {
+  assetId: AssetId;
+  networkId: NetworkId;
 }
 
 /** Supported platform asset (`AssetDto`). */
@@ -264,20 +264,20 @@ export interface Asset {
   logo: string;
 }
 
-/** Wire response wrapper returned by `GET /v1/assets`. */
+/** Response shape containing active platform assets. */
 export interface ListAssetsResponse {
   assets: Asset[];
 }
 
 /** Store-enabled payment method pair (`StoreAssetDto`). */
 export interface StoreAsset {
-  asset_id: AssetId;
-  network_id: NetworkId;
+  assetId: AssetId;
+  networkId: NetworkId;
 }
 
-/** Wire response wrapper returned by `GET /v1/store-assets`. */
+/** Response shape containing enabled store asset pairs. */
 export interface ListStoreAssetsResponse {
-  store_assets: StoreAsset[];
+  storeAssets: StoreAsset[];
 }
 
 /** Supported webhook event type strings emitted by `webhook-service`. */
@@ -289,39 +289,39 @@ export type WebhookEventType =
   | "invoice.expired";
 
 export interface InvoiceCreatedWebhookData {
-  invoice_id: string;
-  store_id: string;
+  invoiceId: string;
+  storeId: string;
   address: string;
-  payable_amount: WebhookMoney;
-  payment_asset_id: string;
-  expires_at: string;
+  payableAmount: WebhookMoney;
+  paymentAssetId: string;
+  expiresAt: string;
 }
 
 export interface InvoicePaymentDetectedWebhookData {
-  invoice_id: string;
-  store_id: string;
-  paid_amount: WebhookMoney;
-  remaining_amount: WebhookMoney;
+  invoiceId: string;
+  storeId: string;
+  paidAmount: WebhookMoney;
+  remainingAmount: WebhookMoney;
   status: InvoiceStatus;
-  additional_status?: InvoiceAdditionalStatus | null;
+  additionalStatus?: InvoiceAdditionalStatus | null;
 }
 
 export interface InvoiceConfirmationStartedWebhookData {
-  invoice_id: string;
-  store_id: string;
+  invoiceId: string;
+  storeId: string;
 }
 
 export interface InvoicePaidWebhookData {
-  invoice_id: string;
-  store_id: string;
-  paid_amount: WebhookMoney;
+  invoiceId: string;
+  storeId: string;
+  paidAmount: WebhookMoney;
   status: InvoiceStatus;
-  additional_status?: InvoiceAdditionalStatus | null;
+  additionalStatus?: InvoiceAdditionalStatus | null;
 }
 
 export interface InvoiceExpiredWebhookData {
-  invoice_id: string;
-  store_id: string;
+  invoiceId: string;
+  storeId: string;
 }
 
 export interface InvoiceCreatedWebhookEvent {

@@ -38,7 +38,22 @@ describe("Webhook verification helpers", () => {
       secret,
       { nowTimestamp: now },
     );
-    expect(ev2.data.invoice_id).toBe("inv_9");
+    expect(ev2.data.invoiceId).toBe("inv_9");
+    expect(ev2.data.storeId).toBe("str_9");
+  });
+
+  it("rejects valid signatures when event data is missing required wire fields", async () => {
+    const incompleteBody = '{"type":"invoice.paid","data":{"invoice_id":"inv_1"}}';
+    const now = 1764768000;
+    const sig = await signWebhookPayload({
+      rawBody: incompleteBody,
+      secret,
+      timestamp: now,
+    });
+
+    await expect(
+      constructWebhookEvent(incompleteBody, sig, secret, { nowTimestamp: now }),
+    ).rejects.toBeInstanceOf(JamsrPayWebhookError);
   });
 
   it("skips timestamp freshness check when toleranceSeconds is 0", async () => {

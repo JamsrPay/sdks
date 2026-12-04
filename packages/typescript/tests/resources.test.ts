@@ -34,20 +34,54 @@ function createRecordingFetch(
 }
 
 describe("JamsrPay resource clients", () => {
-  it("creates and retrieves invoices", async () => {
-    const sampleInvoice = {
+  it("creates and retrieves invoices using camelCase SDK models over snake_case wire JSON", async () => {
+    const sampleWireInvoice = {
       id: "0193a8f4-2b10-7c00-8000-000000000001",
       store_id: "0193a8f4-2b10-7c00-8000-000000000099",
+      payment_intent: {
+        id: "0193a8f4-2b10-7c00-8000-000000000010",
+        external_id: "order_123",
+        redirect_url: "https://example.com/success",
+      },
+      address: {
+        address: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+        explorer_url: "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      },
+      exchange_rate: {
+        rate: "1.0001",
+        from_currency: "USD",
+        to_currency: "USDT",
+      },
       status: "AWAITING_PAYMENT",
       asset_id: "USDT",
       network_id: "TRON_MAINNET",
-      transactions: [],
+      created_at: "2026-12-04T05:00:00Z",
+      expires_at: "2026-12-04T05:30:00Z",
+      transactions: [
+        {
+          transaction_id: {
+            hash: "0xabc123",
+            explorer_url: "https://tronscan.org/#/transaction/0xabc123",
+          },
+          block_number: 123456,
+          from_address: {
+            address: "TSender123",
+            explorer_url: null,
+          },
+          created_at: "2026-12-04T05:05:00Z",
+        },
+      ],
       checkout_url:
         "https://pay-sandbox.jamsrpay.cloud/p/0193a8f4-2b10-7c00-8000-000000000010",
+      store: {
+        id: "0193a8f4-2b10-7c00-8000-000000000099",
+        display_name: "Demo Store",
+        logo_url: "https://cdn.jamsrpay.cloud/logo.png",
+      },
     };
 
     const { fetch, requests } = createRecordingFetch((req) =>
-      new Response(JSON.stringify(sampleInvoice), {
+      new Response(JSON.stringify(sampleWireInvoice), {
         status: req.method === "POST" ? 201 : 200,
       }),
     );
@@ -59,16 +93,55 @@ describe("JamsrPay resource clients", () => {
 
     const created = await client.invoices.create(
       {
-        pricing_amount: "100.50",
-        pricing_currency: FiatCurrencyId.USD,
-        asset_id: AssetId.USDT,
-        network_id: NetworkId.TRON_MAINNET,
-        external_id: "order_123",
+        pricingAmount: "100.50",
+        pricingCurrency: FiatCurrencyId.USD,
+        assetId: AssetId.USDT,
+        networkId: NetworkId.TRON_MAINNET,
+        externalId: "order_123",
+        redirectUrl: "https://example.com/success",
       },
       { idempotencyKey: "idem_inv_123" },
     );
 
-    expect(created.id).toBe(sampleInvoice.id);
+    expect(created.id).toBe(sampleWireInvoice.id);
+    expect(created.storeId).toBe(sampleWireInvoice.store_id);
+    expect(created.assetId).toBe("USDT");
+    expect(created.networkId).toBe("TRON_MAINNET");
+    expect(created.checkoutUrl).toBe(sampleWireInvoice.checkout_url);
+    expect(created.paymentIntent).toEqual({
+      id: "0193a8f4-2b10-7c00-8000-000000000010",
+      externalId: "order_123",
+      redirectUrl: "https://example.com/success",
+    });
+    expect(created.address).toEqual({
+      address: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      explorerUrl: "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    });
+    expect(created.exchangeRate).toEqual({
+      rate: "1.0001",
+      fromCurrency: "USD",
+      toCurrency: "USDT",
+    });
+    expect(created.transactions).toEqual([
+      {
+        transactionId: {
+          hash: "0xabc123",
+          explorerUrl: "https://tronscan.org/#/transaction/0xabc123",
+        },
+        blockNumber: 123456,
+        fromAddress: {
+          address: "TSender123",
+          explorerUrl: null,
+        },
+        createdAt: "2026-12-04T05:05:00Z",
+      },
+    ]);
+    expect(created.store).toEqual({
+      id: "0193a8f4-2b10-7c00-8000-000000000099",
+      displayName: "Demo Store",
+      logoUrl: "https://cdn.jamsrpay.cloud/logo.png",
+    });
+
     expect(requests[0]?.method).toBe("POST");
     expect(requests[0]?.url).toBe(
       "https://api-sandbox.jamsrpay.cloud/v1/invoices",
@@ -81,40 +154,44 @@ describe("JamsrPay resource clients", () => {
       asset_id: "USDT",
       network_id: "TRON_MAINNET",
       external_id: "order_123",
+      redirect_url: "https://example.com/success",
     });
 
-    const fetched = await client.invoices.get(sampleInvoice.id);
+    const fetched = await client.invoices.get(sampleWireInvoice.id);
     expect(fetched.status).toBe("AWAITING_PAYMENT");
+    expect(fetched.createdAt).toBe("2026-12-04T05:00:00Z");
     expect(requests[1]?.method).toBe("GET");
     expect(requests[1]?.url).toBe(
-      `https://api-sandbox.jamsrpay.cloud/v1/invoices/${sampleInvoice.id}`,
+      `https://api-sandbox.jamsrpay.cloud/v1/invoices/${sampleWireInvoice.id}`,
     );
   });
 
-  it("creates payment intents, fetches them, and selects an invoice currency without requiring an API key", async () => {
-    const intent = {
+  it("creates payment intents, fetches them, and selects an invoice via invoices.createForPayment without an API key", async () => {
+    const wireIntent = {
       id: "0193a8f4-2b10-7c00-8000-000000000020",
       store_id: "0193a8f4-2b10-7c00-8000-000000000099",
       pricing_currency: "USD",
       status: "AWAITING_PAYMENT",
       checkout_url:
         "https://pay-sandbox.jamsrpay.cloud/p/0193a8f4-2b10-7c00-8000-000000000020",
+      payment_title: "Order #49",
+      external_id: "order_49",
     };
-    const selectedInvoice = {
+    const wireSelectedInvoice = {
       id: "0193a8f4-2b10-7c00-8000-000000000021",
       store_id: "0193a8f4-2b10-7c00-8000-000000000099",
       status: "AWAITING_PAYMENT",
       asset_id: "BTC",
       network_id: "BTC_TESTNET",
       transactions: [],
-      checkout_url: intent.checkout_url,
+      checkout_url: wireIntent.checkout_url,
     };
 
     const { fetch, requests } = createRecordingFetch((req) => {
       if (req.url.endsWith("/invoices")) {
-        return new Response(JSON.stringify(selectedInvoice), { status: 201 });
+        return new Response(JSON.stringify(wireSelectedInvoice), { status: 201 });
       }
-      return new Response(JSON.stringify(intent), {
+      return new Response(JSON.stringify(wireIntent), {
         status: req.method === "POST" ? 201 : 200,
       });
     });
@@ -124,25 +201,43 @@ describe("JamsrPay resource clients", () => {
       fetch,
     });
     const createdIntent = await merchantClient.paymentIntents.create({
+      pricingAmount: "49.99",
+      pricingCurrency: "USD",
+      paymentTitle: "Order #49",
+      externalId: "order_49",
+    });
+    expect(createdIntent.id).toBe(wireIntent.id);
+    expect(createdIntent.storeId).toBe(wireIntent.store_id);
+    expect(createdIntent.pricingCurrency).toBe("USD");
+    expect(createdIntent.checkoutUrl).toBe(wireIntent.checkout_url);
+    expect(createdIntent.paymentTitle).toBe("Order #49");
+    expect(createdIntent.externalId).toBe("order_49");
+    expect(requests[0]?.body).toEqual({
       pricing_amount: "49.99",
       pricing_currency: "USD",
       payment_title: "Order #49",
+      external_id: "order_49",
     });
-    expect(createdIntent.id).toBe(intent.id);
 
     const publicClient = new JamsrPay({ environment: "sandbox", fetch });
-    const fetchedIntent = await publicClient.paymentIntents.get(intent.id);
+    const fetchedIntent = await publicClient.paymentIntents.get(wireIntent.id);
     expect(fetchedIntent.status).toBe("AWAITING_PAYMENT");
+    expect(fetchedIntent.checkoutUrl).toBe(wireIntent.checkout_url);
 
-    const inv = await publicClient.paymentIntents.createInvoice(intent.id, {
-      asset_id: AssetId.BTC,
-      network_id: NetworkId.BTC_TESTNET,
+    const inv = await publicClient.invoices.createForPayment(wireIntent.id, {
+      assetId: AssetId.BTC,
+      networkId: NetworkId.BTC_TESTNET,
     });
-    expect(inv.asset_id).toBe("BTC");
+    expect(inv.assetId).toBe("BTC");
+    expect(inv.networkId).toBe("BTC_TESTNET");
     expect(requests[2]?.headers.get("x-api-key")).toBeNull();
     expect(requests[2]?.url).toBe(
-      `https://api-sandbox.jamsrpay.cloud/v1/payment-intents/${intent.id}/invoices`,
+      `https://api-sandbox.jamsrpay.cloud/v1/payment-intents/${wireIntent.id}/invoices`,
     );
+    expect(requests[2]?.body).toEqual({
+      asset_id: "BTC",
+      network_id: "BTC_TESTNET",
+    });
   });
 
   it("lists and gets platform assets and store assets", async () => {
@@ -202,7 +297,7 @@ describe("JamsrPay resource clients", () => {
 
     const storeAssets = await client.storeAssets.list("store_123");
     expect(storeAssets).toEqual([
-      { asset_id: "USDT", network_id: "TRON_MAINNET" },
+      { assetId: "USDT", networkId: "TRON_MAINNET" },
     ]);
 
     await expect(client.assets.get("DOGE")).rejects.toBeInstanceOf(

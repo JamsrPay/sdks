@@ -77,17 +77,17 @@ describe("JamsrPay client configuration & HTTP transport", () => {
 
     await expect(
       client.invoices.create({
-        pricing_amount: "10.00",
-        pricing_currency: "USD",
-        asset_id: "USDT",
-        network_id: "TRON_MAINNET",
+        pricingAmount: "10.00",
+        pricingCurrency: "USD",
+        assetId: "USDT",
+        networkId: "TRON_MAINNET",
       }),
     ).rejects.toBeInstanceOf(JamsrPayConfigError);
 
     await expect(
       client.paymentIntents.create({
-        pricing_amount: "10.00",
-        pricing_currency: "USD",
+        pricingAmount: "10.00",
+        pricingCurrency: "USD",
       }),
     ).rejects.toBeInstanceOf(JamsrPayConfigError);
 
@@ -137,14 +137,15 @@ describe("JamsrPay client configuration & HTTP transport", () => {
     });
 
     const invoice = await client.invoices.create({
-      pricing_amount: "25.00",
-      pricing_currency: "USD",
-      asset_id: "USDT",
-      network_id: "TRON_MAINNET",
+      pricingAmount: "25.00",
+      pricingCurrency: "USD",
+      assetId: "USDT",
+      networkId: "TRON_MAINNET",
     });
 
     expect(attempt).toBe(2);
     expect(invoice.id).toBe("inv_1");
+    expect(invoice.storeId).toBe("str_1");
     expect(seenKeys[0]).toBeTruthy();
     expect(seenKeys[0]).toBe(seenKeys[1]);
   });
@@ -175,10 +176,10 @@ describe("JamsrPay client configuration & HTTP transport", () => {
     try {
       await client.invoices.create(
         {
-          pricing_amount: "25.00",
-          pricing_currency: "USD",
-          asset_id: "USDT",
-          network_id: "TRON_MAINNET",
+          pricingAmount: "25.00",
+          pricingCurrency: "USD",
+          assetId: "USDT",
+          networkId: "TRON_MAINNET",
         },
         { idempotencyKey: "fixed-key" },
       );
@@ -218,8 +219,8 @@ describe("JamsrPay client configuration & HTTP transport", () => {
 
     await expect(
       client.paymentIntents.create({
-        pricing_amount: "10.00",
-        pricing_currency: "USD",
+        pricingAmount: "10.00",
+        pricingCurrency: "USD",
       }),
     ).rejects.toBeInstanceOf(JamsrPayApiError);
     expect(attempts).toBe(1);
@@ -233,14 +234,14 @@ describe("JamsrPay client configuration & HTTP transport", () => {
 
     await expect(
       client.paymentIntents.create(
-        { pricing_amount: "10.00", pricing_currency: "USD" },
+        { pricingAmount: "10.00", pricingCurrency: "USD" },
         { idempotencyKey: "" },
       ),
     ).rejects.toBeInstanceOf(JamsrPayConfigError);
 
     await expect(
       client.paymentIntents.create(
-        { pricing_amount: "10.00", pricing_currency: "USD" },
+        { pricingAmount: "10.00", pricingCurrency: "USD" },
         { idempotencyKey: "a".repeat(257) },
       ),
     ).rejects.toBeInstanceOf(JamsrPayConfigError);

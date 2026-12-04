@@ -36,7 +36,7 @@ export {
   PaymentIntentStatus,
   type Asset,
   type ConfirmationDetails,
-  type CreateInvoiceForPaymentIntentInput,
+  type CreateInvoiceForPaymentInput,
   type CreateInvoiceInput,
   type CreatePaymentIntentInput,
   type CryptoAddress,
