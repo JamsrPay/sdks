@@ -23,7 +23,7 @@ export class AssetsResource {
 
   /** Retrieve details for a single platform asset by ID (`GET /v1/assets/{id}`). */
   async get(
-    assetId: AssetId | (string & {}),
+    assetId: AssetId,
     options?: RequestOptions,
   ): Promise<Asset> {
     const id = requirePathParam(assetId, "assetId");

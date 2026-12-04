@@ -300,6 +300,7 @@ describe("JamsrPay resource clients", () => {
       { assetId: "USDT", networkId: "TRON_MAINNET" },
     ]);
 
+    // @ts-expect-error strict AssetId rejects unknown literals at compile time
     await expect(client.assets.get("DOGE")).rejects.toBeInstanceOf(
       JamsrPayApiError,
     );
