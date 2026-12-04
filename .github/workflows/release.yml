@@ -132,17 +132,42 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      - name: Verify version, test, pack, and push to NuGet
+      - name: Verify version, build, test, and pack NuGet package
         working-directory: packages/dotnet
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
           TAG_VER="${GITHUB_REF#refs/tags/dotnet/v}"
           grep -q "<Version>${TAG_VER}</Version>" src/JamsrPay/JamsrPay.csproj
           dotnet build JamsrPay.sln -c Release
           dotnet run --project tests/JamsrPay.Tests -c Release --no-build
           dotnet pack src/JamsrPay/JamsrPay.csproj -c Release --no-build -o ./nupkg
-          dotnet nuget push "./nupkg/*.nupkg" --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Detect NuGet auth mode
+        id: nuget-auth
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_USERNAME: ${{ vars.NUGET_USERNAME }}
+        run: |
+          if [[ -n "${NUGET_API_KEY}" ]]; then
+            echo "mode=secret" >> "$GITHUB_OUTPUT"
+          elif [[ -n "${NUGET_USERNAME}" ]]; then
+            echo "mode=oidc" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Set either secrets.NUGET_API_KEY or vars.NUGET_USERNAME (for NuGet Trusted Publishing OIDC)"
+            exit 1
+          fi
+      - name: NuGet Login (OIDC Trusted Publisher)
+        id: nuget-login
+        if: steps.nuget-auth.outputs.mode == 'oidc'
+        uses: NuGet/login@v1.2.0
+        with:
+          user: ${{ vars.NUGET_USERNAME }}
+      - name: Push to NuGet
+        working-directory: packages/dotnet
+        env:
+          SECRET_NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          OIDC_NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: |
+          API_KEY="${SECRET_NUGET_API_KEY:-${OIDC_NUGET_API_KEY}}"
+          dotnet nuget push "./nupkg/*.nupkg" --api-key "${API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
   release-java:
     if: startsWith(github.ref, 'refs/tags/java/v')
