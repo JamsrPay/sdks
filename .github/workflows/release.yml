@@ -179,8 +179,8 @@ jobs:
           distribution: "temurin"
           java-version: "21"
           server-id: "central"
-          server-username-env-var: "MAVEN_USERNAME"
-          server-password-env-var: "MAVEN_PASSWORD"
+          server-username: "MAVEN_USERNAME"
+          server-password: "MAVEN_PASSWORD"
       - name: Verify version, test, and publish to Maven Central
         working-directory: packages/java
         env:
