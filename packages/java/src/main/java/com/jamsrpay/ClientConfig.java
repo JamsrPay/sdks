@@ -12,7 +12,7 @@ public final class ClientConfig {
     public static final String TEST_API_KEY_PREFIX = "apisec_test_";
     public static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
     public static final int DEFAULT_MAX_RETRIES = 2;
-    public static final String SDK_VERSION = "0.1.0";
+    public static final String SDK_VERSION = "0.1.1";
 
     public final String apiKey;
     public final Environment environment;

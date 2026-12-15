@@ -12,13 +12,13 @@ const (
 	EnvironmentProduction Environment = "production"
 	EnvironmentSandbox    Environment = "sandbox"
 
-	ProductionBaseURL = "https://api.jamsrpay.cloud"
-	SandboxBaseURL    = "https://api-sandbox.jamsrpay.cloud"
+	ProductionBaseURL = "https://api.jamsrpay.com"
+	SandboxBaseURL    = "https://api-sandbox.jamsrpay.com"
 
 	LiveAPIKeyPrefix = "apisec_live_"
 	TestAPIKeyPrefix = "apisec_test_"
 
-	SDKVersion = "0.1.0"
+	SDKVersion = "0.1.2"
 )
 
 // AssetID identifies a supported payment cryptocurrency.

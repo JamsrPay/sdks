@@ -16,7 +16,7 @@ TEST_API_KEY_PREFIX = "apisec_test_"
 
 DEFAULT_TIMEOUT_SECONDS = 30.0
 DEFAULT_MAX_RETRIES = 2
-SDK_VERSION = "0.1.0"
+SDK_VERSION = "0.1.1"
 
 
 @dataclass(frozen=True)

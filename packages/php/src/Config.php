@@ -16,7 +16,7 @@ final class Config
 
     public const DEFAULT_TIMEOUT_SECONDS = 30.0;
     public const DEFAULT_MAX_RETRIES = 2;
-    public const SDK_VERSION = '0.1.0';
+    public const SDK_VERSION = '0.1.1';
 
     public readonly ?string $apiKey;
     public readonly string $environment;

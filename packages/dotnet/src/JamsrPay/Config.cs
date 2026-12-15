@@ -44,7 +44,7 @@ public static class JamsrPayConstants
     public const string SandboxBaseUrl = "https://api-sandbox.jamsrpay.com";
     public const string LiveApiKeyPrefix = "apisec_live_";
     public const string TestApiKeyPrefix = "apisec_test_";
-    public const string SdkVersion = "0.1.0";
+    public const string SdkVersion = "0.1.1";
 
     public static JamsrPayEnvironment? InferEnvironmentFromApiKey(string? apiKey)
     {

@@ -7,7 +7,7 @@ Official zero-dependency JVM SDK for the **JamsrPay** cryptocurrency payment gat
 **Gradle (Kotlin DSL):**
 
 ```kotlin
-implementation("io.github.jamsrpay:jamsrpay-java:0.1.0")
+implementation("io.github.jamsrpay:jamsrpay-java:0.1.1")
 ```
 
 **Maven:**
@@ -16,7 +16,7 @@ implementation("io.github.jamsrpay:jamsrpay-java:0.1.0")
 <dependency>
   <groupId>io.github.jamsrpay</groupId>
   <artifactId>jamsrpay-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
