@@ -5,12 +5,31 @@
   "authors": [
     {
       "name": "JamsrPay",
-      "url": "https://jamsrpay.cloud"
+      "url": "https://jamsrpay.com"
     }
   ],
   "currencies": [
-    "USD", "EUR", "GBP", "INR", "CAD", "CHF", "HKD", "ILS", "JPY", "PHP",
-    "TRX", "USDT", "BNB", "USDC", "DAI", "EURC", "ETH", "POL", "BTC", "LTC", "SOL"
+    "USD",
+    "EUR",
+    "GBP",
+    "INR",
+    "CAD",
+    "CHF",
+    "HKD",
+    "ILS",
+    "JPY",
+    "PHP",
+    "TRX",
+    "USDT",
+    "BNB",
+    "USDC",
+    "DAI",
+    "EURC",
+    "ETH",
+    "POL",
+    "BTC",
+    "LTC",
+    "SOL"
   ],
-  "signup_url": "https://jamsrpay.cloud"
+  "signup_url": "https://jamsrpay.com"
 }

@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in any JamsrPay SDK (for example, signature verification bypasses, timing leaks, credential handling bugs, or serialization issues), please **do not** open a public GitHub issue.
 
-Report it responsibly to **security@jamsrpay.cloud** with:
+Report it responsibly to **<security@jamsrpay.com>** with:
 
 - Affected SDK package name and version
 - Reproduction steps or proof-of-concept

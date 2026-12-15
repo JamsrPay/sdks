@@ -3,8 +3,8 @@
 module JamsrPay
   module Config
     ENVIRONMENT_BASE_URLS = {
-      "production" => "https://api.jamsrpay.cloud",
-      "sandbox" => "https://api-sandbox.jamsrpay.cloud"
+      "production" => "https://api.jamsrpay.com",
+      "sandbox" => "https://api-sandbox.jamsrpay.com"
     }.freeze
 
     LIVE_API_KEY_PREFIX = "apisec_live_"

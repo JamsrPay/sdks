@@ -40,8 +40,8 @@ internal sealed class ResolvedClientConfig
 
 public static class JamsrPayConstants
 {
-    public const string ProductionBaseUrl = "https://api.jamsrpay.cloud";
-    public const string SandboxBaseUrl = "https://api-sandbox.jamsrpay.cloud";
+    public const string ProductionBaseUrl = "https://api.jamsrpay.com";
+    public const string SandboxBaseUrl = "https://api-sandbox.jamsrpay.com";
     public const string LiveApiKeyPrefix = "apisec_live_";
     public const string TestApiKeyPrefix = "apisec_test_";
     public const string SdkVersion = "0.1.0";

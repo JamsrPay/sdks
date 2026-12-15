@@ -1,6 +1,6 @@
 client_id = "YOUR_SHOPIFY_PARTNER_CLIENT_ID"
 name = "JamsrPay Crypto"
-application_url = "https://shopify.jamsrpay.cloud"
+application_url = "https://shopify.jamsrpay.com"
 embedded = true
 
 [access_scopes]
@@ -8,7 +8,7 @@ scopes = "write_payment_gateways,write_payment_sessions"
 
 [auth]
 redirect_urls = [
-  "https://shopify.jamsrpay.cloud/auth/callback"
+  "https://shopify.jamsrpay.com/auth/callback"
 ]
 
 [webhooks]

@@ -138,14 +138,14 @@ namespace {
         if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
             return new HttpResponse(201, [], json_encode([
                 'id' => 'pay_m2_1', 'store_id' => 'store_m2', 'pricing_currency' => 'USD',
-                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_m2_1',
+                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_m2_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_m2_1')) {
             return new HttpResponse(200, [], json_encode([
                 'id' => 'inv_m2_1', 'store_id' => 'store_m2', 'status' => 'PAID',
                 'asset_id' => 'USDT', 'network_id' => 'ETH_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_m2_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_m2_1',
                 'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '12000', 'formatted' => '120', 'display' => '120 USD']],
                 'payment_intent' => ['id' => 'pay_m2_1', 'external_id' => '000000055'],
                 'transactions' => [],

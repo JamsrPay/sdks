@@ -60,7 +60,7 @@ namespace {
                 'store_id' => 'store_pmt',
                 'pricing_currency' => 'EUR',
                 'status' => 'AWAITING_PAYMENT',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_pmt_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_pmt_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_pmt_1')) {
@@ -70,7 +70,7 @@ namespace {
                 'status' => 'PAID',
                 'asset_id' => 'EURC',
                 'network_id' => 'ETH_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_pmt_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_pmt_1',
                 'amounts' => ['pricing' => ['currency' => 'EUR', 'decimals' => 2, 'atomic' => '1500', 'formatted' => '15', 'display' => '15 EUR']],
                 'payment_intent' => ['id' => 'pay_pmt_1', 'external_id' => '42'],
                 'transactions' => [],
@@ -83,7 +83,7 @@ namespace {
     $ext = new JamsrPayExtension(['api_key' => 'apisec_test_pmt', 'webhook_secret' => 'whsec_test_pmt'], $client);
     $inv = (object) ['id' => 42, 'currency_code' => 'EUR', 'remaining' => '15.00'];
     $url = $ext->pay($inv, '15.00');
-    $assert($url === 'https://pay-sandbox.jamsrpay.cloud/p/pay_pmt_1', 'pay returns checkout_url');
+    $assert($url === 'https://pay-sandbox.jamsrpay.com/p/pay_pmt_1', 'pay returns checkout_url');
 
     $now = 1764768000;
     $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_pmt_1', 'store_id' => 'store_pmt', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

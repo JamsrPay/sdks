@@ -39,7 +39,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'store_id' => 'store_abc',
             'pricing_currency' => 'USD',
             'status' => 'AWAITING_PAYMENT',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_123',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_123',
         ], JSON_THROW_ON_ERROR));
     }
     if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_999')) {
@@ -50,7 +50,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'additional_status' => 'OVERPAID',
             'asset_id' => 'USDT',
             'network_id' => 'TRON_MAINNET',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_123',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_123',
             'amounts' => [
                 'pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '4999', 'formatted' => '49.99', 'display' => '49.99 USD'],
                 'paid' => ['currency' => 'USDT', 'decimals' => 6, 'atomic' => '51000000', 'formatted' => '51.000000', 'display' => '51.000000 USDT'],
@@ -78,7 +78,7 @@ $checkout = GatewayHelper::createCheckoutIntent($client, [
     'title' => 'Order #1042',
 ]);
 $assert($checkout['payment_intent_id'] === 'pay_123', 'created intent id');
-$assert($checkout['checkout_url'] === 'https://pay-sandbox.jamsrpay.cloud/p/pay_123', 'created checkout_url');
+$assert($checkout['checkout_url'] === 'https://pay-sandbox.jamsrpay.com/p/pay_123', 'created checkout_url');
 
 $secret = 'whsec_test_plugin_secret';
 $now = 1764768000;

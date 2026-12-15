@@ -68,7 +68,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'store_id' => 'store_bl',
             'pricing_currency' => 'USD',
             'status' => 'AWAITING_PAYMENT',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_bl_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_bl_1',
         ], JSON_THROW_ON_ERROR));
     }
     if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_bl_1')) {
@@ -78,7 +78,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'status' => 'PAID',
             'asset_id' => 'BTC',
             'network_id' => 'BTC_MAINNET',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_bl_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_bl_1',
             'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '6000', 'formatted' => '60', 'display' => '60 USD']],
             'payment_intent' => ['id' => 'pay_bl_1', 'external_id' => 'blesta_99_12=60.00'],
             'transactions' => [],
@@ -99,7 +99,7 @@ $viewOut = $gw->buildProcess(
     [['id' => 12, 'amount' => '60.00']],
     ['return_url' => 'https://blesta.example/return', 'description' => 'Hosting Plan']
 );
-$assert(str_contains($viewOut, 'https://pay-sandbox.jamsrpay.cloud/p/pay_bl_1'), 'buildProcess passes checkout_url');
+$assert(str_contains($viewOut, 'https://pay-sandbox.jamsrpay.com/p/pay_bl_1'), 'buildProcess passes checkout_url');
 
 $now = 1764768000;
 $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_bl_1', 'store_id' => 'store_bl', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

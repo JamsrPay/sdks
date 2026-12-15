@@ -9,7 +9,7 @@
 
   <name>JamsrPay Java SDK</name>
   <description>Official zero-dependency Java 17+ / Kotlin JVM SDK for the JamsrPay cryptocurrency payment gateway.</description>
-  <url>https://jamsrpay.cloud</url>
+  <url>https://jamsrpay.com</url>
 
   <licenses>
     <license>
@@ -21,9 +21,9 @@
   <developers>
     <developer>
       <name>JamsrPay</name>
-      <email>dev@jamsrpay.cloud</email>
+      <email>dev@jamsrpay.com</email>
       <organization>JamsrPay</organization>
-      <organizationUrl>https://jamsrpay.cloud</organizationUrl>
+      <organizationUrl>https://jamsrpay.com</organizationUrl>
     </developer>
   </developers>
 

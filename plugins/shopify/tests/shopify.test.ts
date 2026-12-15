@@ -9,10 +9,17 @@ import { MemorySessionStore } from "../src/store.js";
 
 function invokeHandler(
   handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>,
-  opts: { method: string; url: string; headers?: Record<string, string>; body?: string },
+  opts: {
+    method: string;
+    url: string;
+    headers?: Record<string, string>;
+    body?: string;
+  },
 ): Promise<{ status: number; json: Record<string, unknown> }> {
   return new Promise((resolve, reject) => {
-    const reqStream = Readable.from(opts.body ? [Buffer.from(opts.body, "utf8")] : []) as unknown as IncomingMessage;
+    const reqStream = Readable.from(
+      opts.body ? [Buffer.from(opts.body, "utf8")] : [],
+    ) as unknown as IncomingMessage;
     reqStream.method = opts.method;
     reqStream.url = opts.url;
     reqStream.headers = opts.headers ?? {};
@@ -27,7 +34,10 @@ function invokeHandler(
       end(data?: string | Buffer) {
         if (data) chunks.push(Buffer.isBuffer(data) ? data : Buffer.from(data));
         const raw = Buffer.concat(chunks).toString("utf8");
-        resolve({ status: resStub.statusCode, json: raw ? JSON.parse(raw) : {} });
+        resolve({
+          status: resStub.statusCode,
+          json: raw ? JSON.parse(raw) : {},
+        });
       },
     } as unknown as ServerResponse;
 
@@ -46,7 +56,10 @@ describe("@jamsrpay/shopify-payments", () => {
       jamsrpayWebhookSecret: "whsec_test_shopify",
     });
 
-    const shopifyCalls: Array<{ query: string; variables: Record<string, unknown> }> = [];
+    const shopifyCalls: Array<{
+      query: string;
+      variables: Record<string, unknown>;
+    }> = [];
     const shopifyAdmin = createShopifyAdminClient({
       apiVersion: "2025-01",
       graphqlTransport: async (_url, _headers, body) => {
@@ -59,17 +72,26 @@ describe("@jamsrpay/shopify-payments", () => {
             : parsed.query.includes("paymentSessionReject")
               ? "paymentSessionReject"
               : "paymentsAppConfigure";
-        return { status: 200, body: JSON.stringify({ data: { [key]: { userErrors: [] } } }) };
+        return {
+          status: 200,
+          body: JSON.stringify({ data: { [key]: { userErrors: [] } } }),
+        };
       },
     });
 
-    let currentInvoiceStatus: "AWAITING_PAYMENT" | "CONFIRMING" | "PAID" = "AWAITING_PAYMENT";
+    let currentInvoiceStatus: "AWAITING_PAYMENT" | "CONFIRMING" | "PAID" =
+      "AWAITING_PAYMENT";
     const clientFactory = (apiKey: string, env: "production" | "sandbox") =>
       new JamsrPay({
         apiKey,
         environment: env,
         fetch: async (input) => {
-          const u = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+          const u =
+            typeof input === "string"
+              ? input
+              : input instanceof URL
+                ? input.toString()
+                : input.url;
           if (u.endsWith("/v1/payment-intents")) {
             return new Response(
               JSON.stringify({
@@ -77,7 +99,7 @@ describe("@jamsrpay/shopify-payments", () => {
                 store_id: "store_shop",
                 pricing_currency: "USD",
                 status: "AWAITING_PAYMENT",
-                checkout_url: "https://pay-sandbox.jamsrpay.cloud/p/pay_shop_1",
+                checkout_url: "https://pay-sandbox.jamsrpay.com/p/pay_shop_1",
               }),
               { status: 201, headers: { "Content-Type": "application/json" } },
             );
@@ -90,9 +112,15 @@ describe("@jamsrpay/shopify-payments", () => {
                 status: currentInvoiceStatus,
                 asset_id: "USDT",
                 network_id: "TRON_MAINNET",
-                checkout_url: "https://pay-sandbox.jamsrpay.cloud/p/pay_shop_1",
+                checkout_url: "https://pay-sandbox.jamsrpay.com/p/pay_shop_1",
                 amounts: {
-                  pricing: { currency: "USD", decimals: 2, atomic: "5500", formatted: "55.00", display: "55.00 USD" },
+                  pricing: {
+                    currency: "USD",
+                    decimals: 2,
+                    atomic: "5500",
+                    formatted: "55.00",
+                    display: "55.00 USD",
+                  },
                 },
                 payment_intent: { id: "pay_shop_1", external_id: "shpses_1" },
                 transactions: [],
@@ -110,7 +138,7 @@ describe("@jamsrpay/shopify-payments", () => {
         port: 3100,
         shopifyApiSecret: "shpss_secret",
         shopifyApiVersion: "2025-01",
-        defaultRedirectUrl: "https://pay.jamsrpay.cloud",
+        defaultRedirectUrl: "https://pay.jamsrpay.com",
       },
       store,
       shopifyAdmin,
@@ -122,18 +150,26 @@ describe("@jamsrpay/shopify-payments", () => {
     const sessionStart = await invokeHandler(handler, {
       method: "POST",
       url: "/api/payments/session",
-      headers: { "shopify-shop-domain": "crypto-store.myshopify.com", "content-type": "application/json" },
+      headers: {
+        "shopify-shop-domain": "crypto-store.myshopify.com",
+        "content-type": "application/json",
+      },
       body: JSON.stringify({
         id: "shpses_1",
         gid: "gid://shopify/PaymentSession/1",
         amount: "55.00",
         currency: "USD",
         test: true,
-        payment_method: { type: "offsite", data: { cancel_url: "https://crypto-store.myshopify.com/checkout" } },
+        payment_method: {
+          type: "offsite",
+          data: { cancel_url: "https://crypto-store.myshopify.com/checkout" },
+        },
       }),
     });
     expect(sessionStart.status).toBe(201);
-    expect(sessionStart.json.redirect_url).toBe("https://pay-sandbox.jamsrpay.cloud/p/pay_shop_1");
+    expect(sessionStart.json.redirect_url).toBe(
+      "https://pay-sandbox.jamsrpay.com/p/pay_shop_1",
+    );
 
     // 2. Payment detected -> calls paymentSessionPending
     currentInvoiceStatus = "CONFIRMING";
@@ -142,12 +178,20 @@ describe("@jamsrpay/shopify-payments", () => {
       data: {
         invoice_id: "inv_shop_1",
         store_id: "store_shop",
-        paid_amount: { atomic: "55000000", decimals: 6, formatted: "55.000000" },
+        paid_amount: {
+          atomic: "55000000",
+          decimals: 6,
+          formatted: "55.000000",
+        },
         remaining_amount: { atomic: "0", decimals: 6, formatted: "0" },
         status: "CONFIRMING",
       },
     });
-    const detSig = await signWebhookPayload({ rawBody: detBody, secret: "whsec_test_shopify", timestamp: now });
+    const detSig = await signWebhookPayload({
+      rawBody: detBody,
+      secret: "whsec_test_shopify",
+      timestamp: now,
+    });
     const detRes = await invokeHandler(handler, {
       method: "POST",
       url: "/api/webhooks/jamsrpay?shop=crypto-store.myshopify.com",
@@ -165,11 +209,19 @@ describe("@jamsrpay/shopify-payments", () => {
       data: {
         invoice_id: "inv_shop_1",
         store_id: "store_shop",
-        paid_amount: { atomic: "55000000", decimals: 6, formatted: "55.000000" },
+        paid_amount: {
+          atomic: "55000000",
+          decimals: 6,
+          formatted: "55.000000",
+        },
         status: "PAID",
       },
     });
-    const paidSig = await signWebhookPayload({ rawBody: paidBody, secret: "whsec_test_shopify", timestamp: now });
+    const paidSig = await signWebhookPayload({
+      rawBody: paidBody,
+      secret: "whsec_test_shopify",
+      timestamp: now,
+    });
     const paidRes = await invokeHandler(handler, {
       method: "POST",
       url: "/api/webhooks/jamsrpay?shop=crypto-store.myshopify.com",
@@ -195,7 +247,9 @@ describe("@jamsrpay/shopify-payments", () => {
     const badRes = await invokeHandler(handler, {
       method: "POST",
       url: "/api/webhooks/jamsrpay?shop=crypto-store.myshopify.com",
-      headers: { "webhook-signature": `t=${now},v1=${crypto.randomBytes(32).toString("hex")}` },
+      headers: {
+        "webhook-signature": `t=${now},v1=${crypto.randomBytes(32).toString("hex")}`,
+      },
       body: paidBody,
     });
     expect(badRes.status).toBe(401);

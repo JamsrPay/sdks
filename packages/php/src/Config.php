@@ -8,8 +8,8 @@ use JamsrPay\Exception\ConfigException;
 
 final class Config
 {
-    public const PRODUCTION_BASE_URL = 'https://api.jamsrpay.cloud';
-    public const SANDBOX_BASE_URL = 'https://api-sandbox.jamsrpay.cloud';
+    public const PRODUCTION_BASE_URL = 'https://api.jamsrpay.com';
+    public const SANDBOX_BASE_URL = 'https://api-sandbox.jamsrpay.com';
 
     public const LIVE_API_KEY_PREFIX = 'apisec_live_';
     public const TEST_API_KEY_PREFIX = 'apisec_test_';

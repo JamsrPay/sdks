@@ -1,8 +1,8 @@
 package com.jamsrpay;
 
 public enum Environment {
-    PRODUCTION("https://api.jamsrpay.cloud"),
-    SANDBOX("https://api-sandbox.jamsrpay.cloud");
+    PRODUCTION("https://api.jamsrpay.com"),
+    SANDBOX("https://api-sandbox.jamsrpay.com");
 
     private final String baseUrl;
 

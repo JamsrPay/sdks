@@ -47,8 +47,8 @@ function jamsrpay_config(): array
             'Type' => 'dropdown',
             'Options' => [
                 'auto' => 'Auto-detect from API key prefix',
-                'production' => 'Production (api.jamsrpay.cloud)',
-                'sandbox' => 'Sandbox (api-sandbox.jamsrpay.cloud)',
+                'production' => 'Production (api.jamsrpay.com)',
+                'sandbox' => 'Sandbox (api-sandbox.jamsrpay.com)',
             ],
             'Default' => 'auto',
         ],

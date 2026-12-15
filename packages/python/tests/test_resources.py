@@ -36,14 +36,14 @@ class TestResources(unittest.IsolatedAsyncioTestCase):
             "asset_id": "USDT",
             "network_id": "TRON_MAINNET",
             "transactions": [],
-            "checkout_url": "https://pay-sandbox.jamsrpay.cloud/p/pi_1",
+            "checkout_url": "https://pay-sandbox.jamsrpay.com/p/pi_1",
         }
         sample_intent = {
             "id": "pi_1",
             "store_id": "str_1",
             "pricing_currency": "USD",
             "status": "AWAITING_PAYMENT",
-            "checkout_url": "https://pay-sandbox.jamsrpay.cloud/p/pi_1",
+            "checkout_url": "https://pay-sandbox.jamsrpay.com/p/pi_1",
         }
 
         def handler(req: HttpRequest) -> HttpResponse:
@@ -56,7 +56,7 @@ class TestResources(unittest.IsolatedAsyncioTestCase):
                             "name": "Tether",
                             "type": "TOKEN",
                             "status": "ACTIVE",
-                            "logo": "https://cdn.jamsrpay.cloud/assets/usdt.svg",
+                            "logo": "https://cdn.jamsrpay.com/assets/usdt.svg",
                         }
                     ]
                 }
@@ -67,7 +67,7 @@ class TestResources(unittest.IsolatedAsyncioTestCase):
                     "name": "Tether",
                     "type": "TOKEN",
                     "status": "ACTIVE",
-                    "logo": "https://cdn.jamsrpay.cloud/assets/usdt.svg",
+                    "logo": "https://cdn.jamsrpay.com/assets/usdt.svg",
                 }
             elif req.url.endswith("/v1/store-assets/store_123"):
                 body = {

@@ -92,7 +92,7 @@ class OdooPluginTest(unittest.TestCase):
                     "store_id": "store_odoo",
                     "pricing_currency": "USD",
                     "status": "AWAITING_PAYMENT",
-                    "checkout_url": "https://pay-sandbox.jamsrpay.cloud/p/pay_odoo_1",
+                    "checkout_url": "https://pay-sandbox.jamsrpay.com/p/pay_odoo_1",
                 })
             if url.endswith("/v1/invoices/inv_odoo_1"):
                 return FakeHttpResponse(200, {
@@ -101,7 +101,7 @@ class OdooPluginTest(unittest.TestCase):
                     "status": "PAID",
                     "asset_id": "USDT",
                     "network_id": "TRON_MAINNET",
-                    "checkout_url": "https://pay-sandbox.jamsrpay.cloud/p/pay_odoo_1",
+                    "checkout_url": "https://pay-sandbox.jamsrpay.com/p/pay_odoo_1",
                     "amounts": {
                         "pricing": {"currency": "USD", "decimals": 2, "atomic": "4200", "formatted": "42", "display": "42 USD"}
                     },
@@ -133,7 +133,7 @@ class OdooPluginTest(unittest.TestCase):
 
         with patch("urllib.request.urlopen", side_effect=fake_urlopen):
             render_vals = tx._get_specific_rendering_values({})
-            self.assertEqual(render_vals["api_url"], "https://pay-sandbox.jamsrpay.cloud/p/pay_odoo_1")
+            self.assertEqual(render_vals["api_url"], "https://pay-sandbox.jamsrpay.com/p/pay_odoo_1")
             self.assertEqual(tx.provider_reference, "pay_odoo_1")
 
             now = 1764768000

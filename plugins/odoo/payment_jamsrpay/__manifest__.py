@@ -5,7 +5,7 @@
     "sequence": 350,
     "summary": "Accept cryptocurrency payments via JamsrPay hosted checkout and HMAC-verified webhooks.",
     "author": "JamsrPay",
-    "website": "https://jamsrpay.cloud",
+    "website": "https://jamsrpay.com",
     "depends": ["payment"],
     "external_dependencies": {
         "python": ["jamsrpay"],

@@ -110,8 +110,8 @@ class WC_Gateway_JamsrPay extends \WC_Payment_Gateway
                 'description' => __('Leave as Auto-detect unless overriding the API key prefix.', 'jamsrpay-woocommerce'),
                 'options' => [
                     'auto' => __('Auto-detect from API key prefix', 'jamsrpay-woocommerce'),
-                    'production' => __('Production (api.jamsrpay.cloud)', 'jamsrpay-woocommerce'),
-                    'sandbox' => __('Sandbox (api-sandbox.jamsrpay.cloud)', 'jamsrpay-woocommerce'),
+                    'production' => __('Production (api.jamsrpay.com)', 'jamsrpay-woocommerce'),
+                    'sandbox' => __('Sandbox (api-sandbox.jamsrpay.com)', 'jamsrpay-woocommerce'),
                 ],
             ],
             'custom_base_url' => [

@@ -209,7 +209,7 @@ $tests['client config, retries, resources, and SSE'] = static function (): void 
                     'asset_id' => 'USDT',
                     'network_id' => 'TRON_MAINNET',
                     'transactions' => [],
-                    'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pi_1',
+                    'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pi_1',
                 ], JSON_THROW_ON_ERROR));
             }
             if (str_ends_with($req->url, '/v1/assets')) {
@@ -222,7 +222,7 @@ $tests['client config, retries, resources, and SSE'] = static function (): void 
                 return new HttpResponse(200, [], '{"store_assets":[{"asset_id":"USDT","network_id":"TRON_MAINNET"}]}');
             }
             if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
-                return new HttpResponse(201, [], '{"id":"pi_1","store_id":"str_1","pricing_currency":"USD","status":"AWAITING_PAYMENT","checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}');
+                return new HttpResponse(201, [], '{"id":"pi_1","store_id":"str_1","pricing_currency":"USD","status":"AWAITING_PAYMENT","checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}');
             }
             return new HttpResponse(201, [], '{"id":"inv_2","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"BTC","network_id":"BTC_TESTNET","transactions":[],"checkout_url":"x"}');
         },

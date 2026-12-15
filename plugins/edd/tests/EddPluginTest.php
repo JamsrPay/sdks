@@ -71,7 +71,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'store_id' => 'store_edd',
             'pricing_currency' => 'USD',
             'status' => 'AWAITING_PAYMENT',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_edd_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_edd_1',
         ], JSON_THROW_ON_ERROR));
     }
     if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_edd_1')) {
@@ -81,7 +81,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'status' => 'PAID',
             'asset_id' => 'USDC',
             'network_id' => 'SOL_MAINNET',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_edd_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_edd_1',
             'amounts' => [
                 'pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '2500', 'formatted' => '25', 'display' => '25 USD'],
             ],

@@ -91,14 +91,14 @@ namespace {
         if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
             return new HttpResponse(201, [], json_encode([
                 'id' => 'pay_bag_1', 'store_id' => 'store_bag', 'pricing_currency' => 'USD',
-                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_bag_1',
+                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_bag_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_bag_1')) {
             return new HttpResponse(200, [], json_encode([
                 'id' => 'inv_bag_1', 'store_id' => 'store_bag', 'status' => 'PAID',
                 'asset_id' => 'USDT', 'network_id' => 'BSC_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_bag_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_bag_1',
                 'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '3200', 'formatted' => '32', 'display' => '32 USD']],
                 'payment_intent' => ['id' => 'pay_bag_1', 'external_id' => '401'],
                 'transactions' => [],
@@ -110,7 +110,7 @@ namespace {
     $client = new JamsrPayClient('apisec_test_bag', [], $transport);
     $ctrl = new JamsrPayController($orderRepo, $invRepo, $client);
     $redir = $ctrl->redirect();
-    $assert($redir->awayUrl === 'https://pay-sandbox.jamsrpay.cloud/p/pay_bag_1', 'Bagisto redirect targets checkout_url');
+    $assert($redir->awayUrl === 'https://pay-sandbox.jamsrpay.com/p/pay_bag_1', 'Bagisto redirect targets checkout_url');
 
     $now = 1764768000;
     $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_bag_1', 'store_id' => 'store_bag', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

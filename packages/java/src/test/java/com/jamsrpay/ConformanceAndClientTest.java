@@ -139,11 +139,11 @@ public final class ConformanceAndClientTest {
         // 4. Live loopback HttpServer tests for config, retries, resources, and SSE
         JamsrPayClient live = new JamsrPayClient("apisec_live_abc");
         checkEq(Environment.PRODUCTION, live.environment(), "live env");
-        checkEq("https://api.jamsrpay.cloud", live.baseUrl(), "live url");
+        checkEq("https://api.jamsrpay.com", live.baseUrl(), "live url");
 
         JamsrPayClient sb = new JamsrPayClient("apisec_test_xyz");
         checkEq(Environment.SANDBOX, sb.environment(), "sandbox env");
-        checkEq("https://api-sandbox.jamsrpay.cloud", sb.baseUrl(), "sandbox url");
+        checkEq("https://api-sandbox.jamsrpay.com", sb.baseUrl(), "sandbox url");
 
         boolean cfgThrew = false;
         try {
@@ -171,14 +171,14 @@ public final class ConformanceAndClientTest {
                     body = "{\"status\":409,\"title\":\"Conflict\",\"detail\":\"In flight\",\"code\":\"IDEMPOTENCY_IN_PROGRESS\"}";
                 } else {
                     status = 201;
-                    body = "{\"id\":\"inv_1\",\"store_id\":\"str_1\",\"status\":\"AWAITING_PAYMENT\",\"asset_id\":\"USDT\",\"network_id\":\"TRON_MAINNET\",\"transactions\":[],\"checkout_url\":\"https://pay-sandbox.jamsrpay.cloud/p/pi_1\"}";
+                    body = "{\"id\":\"inv_1\",\"store_id\":\"str_1\",\"status\":\"AWAITING_PAYMENT\",\"asset_id\":\"USDT\",\"network_id\":\"TRON_MAINNET\",\"transactions\":[],\"checkout_url\":\"https://pay-sandbox.jamsrpay.com/p/pi_1\"}";
                 }
             } else if ("POST".equals(method) && "/v1/payment-intents".equals(path)) {
                 status = 201;
-                body = "{\"id\":\"pi_1\",\"store_id\":\"str_1\",\"pricing_currency\":\"USD\",\"status\":\"AWAITING_PAYMENT\",\"checkout_url\":\"https://pay-sandbox.jamsrpay.cloud/p/pi_1\"}";
+                body = "{\"id\":\"pi_1\",\"store_id\":\"str_1\",\"pricing_currency\":\"USD\",\"status\":\"AWAITING_PAYMENT\",\"checkout_url\":\"https://pay-sandbox.jamsrpay.com/p/pi_1\"}";
             } else if ("POST".equals(method) && "/v1/payment-intents/pi_1/invoices".equals(path)) {
                 status = 201;
-                body = "{\"id\":\"inv_2\",\"store_id\":\"str_1\",\"status\":\"AWAITING_PAYMENT\",\"asset_id\":\"BTC\",\"network_id\":\"BTC_TESTNET\",\"transactions\":[],\"checkout_url\":\"https://pay-sandbox.jamsrpay.cloud/p/pi_1\"}";
+                body = "{\"id\":\"inv_2\",\"store_id\":\"str_1\",\"status\":\"AWAITING_PAYMENT\",\"asset_id\":\"BTC\",\"network_id\":\"BTC_TESTNET\",\"transactions\":[],\"checkout_url\":\"https://pay-sandbox.jamsrpay.com/p/pi_1\"}";
             } else if ("GET".equals(method) && "/v1/assets".equals(path)) {
                 status = 200;
                 body = "{\"assets\":[{\"id\":\"USDT\",\"symbol\":\"USDT\",\"name\":\"Tether\",\"type\":\"TOKEN\",\"status\":\"ACTIVE\",\"logo\":\"x\"}]}";

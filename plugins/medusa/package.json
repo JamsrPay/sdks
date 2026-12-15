@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "description": "Official JamsrPay Crypto Payment Module Provider for Medusa v2.",
   "license": "MIT",
-  "author": "JamsrPay <dev@jamsrpay.cloud>",
-  "homepage": "https://docs.jamsrpay.cloud",
+  "author": "JamsrPay <dev@jamsrpay.com>",
+  "homepage": "https://docs.jamsrpay.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JamsrPay/sdks.git",

@@ -16,7 +16,7 @@ class JamsrPay_Gateway extends GatewayBase
     {
         $this->clientOverride = $clientOverride;
         $name = 'JamsrPay';
-        $author = '<a href="https://jamsrpay.cloud" target="_blank" rel="noopener">JamsrPay</a>';
+        $author = '<a href="https://jamsrpay.com" target="_blank" rel="noopener">JamsrPay</a>';
         $gatewayVersion = '0.1.0';
         $storeVersion = '1.8.0';
         $settingsPath = __DIR__ . '/gateway_settings/settings.php';

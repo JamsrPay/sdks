@@ -15,8 +15,8 @@ bun add @jamsrpay/sdk
 ```ts
 import { JamsrPay, NetworkId, AssetId, FiatCurrencyId } from "@jamsrpay/sdk";
 
-// Automatically selects sandbox (`https://api-sandbox.jamsrpay.cloud`) for `apisec_test_*`
-// or production (`https://api.jamsrpay.cloud`) for `apisec_live_*`.
+// Automatically selects sandbox (`https://api-sandbox.jamsrpay.com`) for `apisec_test_*`
+// or production (`https://api.jamsrpay.com`) for `apisec_live_*`.
 const jamsrpay = new JamsrPay({
   apiKey: process.env.JAMSRPAY_API_KEY,
 });

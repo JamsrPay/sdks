@@ -4,8 +4,8 @@ use reqwest::header::HeaderMap;
 
 use crate::errors::JamsrPayError;
 
-pub const PRODUCTION_BASE_URL: &str = "https://api.jamsrpay.cloud";
-pub const SANDBOX_BASE_URL: &str = "https://api-sandbox.jamsrpay.cloud";
+pub const PRODUCTION_BASE_URL: &str = "https://api.jamsrpay.com";
+pub const SANDBOX_BASE_URL: &str = "https://api-sandbox.jamsrpay.com";
 
 pub const LIVE_API_KEY_PREFIX: &str = "apisec_live_";
 pub const TEST_API_KEY_PREFIX: &str = "apisec_test_";

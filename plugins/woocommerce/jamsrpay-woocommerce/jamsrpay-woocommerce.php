@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: JamsrPay Crypto Payments for WooCommerce
- * Plugin URI: https://jamsrpay.cloud
+ * Plugin URI: https://jamsrpay.com
  * Description: Accept USDT, USDC, BTC, ETH, SOL, TRX, BNB, LTC, and POL payments in WooCommerce via JamsrPay hosted checkout and real-time HMAC-verified webhooks.
  * Version: 0.1.0
  * Requires at least: 6.2
@@ -10,7 +10,7 @@
  * WC requires at least: 7.5
  * WC tested up to: 9.5
  * Author: JamsrPay
- * Author URI: https://jamsrpay.cloud
+ * Author URI: https://jamsrpay.com
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
  * Text Domain: jamsrpay-woocommerce

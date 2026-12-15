@@ -135,14 +135,14 @@ namespace {
         if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
             return new HttpResponse(201, [], json_encode([
                 'id' => 'pay_ps_1', 'store_id' => 'store_ps', 'pricing_currency' => 'USD',
-                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_ps_1',
+                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_ps_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_ps_1')) {
             return new HttpResponse(200, [], json_encode([
                 'id' => 'inv_ps_1', 'store_id' => 'store_ps', 'status' => 'PAID',
                 'asset_id' => 'USDT', 'network_id' => 'TRON_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_ps_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_ps_1',
                 'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '7550', 'formatted' => '75.5', 'display' => '75.5 USD']],
                 'payment_intent' => ['id' => 'pay_ps_1', 'external_id' => '900'],
                 'transactions' => [],
@@ -160,7 +160,7 @@ namespace {
     $redirect->module = $module;
     $redirect->context = $module->context;
     $redirect->postProcess();
-    $assert(Tools::$lastRedirect === 'https://pay-sandbox.jamsrpay.cloud/p/pay_ps_1', 'redirected to checkout_url');
+    $assert(Tools::$lastRedirect === 'https://pay-sandbox.jamsrpay.com/p/pay_ps_1', 'redirected to checkout_url');
 
     $webhook = new JamsrpayWebhookModuleFrontController();
     $webhook->module = $module;

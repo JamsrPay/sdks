@@ -59,8 +59,8 @@ sdks/
 
 ## Environments
 
-- **Production** (`apisec_live_*`): `https://api.jamsrpay.cloud`
-- **Sandbox** (`apisec_test_*`): `https://api-sandbox.jamsrpay.cloud`
+- **Production** (`apisec_live_*`): `https://api.jamsrpay.com`
+- **Sandbox** (`apisec_test_*`): `https://api-sandbox.jamsrpay.com`
 
 API keys are automatically inspected by prefix (`apisec_live_*` / `apisec_test_*`) to select the environment unless explicitly overridden via `environment` or `baseUrl`.
 

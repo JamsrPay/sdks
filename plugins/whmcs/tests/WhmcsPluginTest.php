@@ -60,7 +60,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'store_id' => 'store_whmcs',
             'pricing_currency' => 'USD',
             'status' => 'AWAITING_PAYMENT',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_whmcs_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_whmcs_1',
         ], JSON_THROW_ON_ERROR));
     }
     if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_whmcs_1')) {
@@ -70,7 +70,7 @@ $transport = new MockTransport(static function (HttpRequest $req): HttpResponse 
             'status' => 'PAID',
             'asset_id' => 'USDT',
             'network_id' => 'TRON_MAINNET',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_whmcs_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_whmcs_1',
             'amounts' => [
                 'pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '1999', 'formatted' => '19.99', 'display' => '19.99 USD'],
             ],
@@ -96,7 +96,7 @@ $html = jamsrpay_link([
     'companyname' => 'Acme Hosting',
     'langpaynow' => 'Pay Now',
 ] + $gwParams, $client);
-$assert(str_contains($html, 'https://pay-sandbox.jamsrpay.cloud/p/pay_whmcs_1'), 'link HTML embeds checkout_url');
+$assert(str_contains($html, 'https://pay-sandbox.jamsrpay.com/p/pay_whmcs_1'), 'link HTML embeds checkout_url');
 
 $now = 1764768000;
 $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_whmcs_1', 'store_id' => 'store_whmcs', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

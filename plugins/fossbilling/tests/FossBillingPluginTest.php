@@ -42,7 +42,7 @@ namespace {
                 'store_id' => 'store_fb',
                 'pricing_currency' => 'USD',
                 'status' => 'AWAITING_PAYMENT',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_fb_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_fb_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_fb_1')) {
@@ -52,7 +52,7 @@ namespace {
                 'status' => 'PAID',
                 'asset_id' => 'USDT',
                 'network_id' => 'TRON_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_fb_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_fb_1',
                 'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '3500', 'formatted' => '35', 'display' => '35 USD']],
                 'payment_intent' => ['id' => 'pay_fb_1', 'external_id' => '700'],
                 'transactions' => [],
@@ -77,7 +77,7 @@ namespace {
     ], $client);
 
     $html = $adapter->getHtml($apiAdmin, 700, null);
-    $assert(str_contains($html, 'https://pay-sandbox.jamsrpay.cloud/p/pay_fb_1'), 'getHtml renders checkout url');
+    $assert(str_contains($html, 'https://pay-sandbox.jamsrpay.com/p/pay_fb_1'), 'getHtml renders checkout url');
 
     $now = 1764768000;
     $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_fb_1', 'store_id' => 'store_fb', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

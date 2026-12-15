@@ -45,7 +45,8 @@ describe("JamsrPay resource clients", () => {
       },
       address: {
         address: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
-        explorer_url: "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+        explorer_url:
+          "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
       },
       exchange_rate: {
         rate: "1.0001",
@@ -72,18 +73,19 @@ describe("JamsrPay resource clients", () => {
         },
       ],
       checkout_url:
-        "https://pay-sandbox.jamsrpay.cloud/p/0193a8f4-2b10-7c00-8000-000000000010",
+        "https://pay-sandbox.jamsrpay.com/p/0193a8f4-2b10-7c00-8000-000000000010",
       store: {
         id: "0193a8f4-2b10-7c00-8000-000000000099",
         display_name: "Demo Store",
-        logo_url: "https://cdn.jamsrpay.cloud/logo.png",
+        logo_url: "https://cdn.jamsrpay.com/logo.png",
       },
     };
 
-    const { fetch, requests } = createRecordingFetch((req) =>
-      new Response(JSON.stringify(sampleWireInvoice), {
-        status: req.method === "POST" ? 201 : 200,
-      }),
+    const { fetch, requests } = createRecordingFetch(
+      (req) =>
+        new Response(JSON.stringify(sampleWireInvoice), {
+          status: req.method === "POST" ? 201 : 200,
+        }),
     );
 
     const client = new JamsrPay({
@@ -115,7 +117,8 @@ describe("JamsrPay resource clients", () => {
     });
     expect(created.address).toEqual({
       address: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
-      explorerUrl: "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      explorerUrl:
+        "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
     });
     expect(created.exchangeRate).toEqual({
       rate: "1.0001",
@@ -139,12 +142,12 @@ describe("JamsrPay resource clients", () => {
     expect(created.store).toEqual({
       id: "0193a8f4-2b10-7c00-8000-000000000099",
       displayName: "Demo Store",
-      logoUrl: "https://cdn.jamsrpay.cloud/logo.png",
+      logoUrl: "https://cdn.jamsrpay.com/logo.png",
     });
 
     expect(requests[0]?.method).toBe("POST");
     expect(requests[0]?.url).toBe(
-      "https://api-sandbox.jamsrpay.cloud/v1/invoices",
+      "https://api-sandbox.jamsrpay.com/v1/invoices",
     );
     expect(requests[0]?.headers.get("x-api-key")).toBe("apisec_test_secret");
     expect(requests[0]?.headers.get("idempotency-key")).toBe("idem_inv_123");
@@ -162,7 +165,7 @@ describe("JamsrPay resource clients", () => {
     expect(fetched.createdAt).toBe("2026-12-04T05:00:00Z");
     expect(requests[1]?.method).toBe("GET");
     expect(requests[1]?.url).toBe(
-      `https://api-sandbox.jamsrpay.cloud/v1/invoices/${sampleWireInvoice.id}`,
+      `https://api-sandbox.jamsrpay.com/v1/invoices/${sampleWireInvoice.id}`,
     );
   });
 
@@ -173,7 +176,7 @@ describe("JamsrPay resource clients", () => {
       pricing_currency: "USD",
       status: "AWAITING_PAYMENT",
       checkout_url:
-        "https://pay-sandbox.jamsrpay.cloud/p/0193a8f4-2b10-7c00-8000-000000000020",
+        "https://pay-sandbox.jamsrpay.com/p/0193a8f4-2b10-7c00-8000-000000000020",
       payment_title: "Order #49",
       external_id: "order_49",
     };
@@ -189,7 +192,9 @@ describe("JamsrPay resource clients", () => {
 
     const { fetch, requests } = createRecordingFetch((req) => {
       if (req.url.endsWith("/invoices")) {
-        return new Response(JSON.stringify(wireSelectedInvoice), { status: 201 });
+        return new Response(JSON.stringify(wireSelectedInvoice), {
+          status: 201,
+        });
       }
       return new Response(JSON.stringify(wireIntent), {
         status: req.method === "POST" ? 201 : 200,
@@ -232,7 +237,7 @@ describe("JamsrPay resource clients", () => {
     expect(inv.networkId).toBe("BTC_TESTNET");
     expect(requests[2]?.headers.get("x-api-key")).toBeNull();
     expect(requests[2]?.url).toBe(
-      `https://api-sandbox.jamsrpay.cloud/v1/payment-intents/${wireIntent.id}/invoices`,
+      `https://api-sandbox.jamsrpay.com/v1/payment-intents/${wireIntent.id}/invoices`,
     );
     expect(requests[2]?.body).toEqual({
       asset_id: "BTC",
@@ -252,7 +257,7 @@ describe("JamsrPay resource clients", () => {
                 name: "Tether",
                 type: "TOKEN",
                 status: "ACTIVE",
-                logo: "https://cdn.jamsrpay.cloud/assets/usdt.svg",
+                logo: "https://cdn.jamsrpay.com/assets/usdt.svg",
               },
             ],
           }),
@@ -267,7 +272,7 @@ describe("JamsrPay resource clients", () => {
             name: "Tether",
             type: "TOKEN",
             status: "ACTIVE",
-            logo: "https://cdn.jamsrpay.cloud/assets/usdt.svg",
+            logo: "https://cdn.jamsrpay.com/assets/usdt.svg",
           }),
           { status: 200 },
         );

@@ -12,12 +12,15 @@ function readOptionalFile(pathEnv: string | undefined): string | undefined {
   return fs.readFileSync(pathEnv, "utf8");
 }
 
-export function loadConfigFromEnv(env: NodeJS.ProcessEnv = process.env): ShopifyPaymentsConfig {
+export function loadConfigFromEnv(
+  env: NodeJS.ProcessEnv = process.env,
+): ShopifyPaymentsConfig {
   return {
     port: Number(env.PORT ?? "3100"),
     shopifyApiSecret: env.SHOPIFY_API_SECRET ?? "",
     shopifyApiVersion: env.SHOPIFY_API_VERSION ?? "2025-01",
-    defaultRedirectUrl: env.SHOPIFY_DEFAULT_REDIRECT_URL ?? "https://pay.jamsrpay.cloud",
+    defaultRedirectUrl:
+      env.SHOPIFY_DEFAULT_REDIRECT_URL ?? "https://pay.jamsrpay.com",
     jamsrpayDefaultLiveApiKey: env.JAMSRPAY_LIVE_API_KEY,
     jamsrpayDefaultTestApiKey: env.JAMSRPAY_TEST_API_KEY,
     jamsrpayDefaultWebhookSecret: env.JAMSRPAY_WEBHOOK_SECRET,
@@ -29,8 +32,12 @@ export function loadConfigFromEnv(env: NodeJS.ProcessEnv = process.env): Shopify
   };
 }
 
-export function startServer(config: ShopifyPaymentsConfig = loadConfigFromEnv()): http.Server {
-  const store = config.storagePath ? new FileSessionStore(config.storagePath) : new MemorySessionStore();
+export function startServer(
+  config: ShopifyPaymentsConfig = loadConfigFromEnv(),
+): http.Server {
+  const store = config.storagePath
+    ? new FileSessionStore(config.storagePath)
+    : new MemorySessionStore();
   const shopifyAdmin = createShopifyAdminClient({
     apiVersion: config.shopifyApiVersion,
     mtlsCertPem: config.mtlsCertPem,

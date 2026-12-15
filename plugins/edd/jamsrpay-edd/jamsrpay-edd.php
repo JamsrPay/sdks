@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: JamsrPay Crypto Payments for Easy Digital Downloads
- * Plugin URI: https://jamsrpay.cloud
+ * Plugin URI: https://jamsrpay.com
  * Description: Accept cryptocurrency payments in Easy Digital Downloads via JamsrPay hosted checkout and HMAC-SHA256 verified webhooks.
  * Version: 0.1.0
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Author: JamsrPay
- * Author URI: https://jamsrpay.cloud
+ * Author URI: https://jamsrpay.com
  * License: MIT
  */
 

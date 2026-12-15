@@ -200,7 +200,7 @@ $transport = new MockTransport(static function (HttpRequest $req) use (&$invoice
             'store_id' => 'store_wc',
             'pricing_currency' => 'USD',
             'status' => 'AWAITING_PAYMENT',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_wc_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_wc_1',
         ], JSON_THROW_ON_ERROR));
     }
     if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_wc_1')) {
@@ -210,7 +210,7 @@ $transport = new MockTransport(static function (HttpRequest $req) use (&$invoice
             'status' => $invoiceStatus,
             'asset_id' => 'USDT',
             'network_id' => 'TRON_MAINNET',
-            'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_wc_1',
+            'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_wc_1',
             'amounts' => [
                 'pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '4999', 'formatted' => '49.99', 'display' => '49.99 USD'],
                 'paid' => ['currency' => 'USDT', 'decimals' => 6, 'atomic' => '50000000', 'formatted' => '50.000000', 'display' => '50.000000 USDT'],
@@ -235,7 +235,7 @@ $GLOBALS['wc_test_orders'][101] = $order;
 
 $checkoutRes = $gw->process_payment(101);
 $assert($checkoutRes['result'] === 'success', 'process_payment succeeded');
-$assert($checkoutRes['redirect'] === 'https://pay-sandbox.jamsrpay.cloud/p/pay_wc_1', 'redirect matches checkout_url');
+$assert($checkoutRes['redirect'] === 'https://pay-sandbox.jamsrpay.com/p/pay_wc_1', 'redirect matches checkout_url');
 $assert($GLOBALS['wc_test_cart_emptied'], 'cart emptied');
 $assert($order->meta['_jamsrpay_payment_intent_id'] === 'pay_wc_1', 'saved payment_intent_id');
 

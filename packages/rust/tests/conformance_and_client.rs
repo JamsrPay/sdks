@@ -351,7 +351,7 @@ async fn test_client_config_retries_resources_and_sse() {
                         let _ = stream.write_all(resp.as_bytes()).await;
                         return;
                     }
-                    let body = r#"{"id":"inv_1","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"USDT","network_id":"TRON_MAINNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}"#;
+                    let body = r#"{"id":"inv_1","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"USDT","network_id":"TRON_MAINNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}"#;
                     let resp = format!(
                         "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
                         body.len(),
@@ -359,7 +359,7 @@ async fn test_client_config_retries_resources_and_sse() {
                     );
                     let _ = stream.write_all(resp.as_bytes()).await;
                 } else if method == "POST" && path == "/v1/payment-intents" {
-                    let body = r#"{"id":"pi_1","store_id":"str_1","pricing_currency":"USD","status":"AWAITING_PAYMENT","checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}"#;
+                    let body = r#"{"id":"pi_1","store_id":"str_1","pricing_currency":"USD","status":"AWAITING_PAYMENT","checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}"#;
                     let resp = format!(
                         "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
                         body.len(),
@@ -367,7 +367,7 @@ async fn test_client_config_retries_resources_and_sse() {
                     );
                     let _ = stream.write_all(resp.as_bytes()).await;
                 } else if method == "POST" && path == "/v1/payment-intents/pi_1/invoices" {
-                    let body = r#"{"id":"inv_2","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"BTC","network_id":"BTC_TESTNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}"#;
+                    let body = r#"{"id":"inv_2","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"BTC","network_id":"BTC_TESTNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}"#;
                     let resp = format!(
                         "HTTP/1.1 201 Created\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
                         body.len(),
@@ -375,7 +375,7 @@ async fn test_client_config_retries_resources_and_sse() {
                     );
                     let _ = stream.write_all(resp.as_bytes()).await;
                 } else if method == "GET" && path == "/v1/assets" {
-                    let body = r#"{"assets":[{"id":"USDT","symbol":"USDT","name":"Tether","type":"TOKEN","status":"ACTIVE","logo":"https://cdn.jamsrpay.cloud/assets/usdt.svg"}]}"#;
+                    let body = r#"{"assets":[{"id":"USDT","symbol":"USDT","name":"Tether","type":"TOKEN","status":"ACTIVE","logo":"https://cdn.jamsrpay.com/assets/usdt.svg"}]}"#;
                     let resp = format!(
                         "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
                         body.len(),

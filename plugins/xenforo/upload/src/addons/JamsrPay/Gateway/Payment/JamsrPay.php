@@ -54,7 +54,7 @@ class JamsrPay extends AbstractProvider
 
     public function getApiEndpoint(): string
     {
-        return 'https://api.jamsrpay.cloud';
+        return 'https://api.jamsrpay.com';
     }
 
     public function verifyConfig(array &$options, &$errors = []): bool

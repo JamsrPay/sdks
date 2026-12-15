@@ -70,14 +70,14 @@ namespace {
         if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
             return new HttpResponse(201, [], json_encode([
                 'id' => 'pay_xf_1', 'store_id' => 'store_xf', 'pricing_currency' => 'USD',
-                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_xf_1',
+                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_xf_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_xf_1')) {
             return new HttpResponse(200, [], json_encode([
                 'id' => 'inv_xf_1', 'store_id' => 'store_xf', 'status' => 'PAID',
                 'asset_id' => 'USDT', 'network_id' => 'POL_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_xf_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_xf_1',
                 'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '1500', 'formatted' => '15', 'display' => '15 USD']],
                 'payment_intent' => ['id' => 'pay_xf_1', 'external_id' => 'xf_req_1'],
                 'transactions' => [],
@@ -95,7 +95,7 @@ namespace {
     $purchase = new Purchase();
     $purchase->paymentProfile = $profile;
     $url = $provider->initiatePayment($ctrl, new PurchaseRequest(), $purchase);
-    $assert($url === 'https://pay-sandbox.jamsrpay.cloud/p/pay_xf_1', 'XenForo initiated checkout redirect');
+    $assert($url === 'https://pay-sandbox.jamsrpay.com/p/pay_xf_1', 'XenForo initiated checkout redirect');
 
     $now = 1764768000;
     $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_xf_1', 'store_id' => 'store_xf', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

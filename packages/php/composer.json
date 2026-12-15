@@ -3,17 +3,23 @@
   "description": "Official zero-dependency PHP SDK for the JamsrPay cryptocurrency payment gateway.",
   "type": "library",
   "license": "MIT",
-  "homepage": "https://jamsrpay.cloud",
-  "keywords": ["jamsrpay", "crypto", "payments", "invoices", "webhooks"],
+  "homepage": "https://jamsrpay.com",
+  "keywords": [
+    "jamsrpay",
+    "crypto",
+    "payments",
+    "invoices",
+    "webhooks"
+  ],
   "authors": [
     {
       "name": "JamsrPay",
-      "email": "dev@jamsrpay.cloud",
-      "homepage": "https://jamsrpay.cloud"
+      "email": "dev@jamsrpay.com",
+      "homepage": "https://jamsrpay.com"
     }
   ],
   "support": {
-    "docs": "https://docs.jamsrpay.cloud",
+    "docs": "https://docs.jamsrpay.com",
     "issues": "https://github.com/JamsrPay/sdks/issues",
     "source": "https://github.com/JamsrPay/jamsrpay-php"
   },

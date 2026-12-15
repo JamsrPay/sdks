@@ -12,12 +12,12 @@
     "long": "Official JamsrPay third-party crypto payment gateway for WHMCS with hosted checkout redirects and HMAC-SHA256 webhook settlement."
   },
   "support": {
-    "docs_url": "https://docs.jamsrpay.cloud"
+    "docs_url": "https://docs.jamsrpay.com"
   },
   "authors": [
     {
       "name": "JamsrPay",
-      "homepage": "https://jamsrpay.cloud"
+      "homepage": "https://jamsrpay.com"
     }
   ]
 }

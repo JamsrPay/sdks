@@ -280,15 +280,15 @@ func TestConfigAndClientEndToEnd(t *testing.T) {
 				return
 			}
 			w.WriteHeader(http.StatusCreated)
-			fmt.Fprint(w, `{"id":"inv_1","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"USDT","network_id":"TRON_MAINNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}`)
+			fmt.Fprint(w, `{"id":"inv_1","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"USDT","network_id":"TRON_MAINNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}`)
 		case r.Method == http.MethodPost && r.URL.Path == "/v1/payment-intents":
 			w.WriteHeader(http.StatusCreated)
-			fmt.Fprint(w, `{"id":"pi_1","store_id":"str_1","pricing_currency":"USD","status":"AWAITING_PAYMENT","checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}`)
+			fmt.Fprint(w, `{"id":"pi_1","store_id":"str_1","pricing_currency":"USD","status":"AWAITING_PAYMENT","checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}`)
 		case r.Method == http.MethodPost && r.URL.Path == "/v1/payment-intents/pi_1/invoices":
 			w.WriteHeader(http.StatusCreated)
-			fmt.Fprint(w, `{"id":"inv_2","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"BTC","network_id":"BTC_TESTNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.cloud/p/pi_1"}`)
+			fmt.Fprint(w, `{"id":"inv_2","store_id":"str_1","status":"AWAITING_PAYMENT","asset_id":"BTC","network_id":"BTC_TESTNET","transactions":[],"checkout_url":"https://pay-sandbox.jamsrpay.com/p/pi_1"}`)
 		case r.Method == http.MethodGet && r.URL.Path == "/v1/assets":
-			fmt.Fprint(w, `{"assets":[{"id":"USDT","symbol":"USDT","name":"Tether","type":"TOKEN","status":"ACTIVE","logo":"https://cdn.jamsrpay.cloud/assets/usdt.svg"}]}`)
+			fmt.Fprint(w, `{"assets":[{"id":"USDT","symbol":"USDT","name":"Tether","type":"TOKEN","status":"ACTIVE","logo":"https://cdn.jamsrpay.com/assets/usdt.svg"}]}`)
 		case r.Method == http.MethodGet && r.URL.Path == "/v1/store-assets/store_123":
 			fmt.Fprint(w, `{"store_assets":[{"asset_id":"USDT","network_id":"TRON_MAINNET"}]}`)
 		case r.Method == http.MethodGet && r.URL.Path == "/v1/invoices/inv_1/events":

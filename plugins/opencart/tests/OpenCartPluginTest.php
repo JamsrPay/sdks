@@ -61,14 +61,14 @@ namespace {
         if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
             return new HttpResponse(201, [], json_encode([
                 'id' => 'pay_oc_1', 'store_id' => 'store_oc', 'pricing_currency' => 'USD',
-                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_oc_1',
+                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_oc_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_oc_1')) {
             return new HttpResponse(200, [], json_encode([
                 'id' => 'inv_oc_1', 'store_id' => 'store_oc', 'status' => 'PAID',
                 'asset_id' => 'USDT', 'network_id' => 'TRON_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_oc_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_oc_1',
                 'amounts' => ['pricing' => ['currency' => 'USD', 'decimals' => 2, 'atomic' => '4500', 'formatted' => '45', 'display' => '45 USD']],
                 'payment_intent' => ['id' => 'pay_oc_1', 'external_id' => '300'],
                 'transactions' => [],
@@ -89,7 +89,7 @@ namespace {
     $ctrl->setClientOverride(new JamsrPayClient('apisec_test_oc', [], $transport));
     $ctrl->confirm();
     $json = json_decode($resp->output, true, 512, JSON_THROW_ON_ERROR);
-    $assert(($json['redirect'] ?? '') === 'https://pay-sandbox.jamsrpay.cloud/p/pay_oc_1', 'confirm returns redirect url');
+    $assert(($json['redirect'] ?? '') === 'https://pay-sandbox.jamsrpay.com/p/pay_oc_1', 'confirm returns redirect url');
 
     $now = 1764768000;
     $raw = json_encode(['type' => 'invoice.paid', 'data' => ['invoice_id' => 'inv_oc_1', 'store_id' => 'store_oc', 'status' => 'PAID']], JSON_THROW_ON_ERROR);

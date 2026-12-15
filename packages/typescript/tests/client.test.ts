@@ -124,7 +124,7 @@ describe("JamsrPay client configuration & HTTP transport", () => {
           asset_id: "USDT",
           network_id: "TRON_MAINNET",
           transactions: [],
-          checkout_url: "https://pay-sandbox.jamsrpay.cloud/p/pi_1",
+          checkout_url: "https://pay-sandbox.jamsrpay.com/p/pi_1",
         },
         { status: 201 },
       );

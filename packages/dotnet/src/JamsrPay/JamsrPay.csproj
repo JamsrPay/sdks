@@ -9,7 +9,7 @@
     <Authors>JamsrPay</Authors>
     <Company>JamsrPay</Company>
     <Description>Official zero-dependency .NET SDK for the JamsrPay cryptocurrency payment gateway.</Description>
-    <PackageProjectUrl>https://jamsrpay.cloud</PackageProjectUrl>
+    <PackageProjectUrl>https://jamsrpay.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/JamsrPay/sdks</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

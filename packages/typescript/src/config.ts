@@ -5,8 +5,8 @@ export type Environment = "production" | "sandbox";
 
 /** Default public REST gateway base URLs per environment. */
 export const ENVIRONMENT_BASE_URLS: Readonly<Record<Environment, string>> = {
-  production: "https://api.jamsrpay.cloud",
-  sandbox: "https://api-sandbox.jamsrpay.cloud",
+  production: "https://api.jamsrpay.com",
+  sandbox: "https://api-sandbox.jamsrpay.com",
 } as const;
 
 /** Supported API key prefixes used to infer the target environment. */
@@ -133,14 +133,14 @@ export function resolveClientConfig(
 
   const timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
-    throw new JamsrPayConfigError("timeoutMs must be a positive finite number.");
+    throw new JamsrPayConfigError(
+      "timeoutMs must be a positive finite number.",
+    );
   }
 
   const maxRetries = config.maxRetries ?? DEFAULT_MAX_RETRIES;
   if (!Number.isInteger(maxRetries) || maxRetries < 0) {
-    throw new JamsrPayConfigError(
-      "maxRetries must be a non-negative integer.",
-    );
+    throw new JamsrPayConfigError("maxRetries must be a non-negative integer.");
   }
 
   const fetchImpl = config.fetch ?? globalThis.fetch;

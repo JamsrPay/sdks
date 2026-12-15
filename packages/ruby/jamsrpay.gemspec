@@ -6,15 +6,15 @@ Gem::Specification.new do |spec|
   spec.name = "jamsrpay"
   spec.version = JamsrPay::VERSION
   spec.authors = ["JamsrPay"]
-  spec.email = ["dev@jamsrpay.cloud"]
+  spec.email = ["dev@jamsrpay.com"]
   spec.summary = "Official zero-dependency Ruby SDK for the JamsrPay cryptocurrency payment gateway."
-  spec.homepage = "https://jamsrpay.cloud"
+  spec.homepage = "https://jamsrpay.com"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6.0"
   spec.metadata = {
-    "homepage_uri" => "https://jamsrpay.cloud",
+    "homepage_uri" => "https://jamsrpay.com",
     "source_code_uri" => "https://github.com/JamsrPay/sdks/tree/main/packages/ruby",
-    "documentation_uri" => "https://docs.jamsrpay.cloud",
+    "documentation_uri" => "https://docs.jamsrpay.com",
     "bug_tracker_uri" => "https://github.com/JamsrPay/sdks/issues",
     "rubygems_mfa_required" => "true"
   }

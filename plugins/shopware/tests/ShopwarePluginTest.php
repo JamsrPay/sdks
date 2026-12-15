@@ -127,14 +127,14 @@ namespace {
         if ($req->method === 'POST' && str_ends_with($req->url, '/v1/payment-intents')) {
             return new HttpResponse(201, [], json_encode([
                 'id' => 'pay_sw6_1', 'store_id' => 'store_sw6', 'pricing_currency' => 'EUR',
-                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_sw6_1',
+                'status' => 'AWAITING_PAYMENT', 'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_sw6_1',
             ], JSON_THROW_ON_ERROR));
         }
         if ($req->method === 'GET' && str_ends_with($req->url, '/v1/invoices/inv_sw6_1')) {
             return new HttpResponse(200, [], json_encode([
                 'id' => 'inv_sw6_1', 'store_id' => 'store_sw6', 'status' => 'PAID',
                 'asset_id' => 'EURC', 'network_id' => 'ETH_MAINNET',
-                'checkout_url' => 'https://pay-sandbox.jamsrpay.cloud/p/pay_sw6_1',
+                'checkout_url' => 'https://pay-sandbox.jamsrpay.com/p/pay_sw6_1',
                 'amounts' => ['pricing' => ['currency' => 'EUR', 'decimals' => 2, 'atomic' => '8900', 'formatted' => '89', 'display' => '89 EUR']],
                 'payment_intent' => ['id' => 'pay_sw6_1', 'external_id' => 'tx_uuid_1'],
                 'transactions' => [],
@@ -161,7 +161,7 @@ namespace {
     };
 
     $redirect = $handler->pay(new AsyncPaymentTransactionStruct($order, $tx, 'https://sw6.example/return'), new RequestDataBag(), new SalesChannelContext());
-    $assert($redirect->url === 'https://pay-sandbox.jamsrpay.cloud/p/pay_sw6_1', 'Shopware pay redirects');
+    $assert($redirect->url === 'https://pay-sandbox.jamsrpay.com/p/pay_sw6_1', 'Shopware pay redirects');
 
     $repo = new EntityRepository();
     $repo->item = $tx;

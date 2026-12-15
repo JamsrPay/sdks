@@ -7,8 +7,8 @@ from typing import Callable, Mapping, Optional, Protocol
 Environment = str  # "production" | "sandbox"
 
 ENVIRONMENT_BASE_URLS: dict[str, str] = {
-    "production": "https://api.jamsrpay.cloud",
-    "sandbox": "https://api-sandbox.jamsrpay.cloud",
+    "production": "https://api.jamsrpay.com",
+    "sandbox": "https://api-sandbox.jamsrpay.com",
 }
 
 LIVE_API_KEY_PREFIX = "apisec_live_"
